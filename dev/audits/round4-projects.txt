@@ -1,0 +1,705 @@
+##### project-neuromorphic | NEUROMORPHIC SPIKING NETWORK | tags: RTL · SNN · EVENT-DRIVEN | stage: RTL
+summary: A digital array of leaky integrate-and-fire neurons with event-driven routing between them. Spikes instead of tensors, so there are no multipliers in the datapath and the whole power argument rests on how sparse the traffic really is.
+short: LIF neuron array with event-driven routing. Spikes, not tensors.
+seo: None
+##### project-sentinel | SENTINEL | tags: SPEC IN PROGRESS | stage: SPEC
+summary: Software-defined autonomous mission vehicle. FPGA-native deterministic edge compute, formal safety, 3-tier HIL digital twin.
+short: Spec in progress.
+seo: SENTINEL: a software-defined autonomous mission vehicle with FPGA-native deterministic edge compute, formal safety and a HIL digital twin.
+== [0] s0-hud key=hud | K: TRL 3 | H: HARDWARE GATED
+   - r0: L='1UP' V='SENTINEL' D=None A='#FF5454'
+   - r1: L='HI-SCORE' V='53 CORES @ 200 MHZ' D=None A='#FFB000'
+   - r2: L='STAGE' V='02 / 10' D=None A='#FFB000'
+== [1] s1-header key=header | K: PRJ_02 · CASE FILE | H: SENTINEL
+   B: FPGA-native deterministic edge compute for a modular autonomous ground platform. Sensors, fusion, IMM-UKF prediction and vehicle control run on dedicated hardware rather than behind an operating-system scheduler, so the critical path has bounded, scheduler-free latency.
+
+The weapon and fire-control chain is one isolated mission payload, not the centerpiece. A formal nav→fire isolation proof enforces the platform↔payload boundary.
+   - r0: L='subtitle' V='SOFTWARE-DEFINED AUTONOMOUS MISSION VEHICLE' D=None
+   - r1: L='screen-top-left' V='WAVE 02' D=None
+   - r2: L='screen-top-right' V='READY' D=None
+   - r3: L='screen-bottom' V='PRESS START' D=None
+   img i0: alt='SENTINEL — pixel interceptor clearing a wave' cap=None
+== [2] s2-rule key=rule | K: RULE 00 · ABSOLUTE | H: None
+   B: Human-on-the-loop for weapon release. Navigation is autonomous; fire authority never is.
+== [3] s3-scoreboard key=scoreboard | K: 01 | H: SCOREBOARD
+   - r0: L='RTL' V='~53' D='cores with measured Vivado OOC STA at 200 MHz. 9/9 board bitstreams built.'
+   - r1: L='SAFETY' V='∞' D='ROE fire interlock formally proven unbounded (k-induction, sby + z3).'
+   - r2: L='AUTONOMY' V='3/3' D='waypoints on real Nav2 + slam_toolbox, mission BT, obstacle replan.'
+   - r3: L='V&V' V='10/10' D='automated gates green, each with a proven fail-path.'
+   - r4: L='TIME SYNC' V='1.441ns' D='PTP / IRIG-B, board-measured.'
+== [4] s4-critical-path key=critical-path | K: 02 | H: THE CRITICAL PATH
+   B: FPGA-deterministic critical path plus a supervisory SoC. Mission planning, operator UX and non-deterministic inference run on the SoC; detect → track → lead → aim runs on fabric.
+   - r0: L='CONVENTIONAL' V='CPU ▸ GPU ▸ AI ▸ DECISION' D='· variable latency'
+   - r1: L='SENTINEL' V='SENSORS ▶ FPGA AI ▶ HW FUSION ▶ *IMM-UKF* ▶ MISSION PLAN ▶ VEHICLE CTRL ▶ DRIVE-BY-WIRE' D=None
+== [5] s5-boss key=boss | K: 03 | H: BOSS FIGHT · UKF + IMM
+== [6] s6-ukf key=ukf | K: sentinel_ukf | H: INTERIM · SWAP SLOT
+   B: Full UKF predict + update in one entity. 1-D constant-acceleration model, state [p, v, a], H = I, Q16.16 throughout. One shared matmul, time-multiplexed.
+
+Part xczu7ev-ffvc1156-2-e · OOC · dt = 0.1 s · R = 0.01·I
+   - r0: L='WNS @ 200 MHz' V='+0.396 ns' D=None
+   - r1: L='LATENCY / STEP' V='843 cycles' D=None
+   - r2: L='GHDL vs TWIN' V='20/20 bit-exact' D=None
+   - r3: L='xsim + GHDL' V='8/8 adversarial' D=None
+== [7] s7-imm key=imm | K: sentinel_imm_tracker | H: IMM-FAMILY · 2 MODELS
+   B: CV (cruise) and CA (maneuver) fixed-gain filters run on the same stream. The bank picks the model with the smaller EWMA innovation, with hysteresis.
+
+Hard switch, not full IMM. Markov mixing + soft blending is the next increment.
+   - r0: L='xsim + GHDL' V='300/300 match' D=None
+   - r1: L='GOLDEN TB' V='222 cyc · 0 miss' D=None
+   - r2: L='CA PICKED IN MANEUVER' V='100 %' D=None
+   - r3: L='FUNCTIONAL FINDINGS' V='None' D=None
+== [8] s8-fig-rmse key=fig-rmse | K: LOG SCALE · METRES | H: FIG 1 · POSITION RMSE, CLOSED-LOOP · 61 STEPS / 6 S
+   B: RTL vs bit-exact twin: 0.0000 on every trajectory
+   - r0: L='CV' V='0.054 RTL' D='0.029 float'
+   - r1: L='CT 3G' V='108.0' D='6.29'
+   - r2: L='CT 6G' V='214.0' D='12.58' A='#FFB000'
+   - r3: L='WEAVE' V='32.8' D='1.33'
+== [9] s9-fig-dets key=fig-dets | K: LOG · RAW Q16.16 | H: FIG 2 · det(S) PER STEP · CT 6G
+   B: ┆ DET_FLOOR = 256 · below it matinv returns Sinv = 0
+
+After one measurement P converges toward R. det(S) ≈ 0.02³ lands at ~1 LSB, the singular guard trips, and the gain goes to zero. From step 1 the filter dead-reckons: ct_6g velocity freezes at 40.03 m/s while truth swings to 124 m/s.
+   - r0: L='STEP 0' V='67539' D=None
+   - r1: L='STEP 1' V='1' D=None
+   - r2: L='STEP 2' V='1' D=None
+   - r3: L='STEP 3..60' V='1 · K = 0' D=None
+== [10] s10-fig-gate key=fig-gate | K: 2-SIDED BAND | H: FIG 3 · ACCEPTANCE GATE · gain_active
+   B: The band was one-sided until a mutation test showed a wire scoring 1.0. Accuracy is now gated relative to float64 (1.5× margin, 0.1 m floor).
+   - r0: L='float64 reference' V='0.4467' D='PASS' A='#39FF88'
+   - r1: L='interim RTL UKF' V='0.0007' D='FAIL' A='#BB3426'
+   - r2: L='passthrough x⁺ = z' V='1.0000' D='FAIL' A='#FF5454'
+== [11] s11-verdict key=verdict | K: VERDICT · INTERIM UKF | H: Not adequate for the fire-control envelope. 214 m RMSE, 336 m peak at 6 g.
+   B: CV passes for the wrong reason: the filter coasts on an exact model, it is not filtering. H = I flatters it; a position-only sensor would diverge faster.
+== [12] s12-next-level key=next-level | K: NEXT LEVEL · IMM-UKF SWAP | H: None
+   - r0: L='Conditioning: wider fraction, square-root / UD covariance, or normalised innovation.' V=None D=None
+   - r1: L='Expressiveness: turning models in the IMM bank to close the 12.6 m single-model residual.' V=None D=None
+   - r2: L='Range: det(S) overflows Q16.16 once P_ii exceeds ~32 (adversarial finding F1).' V=None D=None
+== [13] s13-replay key=replay | K: REPLAY · RASO IMM CONSOLE | H: · NINE RECORDED TRAJECTORIES
+   B: Step through nine recorded trajectories (birds, a car, three F1 laps, an airplane, a missile, a pedestrian) and compare the IMM filter's estimate and one-step prediction against ground truth, with live tracking error, mode probabilities and RF classification. A replay of stored filter output, not a live tracker.
+== [14] s14-subsystems key=subsystems | K: 04 | H: SELECT A SUBSYSTEM
+== [15] s15-subsystem-1 key=subsystem-1 | K: P1 · TARGET | H: PHYSICAL PLATFORM
+   B: Mixed, progressive targets: a Stage-1 pendulum first, then a C-UAS drone tracked on the move.
+   img i0: alt='Pixel drone' cap=None
+== [16] s16-subsystem-2 key=subsystem-2 | K: P2 · WORLD | H: 3-TIER DIGITAL TWIN
+   B: Tier A cocotb↔GHDL HIL, Tier B MATLAB/Simulink physics, Tier C ROS 2 / Gazebo. Enriched physics twin cross-validated.
+   img i0: alt='Pixel sky battle — the twinned world' cap=None
+== [17] s17-subsystem-3 key=subsystem-3 | K: P3 · PAYLOAD | H: ISOLATED EFFECTOR
+   B: Laser designator first, ballistic later. Aim / ROE / interlock chain only; no terminal-effect modelling.
+   img i0: alt='Pixel effector loadout' cap=None
+== [18] s18-subsystem-4 key=subsystem-4 | K: P4 · VERSUS | H: ADVERSARIAL AGENTS
+   B: Pursuit and protection agents trained in the twin, each adapting to the other's strategy before transfer to HIL.
+   img i0: alt='Pixel agent A' cap=None
+   img i1: alt='Pixel agent B' cap=None
+== [19] s19-milestones key=milestones | K: 05 | H: LEVEL MAP · 9 MILESTONES
+   B: Physical bench (M5) → rolling chassis (M6) → closed-loop autonomy on the real UGV (M7) are locked until the board lands. Bring-up runbook and bitstreams are staged.
+   - r0: L='Requirements freeze' V='PLAY' D='34 REQs · 22 core-MET'
+   - r1: L='Physical architecture' V='PLAY' D='Diagram + DL-002 split'
+   - r2: L='Interface control docs' V='PLAY' D='16 boundaries, hazards pinned'
+   - r3: L='Safety & supervision' V='CLEAR' D='15 guarantees · 6 proven'
+   - r4: L='Bench integration' V='LOCKED' D='Virtual now · board-gated'
+   - r5: L='Rolling chassis' V='LOCKED' D='Gazebo twin now · car later'
+   - r6: L='Closed-loop autonomy' V='LOCKED' D='Full loop in sim'
+   - r7: L='System test report' V='PLAY' D='Evidence exists · matrix open'
+   - r8: L='Executive presentation' V='PLAY' D='Material needs refresh'
+== [20] s20-rules key=rules | K: HOUSE RULES · HONEST CLAIMS | H: None
+   - r0: L='No "pure FPGA end-to-end" claim. FPGA critical path + supervisory SoC.' V=None D=None
+   - r1: L='Vendor perf/W figures are reported, not proven. The claim is bounded latency.' V=None D=None
+   - r2: L='Per-core timing MET ≠ system-integration MET. Integration TRL is low.' V=None D=None
+== [21] s21-artefacts key=artefacts | K: ARTEFACTS | H: None
+   - r0: L='RTL' V='EV/05_Experiments/rtl · VHDL-2008' D=None
+   - r1: L='RISKS' V='EV/10_Program_Execution/Risk-Register.md' D=None
+##### project-tcpip | TCP/IP IN FPGA | tags: RTL · GbE · NO SOFT CORE | stage: RTL
+summary: The stack in fabric: MAC interface, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path. It either holds line rate on a gigabit PHY or it does not count.
+short: The whole stack in fabric, no soft core in the data path.
+seo: TCP/IP in FPGA: MAC, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path.
+== [0] s0-header key=header | K: PRJ_03 // CASE FILE | H: PURE-RTL TCP OFFLOAD ENGINE
+   B: ZCU106 / SFP0 · NO PROCESSOR IN THE DATAPATH
+   img i0: alt='Two dithered hands meeting through a PROJECT.EXE window under the letters TCP/IP' cap=None
+== [1] s1-intro key=intro | K: toe@zcu106: ~/pl-tcp-stack | H: $ cat README.md | head
+   B: A TCP/IP stack implemented entirely in FPGA fabric. MAC, ARP, IPv4, the RFC 9293 state machine, retransmission, RTO estimation, congestion control and reassembly are all RTL.
+   - r0: L='SUSTAINED GOODPUT' V='930.33 Mbps' D='96% of the 964.33 Mbps MSS-1460 ceiling'
+   - r1: L='RETRANSMISSIONS' V='0' D='of 2,398,934 segments, tshark'
+   - r2: L='TIMING' V='+1.823 ns' D='WNS at 125 MHz'
+   - r3: L='SERVER MODE' V='40 / 40' D='inbound connections, handshake 0.4 ms'
+== [2] s2-stack key=stack | K: 01 // | H: THE STACK
+   B:    application (echo | counter)
+               │
+       toe_tcp_engine     RFC 9293 FSM, cwnd,
+               │          retransmit, reassembly
+       toe_ip_bridge      header + RFC 1071 csum,
+               │          double-buffered
+         eth_ip_core      IPv4 + ARP + MAC
+               │
+     gig_ethernet_pcs_pma  SGMII
+               │
+      GTH Quad 225 ch2 ──▶ SFP0 cage
+   - r0: L='TX PATH' V=None D='The application writes into toe_send_buffer. On a flush the engine asks toe_segmenter for a segment bounded by cwnd, the peer window and free retransmission-table space. The bridge builds the header and computes the checksum while it reads, over a doubled buffer so segment N+1 is prepared while N is on the wire.'
+   - r1: L='RX PATH' V=None D='The bridge parses inbound TCP, verifies the checksum and offers it to the engine. A one-deep skid buffer latches it the cycle it is offered, whatever the FSM state. Pure ACKs drain even while the FSM waits on a TX segment.'
+   - r2: L=None V='rtl/ 23 VHDL modules · rtl/eth/ 28 Verilog files · tb/ 49 testbenches · vectors/ 25 golden files' D=None
+== [3] s3-handshake key=handshake | K: 02 // | H: TWO MACS ON THE WIRE
+   B: 00:0a:35 is the Xilinx OUI; bc:e9:2f is the host NIC. Two distinct MACs, not loopback. Taking the host link down mid-transfer halted the stream at once, and every source in build_toe.tcl greps clean for zynq_ultra_ps_e, processing_system and PS8.
+
+Passive open now works too: 40 of 40 sequential inbound connections accepted.
+   - r0: L='00:0a:35:00:01:02' V='bc:e9:2f:a1:8e:f6' D=', IPv4, length 1514\n192.168.50.60.63676 > 192.168.50.10.8081:\n  Flags [P.], seq 1460:2920, length 1460'
+   img i0: alt='Halftone hand shaking a wireframe hand' cap='// SYN → SYN-ACK → ACK. Flesh meets fabric.'
+== [4] s4-progress key=progress | K: 03 // | H: 0.02 → 930 Mbps
+== [5] s5-progress-throughput key=progress-throughput | K: Mbps, linear | H: FIG 1 · THROUGHPUT BY STAGE
+   B: ┆ 964.33 Mbps MSS-1460 goodput ceiling · ~47,000× from first run
+   - r0: L='counter v1' V='0.02' D=None
+   - r1: L='counter v2' V='38.75' D=None
+   - r2: L='D20 + C11' V='389.61' D=None
+   - r3: L='inline checksum' V='486.58' D=None
+   - r4: L='double buf + D21' V='930.33' D=None
+== [6] s6-progress-clocks key=progress-clocks | K: line rate = 1480 | H: FIG 2 · CLOCKS PER SEGMENT
+   - r0: L='baseline' V='3701' D=None A='#5A5A5A'
+   - r1: L='inline csum' V='2955' D=None A='#8A8A8A'
+   - r2: L='double buffer' V='1479' D=None A='#00FF7F'
+== [7] s7-progress-changes key=progress-changes | K: None | H: THE THREE CHANGES
+   B: Identify a variant by md5, never by filename. A bitstream believed to be step 2 was once step 2b; only the WNS gave it away.
+   - r0: L='Inline checksum.' V=None D='Start the checksum at accept time and feed it words as bytes arrive, overlapping the ~740-clock walk with the 1460-clock read.'
+   - r1: L='Double buffering.' V=None D='Fill and send in separate processes over twice the buffer. One clock under line rate.'
+   - r2: L='D21 RX starvation fix.' V=None D='Skid buffer, un-gated RX branch, in-freeze pure-ACK drain. Without it, step 2 reached 569 Mbps and killed the connection at 70–130 MB, every run.'
+== [8] s8-integrity key=integrity | K: 04 // | H: WHAT THE CAPTURE PROVES
+   - r0: L='Sustained throughput, 3.489 GB over 30 active s' V='930.33 Mbps' D=None
+   - r1: L='Retransmissions' V='0 / 2,398,934' D=None
+   - r2: L='Endurance, counter_soak.py 300' V='300 s, no stall' D=None
+   - r3: L='Data integrity (script only, no capture)' V='0 in 8.77 B words' D=None A='#BDBDBD'
+   - r4: L='935.84 Mbps, 5-min soak' V='NO CAPTURE' D=None A='#FF5F56'
+   - r5: L='944.31 Mbps, 60 s peak' V='ABOVE CEILING' D=None A='#FF5F56'
+   img i0: alt='Two columns of ants, blue and red, marching in parallel' cap='// two streams, in order, none lost. One stray is the retransmit that never happened.'
+== [9] s9-caveats key=caveats | K: 05 // | H: WHAT THIS IS NOT
+   B: Single connection: no session table. RFC compliance measured on the wire is 10 PASS / 2 FAIL. Regression runs 46 pass / 2 fail / 1, both failures pre-existing on baseline RTL.
+
+WIN_LIMIT is a deployment constant at 8192; raising it to 32768 changed nothing, because the board is the sender. Bouncing the host NIC can drop the SGMII carrier; budget one reflash after any link interruption.
+== [10] s10-caveats-features key=caveats-features | K: None | H: $ grep -r feature rtl/
+   - r0: L='SACK (RFC 2018) ........' V='none' D=None A='#FF5F56'
+   - r1: L='window scale (RFC 7323) ' V='none' D='  64 KB cap' A='#FF5F56'
+   - r2: L='timestamps / PAWS ......' V='none' D=None A='#FF5F56'
+   - r3: L='Nagle (RFC 896) ........' V='none' D=None A='#FF5F56'
+   - r4: L='delayed ACK ............' V='none' D=None A='#FF5F56'
+   - r5: L='keepalive ..............' V='timer slot, no policy' D=None
+   - r6: L='IP fragmentation .......' V='none' D=None A='#FF5F56'
+== [11] s11-next key=next | K: no hardware for this programme · reference model 63 pass / 1 fail | H: NEXT // pl-tcp-stack-10g
+   B: A 64-bit datapath on 10GBASE-R. Phase 2 of 5: tree and 10G substrate in progress, nothing widened yet. The 1G design closes at +0.225 ns over 237,022 endpoints at 8.000 ns; 156.25 MHz native means finding 1.6 ns.
+== [12] s12-touch key=touch | K: None | H: "Every build: TOE_COUNTER=1 TOE_ILA=1 vivado -mode batch -source build_toe.tcl"
+   - r0: L='HW' V='ZCU106 xczu7ev · SFP0 · GTH Quad 225 ch2 · Vivado 2025.1' D=None
+   img i0: alt='Wireframe hand reaching out of a monitor to touch a human finger' cap=None
+##### project-systolic | SYSTOLIC ARRAY NEURAL NETWORK | tags: RTL · INT8 · GEMM | stage: SPEC
+summary: A weight-stationary grid of int8 MAC cells with tiled GEMM scheduling and a double-buffered activation store. The interesting engineering is the memory schedule; the multipliers are the easy part.
+short: None
+seo: None
+##### project-pqc | POST-QUANTUM CRYPTO IN FPGA | tags: RTL · PQC · LATTICE | stage: SPEC
+summary: Hardware for the algorithms that outlive RSA: lattice arithmetic, NTT butterflies, constant-time control and a sampler that does not leak through timing. The threat model is a machine that does not exist yet, which makes the constant-time argument the whole project.
+short: Lattice arithmetic and NTT butterflies, constant-time by construction.
+seo: Post-quantum cryptography in FPGA: lattice arithmetic, NTT butterflies and constant-time control for the algorithms that outlive RSA.
+== [0] s0-header key=header | K: PRJ_05 · CASE FILE | H: The Post-Quantum Post Office
+   B: A full-stack post-quantum capability: FIPS-203-exact ML-KEM compression RTL and a 31-module ML-DSA datapath in VHDL-2008, C protocol stacks that sign and encrypt IEC 61850 GOOSE/SV frames, and a KAT backbone tying every layer to the NIST reference via liboqs.
+   - r0: L='FIPS 203 · ML-KEM' V=None D=None
+   - r1: L='FIPS 204 · ML-DSA' V=None D=None
+   - r2: L='ZCU106 · xczu7ev' V=None D=None
+   - r3: L='MATURITY · PROTOTYPE' V=None D=None A='#E63946'
+== [1] s1-tagline key=tagline | K: None | H: POST-QUANTUM CRYPTOGRAPHY & CRYPTO SUITE
+   B: Every key is a letter. ML-KEM seals it in an envelope, ML-DSA stamps the postmark, and somewhere a man in a long coat is keeping copies for the day he owns a quantum computer.
+== [2] s2-postcard key=postcard | K: GREETINGS FROM Z₃₃₂₉ | H: — the Postmaster
+   B: Dear Receiver — enclosed is one shared secret, wrapped in 256 noisy coefficients. Only your private key can find it. Burn after decapsulation.
+   - r0: L='TO: the Receiver' V=None D=None
+   - r1: L='PL fabric, ZCU106' V=None D=None
+   - r2: L='IEC 61850 process bus' V=None D=None
+   img i0: alt='Postman on a bicycle' cap='768 · KEM'
+== [3] s3-postmark key=postmark | K: None | H: None
+   B: GHDL 4.1
+27 AUG 2026
+VHDL-2008
+== [4] s4-cast key=cast | K: who carries what, and who is watching | H: The Cast of the Allegory
+== [5] s5-cast-postmaster key=cast-postmaster | K: THE POSTMASTER · ML-KEM | H: rtl/kyber · 31 files
+   B: KeyGen, Encaps, Decaps over Z₃₃₂₉. NTT/INTT, Barrett and Montgomery reduction, CBD noise sampling, exact-rounding Compress/Decompress.
+   - r0: L='quote' V='He seals the envelope. Opening it without the key is a lattice problem.' D=None
+   img i0: alt='Running postmaster' cap=None
+== [6] s6-cast-courier key=cast-courier | K: THE COURIER · ML-DSA | H: rtl/dilithium · 31 modules
+   B: ML-DSA datapath over Z₈₃₈₀₄₁₇ with twiddle tables. Leaf arithmetic passes its testbenches; C stack signs GOOSE/SV frames.
+   - r0: L='quote' V='He stamps the postmark, so the receiver knows who really sent it.' D=None
+   img i0: alt='Postman on a bicycle' cap=None
+== [7] s7-cast-eve key=cast-eve | K: EVE · HARVEST NOW | H: The threat model
+   B: Records ciphertext today, decrypts it once Shor's algorithm runs at scale. The lab's qubit-shor-fpga project models why this program exists.
+   - r0: L='quote' V='He does not open letters. He files them, and waits.' D=None
+   img i0: alt='Man in a long coat' cap=None
+== [8] s8-cast-dealer key=cast-dealer | K: THE DEALER · HONEST LIMITS | H: What is in the coat
+   B: Demo-grade, not secure. Round-3 Kyber, stubbed entropy, Dilithium controllers still stubs. See section 04.
+   - r0: L='quote' V='He shows you everything before you buy.' D=None
+   img i0: alt='Shady dealer opening his coat' cap=None
+== [9] s9-sorting key=sorting | K: rtl/ layout, one room per job | H: The Sorting Office
+   B: Toolchain: GHDL 4.1.0 · Vivado 2025.1 · liboqs 0.15.0 · oqs-provider · PQClean · OpenSSL
+   - r0: L='mod_arith/' V='Barrett reduction, Montgomery modmul.' D=None
+   - r1: L='ntt/' V='NTT / INTT over Z₃₃₂₉ and Z₈₃₈₀₄₁₇.' D=None
+   - r2: L='poly/' V='LVT 2W2R block-RAM polynomial storage.' D=None
+   - r3: L='sampling/' V='CBD noise and rejection sampling.' D=None
+   - r4: L='codec/' V='Compress / Decompress, FIPS-203 exact rounding.' D=None
+   - r5: L='integration-sttp/' V='Kyber↔STTP bridge, AEAD, key manager.' D=None
+== [10] s10-receipts key=receipts | K: verification run, 27 Aug 2026 | H: Delivery Receipts
+== [11] s11-fig-compress key=fig-compress | K: all 3329 residues | H: FIG 1 · COMPRESS_d DEVIATIONS
+   B: Pre-fix used M = 5039, +1665. Current uses M = 1290168, +q/2. Checked in exact rationals against round(2^d/q · x) mod 2^d.
+   - r0: L='d = 10 · pre-fix' V='241 wrong · 7.24 %' D='90.5' A='#E63946'
+   - r1: L='d = 10 · current' V='0 wrong' D='0.6' A='#0A1F44'
+   - r2: L='d = 4 · pre-fix' V='5 wrong · 0.15 %' D='1.9' A='#E63946'
+   - r3: L='d = 4 · current' V='0 wrong' D='0.6' A='#0A1F44'
+== [12] s12-fig-golden key=fig-golden | K: of 7424 | H: FIG 2 · KYBER-768 GOLDEN COEFFICIENTS
+   B: The RTL is right; the vectors predate the fix. The receipt says the letter arrived late because the clock on the wall was wrong.
+   - r0: L='KeyGen' V='7424 / 7424 · PASS' D='100' A='#0A1F44'
+   - r1: L='Encaps vs stale vectors' V='62 off by +1' D='99.16 / 0.84' A='#E63946'
+   - r2: L='Encaps with pre-fix compress swapped in' V='7424 / 7424' D='100' A='#00B4D8'
+== [13] s13-ledger key=ledger | K: None | H: TESTBENCH LEDGER
+   B: butterfly_ct hit the harness wall clock, not a failure.
+   - r0: L='GHDL analyze rtl/kyber (31)' V='CLEAN' D=None
+   - r1: L='GHDL analyze rtl/dilithium (31)' V='CLEAN' D=None
+   - r2: L='tb_barrett_reduce' V='PASS' D=None
+   - r3: L='tb_mod_mult' V='PASS' D=None
+   - r4: L='tb_ntt_engine' V='PASS' D=None
+   - r5: L='tb_decompose' V='PASS' D=None
+   - r6: L='tb_butterfly_ct' V='NOT DONE' D=None A='#E63946'
+== [14] s14-fig-cycles key=fig-cycles | K: 3 GHz x86 · measured | H: FIG 3 · DILITHIUM2 SOFTWARE CYCLES
+   B: Stamping a postmark costs 3.4× more than checking one.
+   - r0: L='Sign' V='534,114' D='100' A='#0A1F44'
+   - r1: L='Verify' V='159,406' D='29.8' A='#00B4D8'
+== [15] s15-unverified key=unverified | K: poly_bram_4port after LVT 2W2R rewrite | H: RETURN TO SENDER · CLAIMED, NOT REPRODUCED
+   B: No synthesis, place & route or hardware run in this consolidation. No bitstream, no board result.
+   - r0: L=None V='190k LUT' D='78' A='#5A6A86'
+   - r1: L=None V='49k LUT · 52 BRAM' D='20' A='#00B4D8'
+== [16] s16-unverified-stats key=unverified-stats | K: None | H: None
+   - r0: L='Kyber-768 ZCU106 LUT utilisation' V='19.9 %' D='pre-fix RTL lineage, 2026-04'
+   - r1: L='Per-GOOSE-message crypto overhead' V='2.30 µs' D='software timing, i7-11700'
+== [17] s17-dealer key=dealer | K: "Demo-grade crypto, not secure crypto. Take a look before you pay." | H: The Dealer Opens His Coat
+   - r0: L=None V=None D='Kyber encaps hardcodes a zero message and draws noise from an LFSR, not SHAKE. ISSUE-002, open. KATs validate arithmetic, not entropy.'
+   - r1: L=None V=None D='rtl/kyber is CRYSTALS-Kyber Round-3, not FIPS-203. Domain separation, K-PKE wrapper and FO implicit-reject are unimplemented.'
+   - r2: L=None V=None D='rtl/dilithium is not proven end-to-end. dilithium_top instantiates stubs for keygen, sign and verify controllers.'
+   - r3: L=None V=None D='The Encryption_Algos Dilithium scaffold is non-functional by its own header; kept in archive/ for ADR-002.'
+   img i0: alt='Shady dealer opening his coat' cap=None
+== [18] s18-artefacts key=artefacts | K: None | H: None
+   - r0: L='REPOSITORY' V='Upaasak/PQC (private)' D='903 entries, ~18 MB, consolidated from 19 locations.'
+   - r1: L='READ FIRST' V='`RESULTS.md · CONSOLIDATION_LOG.md`\n`verification/golden-vectors/README-STALE.md`' D=None
+   - r2: L='NEXT ROUTE' V='mlkem-zcu106-accel: take rtl/kyber from Round-3 to ML-KEM.' D=None
+##### project-power | POWER SYSTEM PROTOCOLS | tags: VERILOG · ARTIX-7 · CORDIC · 6 CH | stage: IN VERIFICATION
+summary: Instrumentation for the grid: a six-channel interpolated-DFT front end with CORDIC magnitude and phase and ROCOF differentiation, wrapped in the reporting protocols a substation actually expects. No vendor IP anywhere in the chain.
+short: None
+seo: Power system protocols on FPGA: a six-channel interpolated-DFT front end with CORDIC and ROCOF, wrapped in substation reporting protocols.
+== [0] s0-header key=header | K: prj_06 · case file | H: Power System Protocols
+   B: Two messengers for the grid. An IEEE C37.118.1 phasor measurement unit that reports six channels at 50 frames a second, and an IEEE 2664-2024 (STTP) publisher that carries the same measurements over TCP with no processor anywhere in the datapath.
+   - r0: L='C37.118.1-2011' V=None D=None
+   - r1: L='IEEE 2664 STTP' V=None D=None
+   - r2: L='ZCU106 xczu7ev' V=None D=None
+   img i0: alt='A pigeon messenger in a red cap carrying a satchel' cap=None
+== [1] s1-about key=about | K: note to self: the IpDFT front-end has its own case file → | H: About this sketchbook
+   B: A PMU samples the grid's voltages and currents, turns each cycle into a phasor (magnitude, angle, frequency, rate of change) and stamps it with GPS time. The PMU is the pigeon: it writes the letter. The protocol is how the letter travels.
+
+C37.118 is the classic fixed-frame carrier. STTP is the newer one: it compresses the measurements with TSSC and negotiates a subscription over TCP. Both are built here on the same ZCU106 board.
+== [2] s2-c37 key=c37 | K: folio one · the fast courier | H: IEEE C37.118.1 PMU
+   B: A 6-channel, 3-phase PMU in VHDL on the PL fabric. Signal processing runs in hardware; C37.118 framing, config frames and UDP to the PDC run on the ARM PS.
+   - r0: L='M + P class tests' V='96/96' D=None
+   - r1: L='best TVE, clean 50 Hz' V='0.07%' D=None
+   - r2: L='ADC to phasor' V='< 1 ms' D=None
+   img i0: alt='A duck in a red helmet flying fast' cap=None
+== [3] s3-c37-frame key=c37-frame | K: None | H: Fig 1 · the 76-byte data frame
+   B: SYNC 0xAA · FRAMESIZE 0x004C · STAT 0xC010 · CRC-CCITT over bytes 0–71
+   - r0: L='SYNC' V='1' D='header'
+   - r1: L='VER' V='1' D='header'
+   - r2: L='FRAMESIZE' V='2' D='header'
+   - r3: L='IDCODE' V='2' D='header'
+   - r4: L='SOC' V='4' D='header'
+   - r5: L='FRACSEC' V='2' D='header'
+   - r6: L='STAT' V='2' D='header'
+   - r7: L='RSV' V='2' D='reserved'
+   - r8: L='MAG 1' V='4' D='magnitude'
+   - r9: L='pad' V='2' D='reserved'
+   - r10: L='PH 1' V='2' D='phase'
+   - r11: L='MAG 2' V='4' D='magnitude'
+   - r12: L='pad' V='2' D='reserved'
+   - r13: L='PH 2' V='2' D='phase'
+   - r14: L='MAG 3' V='4' D='magnitude'
+   - r15: L='pad' V='2' D='reserved'
+   - r16: L='PH 3' V='2' D='phase'
+   - r17: L='MAG 4' V='4' D='magnitude'
+   - r18: L='pad' V='2' D='reserved'
+   - r19: L='PH 4' V='2' D='phase'
+   - r20: L='MAG 5' V='4' D='magnitude'
+   - r21: L='pad' V='2' D='reserved'
+   - r22: L='PH 5' V='2' D='phase'
+   - r23: L='MAG 6' V='4' D='magnitude'
+   - r24: L='pad' V='2' D='reserved'
+   - r25: L='PH 6' V='2' D='phase'
+   - r26: L='FREQ' V='4' D='freq'
+   - r27: L='ROCOF' V='4' D='freq'
+   - r28: L='CRC' V='2' D='crc'
+   - r29: L='RSV' V='2' D='reserved'
+== [4] s4-c37-pipeline key=c37-pipeline | K: None | H: The PL pipeline
+   B: post-synth: 11,153 LUT (4.84%) · 57 DSP · 6 BRAM @ 100 MHz
+   - r0: L='Circular buffer' V=None D='512 samples per channel, 6 channels'
+   - r1: L='Resampler' V=None D='variable ADC rate to exactly 256 samples per cycle'
+   - r2: L='Hann window' V=None D='256-point, −32 dB sidelobes'
+   - r3: L='256-point DFT' V=None D='fundamental phasor, Q16.16 accumulator'
+   - r4: L='CORDIC' V=None D='18 iterations, < 0.001° phase error'
+   - r5: L='Taylor estimator' V=None D='frequency + ROCOF, < 0.025 Hz over 45–55 Hz'
+   - r6: L='TVE + CRC-CCITT' V=None D='real-time TVE, C37.118 checksum'
+== [5] s5-c37-tve key=c37-tve | K: None | H: Fig 2 · worst TVE by test category
+   B: ┆ dashed = IEEE 1% TVE limit. The README lists P-class harmonic max at 1.03% while reporting it as a pass.
+   - r0: L='M · clean' V='0.15' D=None A='#87CEEB'
+   - r1: L='M · noisy' V='0.58' D=None A='#87CEEB'
+   - r2: L='M · harmonic' V='1.00' D=None A='#87CEEB'
+   - r3: L='P · clean' V='0.15' D=None A='#B5DDF0'
+   - r4: L='P · noisy' V='0.78' D=None A='#B5DDF0'
+   - r5: L='P · harmonic' V='1.03' D=None A='#E57373'
+   - r6: L='P · transient' V='0.55' D=None A='#B5DDF0'
+== [6] s6-c37-figures key=c37-figures | K: None | H: None
+   img i0: alt='Compliance results graph from the c37 repository' cap='from the repo: results_graph.png, all 96 tests'
+   img i1: alt='Hann window analysis plots' cap='Hann window: −32 dB sidelobes vs −13 dB rectangular'
+   img i2: alt='Frequency damping filter analysis plots' cap='frequency damping filter, α = 0.1 / 0.3 / 0.5'
+   img i3: alt='Vivado xsim waveform of one PMU measurement cycle' cap='xsim waveform, 1-cycle measurement, 2 ms'
+== [7] s7-sttp key=sttp | K: folio two · the light traveller | H: IEEE 2664 · STTP
+   B: A C37.118-class PMU and an STTP publisher entirely in programmable logic. No processor, no operating system, no software in the datapath: analog in one end, TCP/IP synchrophasor frames out the other. A stock, unmodified GPA cppapi subscriber decodes the stream.
+   - r0: L='protocol compliance' V='14/14' D=None
+   - r1: L='STTP handshake' V='532 µs' D=None
+   - r2: L='ms median frame' V='19.999' D=None
+   img i0: alt='A blue bird carried by a red balloon among clouds' cap=None
+== [8] s8-sttp-fabric key=sttp-fabric | K: sttp_pkt_cdc_fifo · gray-coded | H: Fig 3 · inside the fabric, two clocks
+   B: PS8 = 0 in the routed report. No black boxes.
+   - r0: L='100 MHz · SI570 → MMCM · WNS +0.201 ns' V='ads8588_master → sample_buffer 1500 → dft_5bin + Hann → cordic ×20 → ipdft_estimator → calibration → sttp engine → *TSSC ×9*' D=None
+   - r1: L='125 MHz · GT-derived · WNS +0.033 ns over 229,141 endpoints' V='sttp_tcp_adapter → toe_tcp_engine → eth_ip_core → PCS/PMA → ~TCP :8080~' D=None
+== [9] s9-sttp-session key=sttp-session | K: stock subscriber | ZCU106, pure PL | H: Fig 4 · the session, as captured
+   B: TCP up at 173 µs · handshake done at 532 µs · then one 0x82 DataPacket every 20 ms
+   - r0: L='TCP SYN' V='→' D=None
+   - r1: L='SYN/ACK' V='←' D=None
+   - r2: L='0x06 DefineOperationalModes' V='→' D=None
+   - r3: L='0x80 Succeeded' V='←' D=None
+   - r4: L='0x02 Subscribe' V='→' D=None
+   - r5: L='0x83 SignalIndexCache 350 B' V='←' D=None
+   - r6: L='0x80 Succeeded' V='←' D=None
+   - r7: L='0x86 DataStartTime' V='←' D=None
+   - r8: L='0x82 DataPacket, every 20 ms' V='←' D=None
+== [10] s10-sttp-tssc key=sttp-tssc | K: None | H: Fig 5 · TSSC compression ratio
+   B: vs a 36 B/measurement baseline (an engineering estimate, not a spec constant). Software compresses more because its data barely changes.
+   - r0: L='FPGA, live 50 Hz signal' V='15.9' D=None A='#81C784'
+   - r1: L='FPGA, reconnect capture' V='15.8' D=None A='#81C784'
+   - r2: L='Software loopback, near-constant data' V='50.2' D=None A='#D0D0D0'
+== [11] s11-sttp-bench key=sttp-bench | K: None | H: Measured on the bench
+   B: careful: angles are published in radians under VPHA/IPHA, which usually mean degrees — off by 57.3×.
+   - r0: L='A/B vs reference C++' V='4/5 identical' D=None
+   - r1: L='Endurance, 300.0 s' V='15,064 segments, 0 RST' D=None
+   - r2: L='Voltage at 60 V applied' V='60.01 / 60.01 / 59.98' D=None
+   - r3: L='Current at 1 A applied' V='0.998 / 1.000 / 0.999' D=None
+   - r4: L='Measurements per frame' V='14, IDs 100–113' D=None
+== [12] s12-security key=security | K: folio three · who else is reading the mail | H: Security
+   B: Grid telemetry drives protection decisions, so a forged or delayed phasor is a physical risk. What these two designs defend against, and what they leave open, is written down in the repos rather than implied.
+   img i0: alt='A burglar with bolt cutters inside a red prohibition sign' cap=None
+== [13] s13-security-cards key=security-cards | K: None | H: None
+   - r0: L='No software to exploit' V='holds' D='STTP path: PS8 = 0, no MicroBlaze, no OS, no lwIP. The attack surface of a kernel and its libraries does not exist.'
+   - r1: L='Deterministic timing' V='holds' D='Frames come from a fabric counter at 19.999 ms median. Nothing in the datapath can be starved or scheduled late.'
+   - r2: L='Source provenance' V='partial' D='SHA-256 recorded for all 80 RTL sources, but 11 of 75 build entries were read from a /tmp path that no longer exists.'
+   - r3: L='CRC is not a signature' V='partial' D='C37.118 frames carry CRC-CCITT. It catches corruption on the wire, not an attacker who recomputes it.'
+   - r4: L='No TLS' V='open' D='All STTP traffic is cleartext over TCP, verified across all three source trees the build reads.'
+   - r5: L='No access filtering' V='open' D='The connection string is ignored; all 14 points are served to any subscriber regardless of what it asks for.'
+   - r6: L='Session can be taken' V='open' D='One subscriber at a time. A second client or a capture tool can steal the session; a stale one blocks reconnect for ~60 s.'
+   - r7: L='Time source' V='partial' D='The GPS / IRIG-B link passes 9/9 in simulation but was not connected during conformance; DataStartTime was free-running.'
+   - r8: L='C37 path uses the PS' V='partial' D='The C37.118 design frames packets and runs UDP on Linux on the ARM, so it inherits that software surface.'
+== [14] s14-security-lock key=security-lock | K: None | H: Where the lock comes from
+   B: Confidentiality and authentication are not in either design today. The lab's post-quantum work signs and encrypts IEC 61850 GOOSE/SV frames with ML-KEM and ML-DSA, and is the intended route for protected substation traffic. See the
+== [15] s15-links key=links | K: None | H: None
+   - r0: L='Signal sources' V='Omicron CMC · RTDS · live grid via VT/CT, into an ADS8588 at 15 kHz' D=None
+##### project-secondbrain | SECOND BRAIN ALGORITHM | tags: SPEC IN PROGRESS | stage: SPEC
+summary: [ Send me a paragraph on the second brain algorithm and it goes here verbatim. ]
+short: None
+seo: The second brain algorithm: a Whistleblower Lab project case file.
+== [0] s0-cover key=cover | K: ISSUE #08 · PRJ_08 | H: THE MASTERMIND
+   B: Every other [cyan: sb-proj-*] repository is a code satellite: the RTL, tests and bitstreams of one project. This one holds no code. It holds the [yellow: knowledge]: every project's status, every reusable module, every hard-won bug fix, every architecture decision, each linking out to the code it describes.
+   - r0: L='subtitle' V='SECOND BRAIN · THE HUB OF ALL THINGS' D=None
+   - r1: L='bubble' V='It is the hub. The code repos are the spokes.' D=None
+   img i0: alt='Comic cover: a chained figure whose brain is lifted out by two hands' cap=None
+== [1] s1-constellation key=constellation | K: repo-graph.yaml · generated 2026-07-23 | H: PANEL 1 · THE CONSTELLATION
+   B: One manifest knows every repo in the org: 1 control plane, 2 index stores, 22 satellites, each with its branch, release and head SHA. Pulses travel the links it records.
+   - r0: L='second-brain' V='hub' D=None
+   - r1: L='sb-index-corpus-01' V='store' D=None
+   - r2: L='sb-index-db' V='store' D=None
+   - r3: L='Encryption_Algos' V='no-ci' D=None
+   - r4: L='MIM_UART' V='ci' D=None
+   - r5: L='hft-tick-to-trade' V='ci' D=None
+   - r6: L='ad7606-adc-capture' V='ci' D=None
+   - r7: L='c1-anomaly-detector' V='ci' D=None
+   - r8: L='chaosengine-gpu' V='ci' D=None
+   - r9: L='ctu-canfd-96-node' V='ci' D=None
+   - r10: L='ethernet-mac-pl' V='ci' D=None
+   - r11: L='fd-qnn-zcu106-kit' V='ci' D=None
+   - r12: L='fpga-adas-ids' V='ci' D=None
+   - r13: L='gps-synchrophasor' V='ci' D=None
+   - r14: L='hls4ml-sweeps' V='ci' D=None
+   - r15: L='jetson-swarm' V='ci' D=None
+   - r16: L='kociemba-solver' V='ci' D=None
+   - r17: L='meghalaya-systolic-qnn' V='ci' D=None
+   - r18: L='particle-life-fpga' V='no-ci' D=None
+   - r19: L='ptp-irigb-timesync' V='ci' D=None
+   - r20: L='qrng' V='ci' D=None
+   - r21: L='rv32im-soft-core' V='ci' D=None
+   - r22: L='sttp-pmu-adc' V='ci' D=None
+   - r23: L='toe-10g-fpga' V='ci' D=None
+   - r24: L='zedboard-demos-suite' V='ci' D=None
+== [2] s2-records key=records | K: None | H: None
+   - r0: L='PROJECTS' V='68' D='Status, maturity, tools, metrics, and a link to the code satellite.' A='#00E5FF'
+   - r1: L='MODULES' V='111' D='Reusable VHDL entities: ports, status, dependencies.' A='#FFE600'
+   - r2: L='ERRORS' V='137' D='GHDL / Vivado failure patterns: symptom, fix, diagnosis.' A='#FF00FF'
+   - r3: L='DECISIONS' V='6' D='Architecture Decision Records, dated and reasoned.' A='#39FF14'
+   - r4: L='REFERENCES' V='36' D='Tool docs, external references, SOPs.' A='#FFFFFF'
+== [3] s3-errors key=errors | K: None | H: PANEL 2 · IT REMEMBERS EVERY MISTAKE
+   B: The largest folder is [yellow: errors/]: 137 recorded GHDL and Vivado failure patterns, each with the symptom, the fix and how it was found. This isn't a portfolio; it's an engineering memory whose biggest asset is the catalogue of mistakes already made.
+   img i0: alt='Stippled drawing of a face staring up at a sky full of floating eyes above a city of blocks' cap=None
+== [4] s4-errors-list key=errors-list | K: None | H: None
+   B: …and 129 more. Debugging becomes a lookup.
+   - r0: L='array-reset-defeats-bram-inference' V=None D=None
+   - r1: L='combinational-divider-on-critical-path-collapses-fmax' V=None D=None
+   - r2: L='behavioral-mem-model-uninitialized-shared-state-hangs' V=None D=None
+   - r3: L='c37-118-2-2024-format-word-bits-3-1-swapped' V=None D=None
+   - r4: L='c37-118-2-2024-freq-float-sends-deviation-not-actual' V=None D=None
+   - r5: L='c37-118-2-2024-leap-byte-wrong-value' V=None D=None
+   - r6: L='altera-mf-altsyncram-ghdl-substitution' V=None D=None
+   - r7: L='baremetal-xpar-instance-name-and-sdt-dma-lookup' V=None D=None
+== [5] s5-anatomy key=anatomy | K: None | H: PANEL 3 · ANATOMY OF A PROJECT RECORD
+   B: [gray: ---  # frontmatter, projects/*.md]
+[magenta: satellite]:  [cyan: code repo URL]
+[magenta: commit]:     [cyan: exact SHA it was written against]
+[magenta: maturity]:   Prototype
+[magenta: status]:     paused | active
+[magenta: tools]:      [...]
+[magenta: metrics]:
+  - value: ...
+    [green: provenance]: simulated | synthesized | measured
+[gray: ---]
+   - r0: L='note' V='shape as described in EXPLAINER.md, not a copied record' D=None
+== [6] s6-principles key=principles | K: None | H: None
+   - r0: L='PROVENANCE > OPINION' V=None D='The hub doesn\'t just say "3 scenarios passing". It says how that was established. Honesty about where a number came from is a schema field, not a habit.' A='#FF00FF'
+   - r1: L='PINNED TO A COMMIT' V=None D='Each record names its code repo and the exact commit, so knowledge and code can be diffed instead of silently drifting apart.' A='#00E5FF'
+== [7] s7-decisions key=decisions | K: None | H: THE DECISIONS
+   - r0: L='ADR-001' V='Vault structure' D=None
+   - r1: L='ADR-002' V='PS / PL crypto boundary' D=None
+   - r2: L='ADR-003' V='Agents directory consolidation' D=None
+   - r3: L='ADR-005' V='Cloud offload of submodule storage' D=None
+   - r4: L='ADR-006' V='Full reproducible cloud mirror' D=None
+== [8] s8-rebuild key=rebuild | K: None | H: PANEL 4 · REBUILD FROM NOTHING
+   B: RESUME-ON-NEW-DEVICE.md and bootstrap.sh bring the vault, retrieval engine, tools and multi-GB corpus back on an empty computer: about 30 minutes hands-on plus an unattended download.
+   - r0: L='note' V="ADR-006: restore data, don't regenerate it." D=None
+== [9] s9-limits key=limits | K: None | H: WHAT THE MASTERMIND CAN'T DO
+   - r0: L='No code, nothing to simulate. Verified only by being well-formed.' V=None D=None
+   - r1: L='Generated from the vault; hand edits are overwritten on the next export.' V=None D=None
+   - r2: L='Links need private-org access to resolve.' V=None D=None
+   - r3: L='repo-graph.yaml is a dated snapshot, not a live view.' V=None D=None
+   - r4: L='OKF v0.1 is an early schema, a partial projection of the full vault.' V=None D=None
+== [10] s10-links key=links | K: None | H: None
+   - r0: L='INDEX' V='sb-index-db · sb-index-corpus-01' D=None
+##### project-bitstream-llm | BITSTREAM LLM | tags: SPEC IN PROGRESS | stage: SPEC
+summary: [ Send me a paragraph on the bitstream LLM and it goes here verbatim. ]
+short: None
+seo: None
+##### project-swarm | DRONE CONTROL | tags: RTL · CONTROL · SENSOR FUSION | stage: SPEC
+summary: Attitude control in fabric instead of firmware: IMU fusion, a fixed-point rate loop and PWM generation with deterministic latency from sample to actuator. The argument for hardware here is jitter, not throughput.
+short: None
+seo: Drone control in fabric: IMU fusion, a fixed-point rate loop and PWM generation with deterministic latency from sample to actuator.
+== [0] s0-header key=header | K: FOLIO IX · PRJ_09 | H: Codex of the Swarm
+   B: on the flight of many machines, and how they keep from striking one another
+   - r0: L='mirror' V='nessuna macchina vola sola' D=None
+   img i0: alt="Leonardo's aerial screw" cap='Fig. A — the aerial screw. One rotor lifts one machine; this codex concerns many.'
+== [1] s1-proem key=proem | K: Every result below is simulated, in Gazebo Harmonic 8.11.0 with PX4 SITL. No real-hardware flight has ever been performed. Where the README and the claims matrix disagree, the matrix is right. | H: None
+   B: A ROS 2 and PX4 SITL multi-drone swarm package. It spans single-drone offboard control through to decentralised formation flight, area-coverage missions, collision avoidance and leader-failure reassignment, all driven from a single YAML config and one ros2 launch invocation. It speaks to PX4 through uXRCE-DDS and px4_msgs, not MAVROS.
+   - r0: L='nights of fault injection' V='98' D=None
+   - r1: L='launch logs re-parsed' V='4,855' D=None
+   - r2: L='runs that completed' V='2,852' D=None
+   - r3: L='tests pass · 6 need ROS 2' V='68 / 74' D=None
+== [2] s2-formation key=formation | K: LIBER I | H: Of Formation and Order
+   B: Three machines rise in a triangle: one leader at the origin, two followers set three paces behind and three to either side. The leader walks its path fifteen metres out and back at five metres' height; the followers keep station in its frame.
+
+Should the leader fall silent, each follower names the lowest-numbered peer still speaking. Every drone reaches the same answer from its own view, and no council is needed.
+== [3] s3-formation-note key=formation-note | K: None | H: None
+   B: INIT → ARM_OFFBOARD → FLY → LAND → DONE. Arming waits for 25 ticks of stable OFFBOARD.
+== [4] s4-formation-figure key=formation-figure | K: None | H: None
+   B: Fig. B — spawns from config/formation.yaml. Dashed rings mark MIN_DIST_SOFT, 1.5 m.
+== [5] s5-missions key=missions | K: None | H: Table of Missions Flown
+   B: Right column: min_dist_seen, all with 0 violations. The forced-collision run's raw log was not preserved.
+   - r0: L='Leader / follower triangle' V='≥ 1.50 m' D='Phase 7, three drones'
+   - r1: L='Consensus rendezvous' V='3.85 m' D='polygon vertices around centroid'
+   - r2: L='Rendezvous, five drones' V='2.36–2.56 m' D='pentagon, N = 5'
+   - r3: L='Area coverage' V='2.85 m' D='20 × 20 m lawnmower sectors'
+   - r4: L='Search & track' V='4.09 m' D='orbit at 2.5 m radius'
+   - r5: L='Forced collision' V='2.13 m' D='leader driven through a held peer'
+== [6] s6-plate key=plate | K: None | H: None
+   img i0: alt='Ink drawing of a swarm of craft descending over a lone figure' cap='Plate I — many craft, one sky. The question of Liber II is what happens when their messages arrive late.'
+== [7] s7-collisions key=collisions | K: LIBER II | H: Of Near Collisions
+   B: Three layers keep the machines apart: a clamp holding each setpoint 2.5 m from any peer, a quadratic repulsive velocity up to 4 m/s inside 1.5 m, and a full halt below 0.6 m. Across 98 nights, from 18 May to 24 August 2026, ten fault scenarios were injected and every surviving log re-parsed.
+== [8] s8-fig-separation key=fig-separation | K: metres · 0 to 3 | H: Fig. C — Worst Separation by Scenario
+   - r0: L='baseline' V='0.74' D=None
+   - r1: L='cpu_2' V='1.52' D=None
+   - r2: L='cpu_4' V='0.56' D=None
+   - r3: L='dds_delay_200' V='1.20' D=None
+   - r4: L='dds_delay_50' V='0.35' D=None
+   - r5: L='dds_loss_15' V='1.45' D=None
+   - r6: L='dds_loss_5' V='0.22' D=None
+   - r7: L='kill_follower' V='0.76' D=None
+   - r8: L='kill_leader' V='0.91' D=None
+   - r9: L='perception_stale' V='1.18' D=None
+== [9] s9-fig-hard-floor key=fig-hard-floor | K: 37 in all | H: Fig. D — Runs Below the Hard Floor (1.0 m)
+   - r0: L='baseline' V='1' D=None
+   - r1: L='cpu_2' V='0' D=None
+   - r2: L='cpu_4' V='1' D=None
+   - r3: L='dds_delay_200' V='0' D=None
+   - r4: L='dds_delay_50' V='16' D=None
+   - r5: L='dds_loss_15' V='0' D=None
+   - r6: L='dds_loss_5' V='17' D=None
+   - r7: L='kill_follower' V='1' D=None
+   - r8: L='kill_leader' V='1' D=None
+   - r9: L='perception_stale' V='0' D=None
+== [10] s10-flaw key=flaw | K: Status: open, never mitigated. | H: The Flaw, Honestly Kept
+   B: 64 of 2,852 completed runs fell below 1.5 m and 37 below 1.0 m; the worst came within 0.22 m. 33 of the 37 hard-floor breaches sit in two scenarios, dds_loss_5 and dds_delay_50.
+
+All three layers read peer position. Degrade the transport and the clamp clamps against stale data, repulsion pushes from a phantom, and the halt never arms.
+== [11] s11-held key=held | K: 2,003 runs died before their completion line and are not counted in the figures. | H: What Held
+   B: Under CPU stress at two cores, 441 runs recorded 0 violations with a worst separation of 1.52 m. Leader and follower kills recovered through decentralised reassignment.
+== [12] s12-perception key=perception | K: LIBER III | H: Of Sight and Maps
+   - r0: L='Camera.' V='x500_mono_cam → sensor_msgs/Image, 1280×960 rgb8 at ~25 fps.' D=None
+   - r1: L='Red marker.' V='HSV blob detection steers the vtrack mission; peers share detections.' D=None
+   - r2: L='Depth.' V='32FC1 depth alarms when an obstacle is closer than 3 m.' D=None
+   - r3: L='Frontiers.' V='Greedy auction assigns each drone its nearest unclaimed frontier.' D=None
+   - r4: L='RTAB-Map SLAM.' V='Pipeline built; the fused-map result was never preserved and is not substantiated.' D=None A='#9A3B26'
+   img i0: alt="Leonardo's ornithopter" cap='Fig. E — the ornithopter, a machine that had to see where it flew.'
+== [13] s13-colophon key=colophon | K: None | H: None
+   - r0: L='Instruments' V='Ubuntu 24.04 · ROS 2 Jazzy · Gazebo Harmonic 8.11.0 · PX4 main · uXRCE-DDS 3.0.1' D=None
+   - r1: L='The Manuscript' V='PROJECT_EVIDENCE/ holds the raw logs and the claims matrix.' D=None
+   - r2: L='Yet Unwritten' V='Real-hardware flight, and a collision layer that survives stale peer data.' D=None
+##### project-hft | HFT FPGA ALGORITHMS | tags: RTL · LOW LATENCY · FEED PARSING | stage: SPEC
+summary: Tick-to-trade in hardware: market-data feed parsing on the wire, an order book maintained in fabric and a decision path measured in nanoseconds. Every stage has to justify the cycle it costs.
+short: None
+seo: Tick-to-trade in FPGA fabric: market-data feed parsing on the wire, an in-fabric order book and a decision path measured in nanoseconds.
+== [0] s0-ticker key=ticker | K: None | H: None
+   - r0: L='ITCH' V='ADD BUY @100000' D=None A='#00FF7F'
+   - r1: L='ITCH' V='ADD SELL @100010' D=None A='#FF1744'
+   - r2: L='BBO' V='SPREAD 10' D=None A='#00BFFF'
+   - r3: L='STRAT' V='BUY 100 @100001' D=None A='#00FF7F'
+   - r4: L='RISK' V='PASS' D=None A='#00FF7F'
+   - r5: L='OUCH' V='4F 42 00 01 86 A1 00 00 00 64 00 00 00 01 0D 0A' D=None A='#FFFFFF'
+   - r6: L='LAT' V='78 CYC' D=None A='#00BFFF'
+   - r7: L='PARSE' V='6 CYC · 12×' D=None A='#00FF7F'
+   - r8: L='WNS' V='+1.828 ns' D=None A='#00BFFF'
+   - r9: L='IMPL_2P0' V='−0.245 ns' D=None A='#FF1744'
+   - r10: L='AAPL' V='400 PKTS · 0 GAPS' D=None A='#FFFFFF'
+   - r11: L='FILL' V='NET POS +100' D=None A='#00FF7F'
+== [1] s1-header key=header | K: PRJ_10 · CASE FILE · ZCU106 | H: TICK → TRADE
+   B: When an exchange sends a price update, whoever answers first gets the trade. This pipeline makes the whole decision in an FPGA: an ITCH market message comes in one side and a finished OUCH order leaves the other, a fixed handful of clock cycles later. PS is control-plane only.
+   - r0: L='CYC TICK-TO-TRADE' V='78' D=None A='#00FF7F'
+   - r1: L='CYC OF COMPUTE' V='≈6' D=None A='#00FF7F'
+   - r2: L='DEMOS MEET TIMING' V='12/13' D=None A='#00BFFF'
+   img i0: alt="Monopoly's Rich Uncle Pennybags holding an EAT THE RICH sign" cap='// the market maker earns the spread. The fastest one eats first.'
+== [2] s2-tagline key=tagline | K: None | H: A 100%-FABRIC HFT PIPELINE
+== [3] s3-pipeline key=pipeline | K: 01 | H: THE PIPELINE
+   B: every block bit-exact vs a Python golden model, then mutation-tested so a broken design is proven to fail · GHDL 4.1.0 + Vivado xsim 2025.1
+   - r0: L='itch_parser' V='GHDL + xsim · bit-exact' D='fields out of raw ITCH'
+   - r1: L='event_normalizer' V='218 records' D='clean internal events'
+   - r2: L='bbo_book' V='413 records' D='best bid and offer'
+   - r3: L='strategy_mm' V='18 records' D='market-maker quote'
+   - r4: L='risk_gate' V='42 cycles' D='hardware limit interlock' A='#FF1744'
+   - r5: L='ouch_encoder' V='8 frames' D='OUCH byte frame'
+   - r6: L='latency_ts' V='9 fires' D='in-fabric stopwatch'
+== [4] s4-latency key=latency | K: 02 | H: WHERE THE CYCLES GO
+   B: The parallel parser takes 8 bytes a cycle, the width of a 10G AXIS bus, and decodes every field of every message type in one cycle by speculating. Smaller, faster, and 12× lower latency. It assumes a 64-bit ingress from a 10G or 25G MAC.
+   - r0: L=None V='Timed replay with LOBSTER-derived gaps: wire-to-trade median 13 / p99 96 cyc, ≈43 / 320 ns at 300 MHz. latency_ts is last-tick-wins, a lower-bound proxy under bursts.' D=None
+== [5] s5-latency-split key=latency-split | K: serial ingest | H: FIG 1 · 78-CYCLE DECOMPOSITION
+   - r0: L='~72 · 36 BYTES × 2 CYC INGEST' V='72' D=None
+   - r1: L='compute ≈6 ▸' V='6' D=None
+== [6] s6-latency-parse key=latency-parse | K: serial vs parallel · cycles | H: FIG 2 · PARSE LATENCY
+   - r0: L='itch_parser' V='72' D='72'
+   - r1: L='itch_parser_par' V='6' D='6 · 12×' A='#00FF7F'
+== [7] s7-latency-table key=latency-table | K: PARSER | INGEST | LATENCY | FMAX (SYN) | LUT | FF | H: None
+   - r0: L='serial' V='1 B / 2 cyc | 72 cyc | ~572 MHz | 179 | 536' D=None
+   - r1: L='parallel' V='8 B / cyc | 6 cyc | ~1168 MHz | 17 | 167' D=None A='#00FF7F'
+== [8] s8-timing key=timing | K: 03 | H: TIMING CLOSURE
+== [9] s9-timing-wns key=timing-wns | K: ns · −0.5 to 3.5 | H: FIG 3 · WNS PER DEMO · xczu7ev-ffvc1156-2-e · VIVADO 2025.1
+   - r0: L='bbo_book' V='1.972' D=None
+   - r1: L='bbo_book_impl_2p0' V='0.05' D=None
+   - r2: L='event_normalizer' V='1.725' D=None
+   - r3: L='hft_tick_to_trade_top' V='1.828' D=None
+   - r4: L='hft_tick_to_trade_top_impl_2p0' V='-0.245' D=None
+   - r5: L='hft_tick_to_trade_top_impl_3p0' V='0.315' D=None
+   - r6: L='itch_parser' V='2.251' D=None
+   - r7: L='itch_parser_impl_2p0' V='0.302' D=None
+   - r8: L='latency_ts' V='3.28' D=None
+   - r9: L='ouch_encoder' V='3.287' D=None
+   - r10: L='risk_gate' V='2.065' D=None
+   - r11: L='selftest' V='0.597' D=None
+   - r12: L='strategy_mm' V='1.725' D=None
+== [10] s10-timing-cards key=timing-cards | K: None | H: None
+   - r0: L='TOP_IMPL_2P0' V='▲ VIOLATED' D='Routed. WNS −0.245 ns, TNS −0.525 ns. The aggressive stretch target.' A='#FF1744'
+   - r1: L='TOP_IMPL_3P0' V='● RECOVERED' D='Routed. WNS +0.315 ns, TNS 0. 751 LUT, 688 FF, 0 BRAM, 0 DSP.' A='#00FF7F'
+   - r2: L='HFT_TICK_TO_TRADE_TOP' V='● BASE' D='WNS +1.828 ns. Its report is marked Synthesized, not Routed. 688 FF, no BRAM or DSP.' A='#00BFFF'
+== [11] s11-trade key=trade | K: 04 | H: ONE TRADE, END TO END
+   - r0: L='BOOK · BID' V='100000' D=None A='#00FF7F'
+   - r1: L='BOOK · OFFER' V='100010' D=None A='#FF1744'
+   - r2: L='SPREAD' V='10' D=None A='#00BFFF'
+   - r3: L='INTENT' V='BUY 100 @ 100001' D=None
+   - r4: L='RISK' V='PASS' D='highlight' A='#00FF7F'
+== [12] s12-trade-frame key=trade-frame | K: None | H: OUCH-LITE FRAME · 16 BYTES · BIT-EXACT
+   - r0: L='4F 42' V=None D="'O' 'B'" A='#00FF7F'
+   - r1: L='00 01 86 A1' V=None D='price 100001' A='#00BFFF'
+   - r2: L='00 00 00 64' V=None D='qty 100' A='#FFFFFF'
+   - r3: L='00 00 00 01' V=None D=None A='#A0A0A0'
+   - r4: L='0D 0A' V=None D='CR LF' A='#FF1744'
+== [13] s13-trade-cards key=trade-cards | K: None | H: None
+   - r0: L='MOLDUDP64 INGRESS' V=None D='400 real AAPL packets, 0 gaps, 199 OUCH out, BBO bit-exact vs golden. GHDL and xsim.' A='#00BFFF'
+   - r1: L='SOUPBINTCP OVER TOE' V=None D='SYN / SYN-ACK / ACK, then the order leaves as a TCP data segment, seq 1001, PSH|ACK. Payload bit-exact.' A='#00BFFF'
+   - r2: L='CLOSED LOOP' V=None D='The exchange sends a fill back over the same session; fill_rx decodes it. net_position = +100.' A='#00FF7F'
+== [14] s14-payoff key=payoff | K: None | H: THE PAYOFF
+   B: Order out, fill in, inventory updated, all over one established TCP session. The loop closes in simulation: market data, decision, SoupBinTCP egress through the TOE, execution report back through fill_rx.
+   - r0: L=None V='Simulated, not traded. No exchange, no colocation, no money moved.' D=None
+   img i0: alt='Cartoon man in sunglasses hugging stacks of cash' cap='// net_position = +100'
+== [15] s15-risk key=risk | K: None | H: 05 RISK & HONEST SCOPE
+   B: risk_gate is a hardware interlock. An order that breaks position or size limits is blocked in the circuit, not logged by software downstream.
+   - r0: L=None V='No exchange feed or colocation. Latency is sim datapath cycles, not live wire-to-trade.' D=None
+   - r1: L=None V='No hardware run recorded on the ZCU106; silicon is the target.' D=None
+   - r2: L=None V='bbo_book is single-level: no depth, no order-id matching.' D=None
+   - r3: L=None V='strategy_mm emits one buy quote when spread ≥ threshold; sell side and inventory band are future work.' D=None
+   - r4: L=None V='OUCH-lite fixed 16-byte layout, not venue-exact.' D=None
+   img i0: alt='Monopoly man with empty hands above the word BROKE?' cap='// what the risk gate exists to prevent'
+== [16] s16-artefacts key=artefacts | K: None | H: None
+   - r0: L='REPO ▸ ' V='Upaasak/hft-tick-to-trade' D='· feat/parallel-top · private'
+   - r1: L=None V='source commit ba48246b' D=None
+##### project-ipdft | ipdft_channel_top | tags: RTL · DSP · ARTIX-7 | stage: IN VERIFICATION
+summary: Interpolated-DFT channel with CORDIC magnitude and phase. Closes timing at 148 MHz on Artix-7.
+short: None
+seo: ipdft_channel_top: an interpolated-DFT channel with CORDIC magnitude and phase, verified and timing-closed at 148 MHz on Artix-7.
+== [0] s0-header key=header | K: ▚▚ PRJ_06 · CASE FILE ▞▞ | H: POWER SYSTEM PROTOCOLS
+   B: A six-channel interpolated-DFT front end for grid instrumentation. Each channel windows its input, runs a sliding DFT bin, extracts magnitude and phase with a CORDIC, and differentiates frequency to get ROCOF. One clock domain, fixed point throughout, no vendor IP.
+
+It exists because a commercial PMU front end costs more than the lab's annual budget, and because it is a good excuse to learn where a fixed-point error budget goes wrong.
+   - r0: L='TOP MODULE' V='ipdft_channel_top' D=None
+== [1] s1-build-status key=build-status | K: None | H: BUILD.STATUS
+   B: IN VERIFICATION
+   - r0: L='TARGET' V='XC7A100T-1' D=None
+   - r1: L='LANGUAGE' V='VERILOG-2005' D=None
+   - r2: L='CHANNELS' V='6' D=None
+   - r3: L='FMAX' V='148 MHz' D=None
+   - r4: L='WNS' V='+0.62 ns' D=None
+== [2] s2-schematic key=schematic | K: 6 CHANNELS · CORDIC MAG/PHASE · ROCOF | H: FIG 1 ── ipdft_channel_top · RTL ELABORATED
+== [3] s3-datapath key=datapath | K: 01 | H: DATAPATH
+   - r0: L='STAGE 1' V='WINDOW' D='Hann coefficients in a single BRAM, shared across channels by time multiplexing. Q1.15 in, Q2.30 out, truncation error bounded at 2⁻¹⁴.'
+   - r1: L='STAGE 2' V='SLIDING DFT BIN' D='Recursive bin update with leakage damping, five bins per channel. Guard bits sized from the worst-case input rather than from optimism.'
+   - r2: L='STAGE 3' V='CORDIC MAG / PHASE' D='16-iteration vectoring CORDIC, one shared engine, arctan table in ROM. Gain compensated at the output, not per iteration.'
+   - r3: L='STAGE 4' V='IPDFT CORRECTION' D='Three-point interpolation over neighbouring bins to recover off-bin frequency, then a differentiator for ROCOF with a configurable window.'
+== [4] s4-verification key=verification | K: 02 | H: VERIFICATION
+   - r0: L='Directed sine sweep, 45–65 Hz' V='cocotb' D='PASS'
+   - r1: L='Off-bin frequency, 0.01 Hz steps' V='cocotb' D='PASS'
+   - r2: L='Harmonic + noise, constrained random' V='SV / UVM' D='PASS'
+   - r3: L='Saturation and overflow assertions' V='SVA' D='PASS'
+   - r4: L='ROCOF step response vs. golden model' V='python' D='2 FAILS'
+   - r5: L='Channel-to-channel isolation' V='SV / UVM' D='OPEN'
+== [5] s5-coverage key=coverage | K: None | H: COVERAGE
+   - r0: L='STATEMENT' V='99.1 %' D=None
+   - r1: L='BRANCH' V='97.4 %' D=None
+   - r2: L='FUNCTIONAL' V='96.4 %' D=None
+== [6] s6-defect key=defect | K: None | H: OPEN DEFECT · DEF-014
+   B: ROCOF overshoots by 4.2 % on a 2 Hz/s step when the differentiator window is 4 samples. Suspected guard-bit truncation in stage 4.
+   - r0: L='OWNER' V='unassigned' D=None
+== [7] s7-remaining key=remaining | K: None | H: WHAT IS LEFT
+   - r0: L='Close DEF-014 and re-run the ROCOF suite.' V=None D=None
+   - r1: L='Channel isolation testbench, currently unwritten.' V=None D=None
+   - r2: L='Bench capture against a signal generator, not just simulation.' V=None D=None
+== [8] s8-artefacts key=artefacts | K: None | H: ARTEFACTS
+   B: Reports, seeds and constraint files ship with the repository. Ask if you want the raw waveforms.
+   - r0: L='SCHEM' V='schematic.pdf — not yet uploaded' D=None

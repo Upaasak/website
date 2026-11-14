@@ -349,9 +349,9 @@ class Component extends DCLogic {
     ],
     ctas: [{ label: '[ ▸ SEE THE WORK ]', href: 'projects.html' }],
     hero: { kicker: 'MARK ── FIVE STAGES OF STANDING UP', heading: 'INK · FIVE FRAMES' },
-    status: [['FOUNDED', '2026'], ['MEMBERS', '7 ACTIVE'], ['TARGETS', 'ARTIX-7 · ZYNQ · SKY130'], ['LANGUAGES', 'SV · VHDL · PYTHON'], ['BENCHES', '2 · SHARED']]
+    status: [['FOUNDED', '2026'], ['MEMBERS', '7 ACTIVE'], ['TARGETS', 'ZCU106 · ZEDBOARD · CUSTOM 17EV'], ['LANGUAGES', 'SV · VHDL · PYTHON'], ['BENCHES', '2 · SHARED']]
       .map(([label, value]) => ({ label, value })),
-    statusNote: 'Open to collaborators, tool donations and sponsored blocks.',
+    statusNote: 'ASIC / FPGA verification, from spec to signoff.',
     tracks: [
       { label: 'TRACK A', value: 'VERIFY', detail: "Testbenches, coverage closure, assertions. UVM where it earns its keep, cocotb where it doesn't. Every block ships with a signed-off report." },
       { label: 'TRACK B', value: 'BUILD', detail: 'RTL for instrumentation and DSP — filters, transforms, CORDIC, control. Synthesised, placed, timed on hardware we can actually put a probe on.' },
@@ -379,7 +379,7 @@ class Component extends DCLogic {
     ].map((f) => ({ ...f, alt: f.title, href: 'projects.html' })),
     moreBlocks: '+ 6 MORE BLOCKS IN THE QUEUE',
     news: [
-      { date: '2026-08-14', title: 'ipdft_channel_top closes timing at 148 MHz on Artix-7' },
+      { date: '2026-08-14', title: 'ipdft_channel_top closes timing at 148 MHz' },
       { date: '2026-07-30', title: 'Second bench online — shared JTAG and scope access for all members' },
     ],
     site: { footerBlurb: 'Student-run ASIC / FPGA hardware verification lab.', email: 'whistleblowerlabs@gmail.com' },

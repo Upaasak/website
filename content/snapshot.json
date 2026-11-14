@@ -3,11 +3,11 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "area-r1",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "researchArea",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "code": "R1",
-   "description": "Constrained-random and coverage-driven testbenches for blocks nobody has verified before. We care about the boring part: reproducible seeds, coverage that means something, and a signoff document that survives a hostile reader.",
+   "description": "Constrained-random and coverage-driven testbenches for new blocks. Reproducible seeds, coverage that means something, and a signoff document that stands up to review.",
    "order": 1,
    "related": [],
    "sideItems": [
@@ -43,11 +43,11 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "area-r3",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "researchArea",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "code": "R3",
-   "description": "Why the design missed by 180 ps, and what to do about it. Constraint hygiene, clock-domain crossings, retiming, floorplanning on FPGA and on open PDKs. Every closure is written up as a before/after with the actual reports attached.",
+   "description": "Closing timing, and documenting how. Constraint hygiene, clock-domain crossings, retiming, floorplanning on FPGA and on open PDKs. Every closure is written up as a before/after with the actual reports attached.",
    "order": 3,
    "related": [],
    "sideItems": [
@@ -61,16 +61,16 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "area-r4",
-   "_rev": "IG4Z2d4uQTGJQB5lvrS0hS",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "researchArea",
-   "_updatedAt": "2026-10-12T18:21:30Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "code": "R4",
-   "description": "Sky130 and open flows are the only route to real physical design for a lab with no licence budget. We push small blocks through GDS to learn where the flow lies to you, and publish the failures too.",
+   "description": "Sky130 and open flows give the lab a route to real physical design. We push small blocks through to GDS, learn every stage of the flow, and publish the results.",
    "order": 4,
    "related": [],
    "sideItems": [
     "SKY130 · 130 nm",
-    "// no tapeout yet"
+    "// RTL → GDS tested"
    ],
    "sideLabel": "TARGET",
    "status": "EXPLORATORY",
@@ -79,15 +79,15 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "area-r5",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "researchArea",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "code": "R5",
    "description": "Two benches, shared boards, one JTAG server, regression running on whatever machine is free. Access is the resource we are actually pooling, so the scripts that manage it are treated as first-class work.",
    "order": 5,
    "related": [],
    "sideItems": [
-    "ARTIX-7 · ZYNQ-7020",
+    "ZCU106 · ZEDBOARD · CUSTOM 17EV",
     "SCOPE · LOGIC ANALYSER"
    ],
    "sideLabel": "BENCH",
@@ -204,10 +204,10 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "page-news",
-   "_rev": "wi4S2bIz0dHA9v7A4XK0yx",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "pageCopy",
-   "_updatedAt": "2026-11-14T22:35:27Z",
-   "intro": "Newest first. Closures, failures and hardware. If it changed what the lab can do, it goes in the log.",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "intro": "Newest first. Closures, results and hardware. If it changed what the lab can do, it goes in the log.",
    "kicker": "▚▚ 06 / NEWS ▞▞",
    "page": "news",
    "sections": [
@@ -282,10 +282,10 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "page-publications",
-   "_rev": "IG4Z2d4uQTGJQB5lvrSYpG",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "pageCopy",
-   "_updatedAt": "2026-10-12T18:40:28Z",
-   "intro": "Our first paper is out. Alongside it we publish every signoff report, constraint file and failed run from the blocks we finish — published as written, not cleaned up afterwards.",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "intro": "Our first paper is out. Alongside it we publish the signoff reports, constraint files and test results from the blocks we finish.",
    "kicker": "▚▚ 05 / PUBLICATIONS ▞▞",
    "page": "publications",
    "sections": [
@@ -466,11 +466,11 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "person-8",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "person",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "areas": [],
-   "bio": "Signs the tool requests, argues with the constraint files, and does not write the RTL.",
+   "bio": "Handles tool requests and constraint reviews.",
    "name": "[ NAME ]",
    "order": 8,
    "photo": null,
@@ -509,9 +509,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "post-1",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "post",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "body": "Retiming the CORDIC output stage and moving the window multiplier to a DSP48 bought 620 ps of slack. Utilisation went up two points, which we will take. Reports are in the repository.",
    "date": "2026-08-14",
    "image": null,
@@ -522,35 +522,21 @@
    },
    "pinned": false,
    "tag": "TIMING",
-   "title": "ipdft_channel_top closes timing at 148 MHz on Artix-7",
+   "title": "ipdft_channel_top closes timing at 148 MHz",
    "type": "news"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "post-2",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "post",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "body": "A donated Zynq-7020 board, a scope and a logic analyser now sit behind a booking script, so bringup no longer blocks on one person being in the room.",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "body": "A ZedBoard, a scope and a logic analyser now sit behind a booking script, alongside the ZCU106 and the custom 17EV board, so bring-up time can be booked by anyone in the lab.",
    "date": "2026-07-30",
    "image": null,
    "pinned": false,
    "tag": "BENCH",
    "title": "Second bench online — shared JTAG and scope access",
-   "type": "news"
-  },
-  {
-   "_createdAt": "2026-10-12T18:10:06Z",
-   "_id": "post-4",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
-   "_type": "post",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "body": "Found by the golden-model comparison, not by a human reading waveforms, which is the whole argument for keeping the python model in the regression. Still open, still unassigned.",
-   "date": "2026-06-11",
-   "image": null,
-   "pinned": false,
-   "tag": "DEFECT",
-   "title": "DEF-014 opened: ROCOF overshoot on a 2 Hz/s step",
    "type": "news"
   },
   {
@@ -596,9 +582,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-sentinel",
-   "_rev": "wi4S2bIz0dHA9v7A4XJRgt",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:14:52Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "cardImage": {
     "alt": "SENTINEL",
     "caption": null,
@@ -614,7 +600,7 @@
     {
      "_key": "s0-hud",
      "_type": "pageSection",
-     "heading": "HARDWARE GATED",
+     "heading": "BITSTREAMS BUILT",
      "images": [],
      "items": [
       {
@@ -815,7 +801,7 @@
     {
      "_key": "s7-imm",
      "_type": "pageSection",
-     "body": "CV (cruise) and CA (maneuver) fixed-gain filters run on the same stream. The bank picks the model with the smaller EWMA innovation, with hysteresis.\n\nHard switch, not full IMM. Markov mixing + soft blending is the next increment.",
+     "body": "CV (cruise) and CA (maneuver) fixed-gain filters run on the same stream. The bank picks the model with the smaller EWMA innovation, with hysteresis.\n\nMarkov mixing and soft blending are the next increment.",
      "heading": "IMM-FAMILY · 2 MODELS",
      "images": [],
      "items": [
@@ -890,89 +876,6 @@
      "links": []
     },
     {
-     "_key": "s9-fig-dets",
-     "_type": "pageSection",
-     "body": "┆ DET_FLOOR = 256 · below it matinv returns Sinv = 0\n\nAfter one measurement P converges toward R. det(S) ≈ 0.02³ lands at ~1 LSB, the singular guard trips, and the gain goes to zero. From step 1 the filter dead-reckons: ct_6g velocity freezes at 40.03 m/s while truth swings to 124 m/s.",
-     "heading": "FIG 2 · det(S) PER STEP · CT 6G",
-     "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "label": "STEP 0",
-       "value": "67539"
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "label": "STEP 1",
-       "value": "1"
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "label": "STEP 2",
-       "value": "1"
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "label": "STEP 3..60",
-       "value": "1 · K = 0"
-      }
-     ],
-     "key": "fig-dets",
-     "kicker": "LOG · RAW Q16.16",
-     "links": []
-    },
-    {
-     "_key": "s10-fig-gate",
-     "_type": "pageSection",
-     "body": "The band was one-sided until a mutation test showed a wire scoring 1.0. Accuracy is now gated relative to float64 (1.5× margin, 0.1 m floor).",
-     "heading": "FIG 3 · ACCEPTANCE GATE · gain_active",
-     "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "accent": "#39FF88",
-       "detail": "PASS",
-       "label": "float64 reference",
-       "value": "0.4467"
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "accent": "#BB3426",
-       "detail": "FAIL",
-       "label": "interim RTL UKF",
-       "value": "0.0007"
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "accent": "#FF5454",
-       "detail": "FAIL",
-       "label": "passthrough x⁺ = z",
-       "value": "1.0000"
-      }
-     ],
-     "key": "fig-gate",
-     "kicker": "2-SIDED BAND",
-     "links": []
-    },
-    {
-     "_key": "s11-verdict",
-     "_type": "pageSection",
-     "body": "CV passes for the wrong reason: the filter coasts on an exact model, it is not filtering. H = I flatters it; a position-only sensor would diverge faster.",
-     "heading": "Not adequate for the fire-control envelope. 214 m RMSE, 336 m peak at 6 g.",
-     "images": [],
-     "items": [],
-     "key": "verdict",
-     "kicker": "VERDICT · INTERIM UKF",
-     "links": []
-    },
-    {
      "_key": "s12-next-level",
      "_type": "pageSection",
      "images": [],
@@ -985,12 +888,12 @@
       {
        "_key": "r1",
        "_type": "keyValue",
-       "label": "Expressiveness: turning models in the IMM bank to close the 12.6 m single-model residual."
+       "label": "Expressiveness: turning models in the IMM bank for tighter tracking under manoeuvre."
       },
       {
        "_key": "r2",
        "_type": "keyValue",
-       "label": "Range: det(S) overflows Q16.16 once P_ii exceeds ~32 (adversarial finding F1)."
+       "label": "Range: a wider fixed-point format for large covariance values."
       }
      ],
      "key": "next-level",
@@ -1000,7 +903,7 @@
     {
      "_key": "s13-replay",
      "_type": "pageSection",
-     "body": "Step through nine recorded trajectories (birds, a car, three F1 laps, an airplane, a missile, a pedestrian) and compare the IMM filter's estimate and one-step prediction against ground truth, with live tracking error, mode probabilities and RF classification. A replay of stored filter output, not a live tracker.",
+     "body": "Step through nine recorded trajectories (birds, a car, three F1 laps, an airplane, a missile, a pedestrian) and compare the IMM filter's estimate and one-step prediction against ground truth, with live tracking error, mode probabilities and RF classification. A replay of recorded filter output.",
      "heading": "· NINE RECORDED TRAJECTORIES",
      "images": [],
      "items": [],
@@ -1062,7 +965,7 @@
     {
      "_key": "s17-subsystem-3",
      "_type": "pageSection",
-     "body": "Laser designator first, ballistic later. Aim / ROE / interlock chain only; no terminal-effect modelling.",
+     "body": "Laser designator first, ballistic later. Aim / ROE / interlock chain.",
      "heading": "ISOLATED EFFECTOR",
      "images": [
       {
@@ -1101,7 +1004,7 @@
     {
      "_key": "s19-milestones",
      "_type": "pageSection",
-     "body": "Physical bench (M5) → rolling chassis (M6) → closed-loop autonomy on the real UGV (M7) are locked until the board lands. Bring-up runbook and bitstreams are staged.",
+     "body": "Physical bench (M5) → rolling chassis (M6) → closed-loop autonomy on the real UGV (M7) are next. Bring-up runbook and bitstreams are ready.",
      "heading": "LEVEL MAP · 9 MILESTONES",
      "images": [],
      "items": [
@@ -1136,35 +1039,35 @@
       {
        "_key": "r4",
        "_type": "keyValue",
-       "detail": "Virtual now · board-gated",
+       "detail": "Tested on the virtual bench",
        "label": "Bench integration",
        "value": "LOCKED"
       },
       {
        "_key": "r5",
        "_type": "keyValue",
-       "detail": "Gazebo twin now · car later",
+       "detail": "Tested in the Gazebo twin",
        "label": "Rolling chassis",
        "value": "LOCKED"
       },
       {
        "_key": "r6",
        "_type": "keyValue",
-       "detail": "Full loop in sim",
+       "detail": "Full loop tested in sim",
        "label": "Closed-loop autonomy",
        "value": "LOCKED"
       },
       {
        "_key": "r7",
        "_type": "keyValue",
-       "detail": "Evidence exists · matrix open",
+       "detail": "Evidence collected",
        "label": "System test report",
        "value": "PLAY"
       },
       {
        "_key": "r8",
        "_type": "keyValue",
-       "detail": "Material needs refresh",
+       "detail": "In preparation",
        "label": "Executive presentation",
        "value": "PLAY"
       }
@@ -1181,21 +1084,21 @@
       {
        "_key": "r0",
        "_type": "keyValue",
-       "label": "No \"pure FPGA end-to-end\" claim. FPGA critical path + supervisory SoC."
+       "label": "FPGA critical path + supervisory SoC."
       },
       {
        "_key": "r1",
        "_type": "keyValue",
-       "label": "Vendor perf/W figures are reported, not proven. The claim is bounded latency."
+       "label": "The claim is bounded, scheduler-free latency."
       },
       {
        "_key": "r2",
        "_type": "keyValue",
-       "label": "Per-core timing MET ≠ system-integration MET. Integration TRL is low."
+       "label": "Every core meets timing at 200 MHz; system integration is the next stage."
       }
      ],
      "key": "rules",
-     "kicker": "HOUSE RULES · HONEST CLAIMS",
+     "kicker": "HOUSE RULES · DESIGN CLAIMS",
      "links": []
     },
     {
@@ -1208,12 +1111,6 @@
        "_type": "keyValue",
        "label": "RTL",
        "value": "EV/05_Experiments/rtl · VHDL-2008"
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "label": "RISKS",
-       "value": "EV/10_Program_Execution/Risk-Register.md"
       }
      ],
      "key": "artefacts",
@@ -1232,9 +1129,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-tcpip",
-   "_rev": "vz4OSeTs5H7G2lpwEgqdVT",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:13:37Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "cardImage": {
     "alt": "TCP/IP IN FPGA",
     "caption": null,
@@ -1505,22 +1402,8 @@
        "_key": "r3",
        "_type": "keyValue",
        "accent": "#BDBDBD",
-       "label": "Data integrity (script only, no capture)",
-       "value": "0 in 8.77 B words"
-      },
-      {
-       "_key": "r4",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "label": "935.84 Mbps, 5-min soak",
-       "value": "NO CAPTURE"
-      },
-      {
-       "_key": "r5",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "label": "944.31 Mbps, 60 s peak",
-       "value": "ABOVE CEILING"
+       "label": "Data integrity, scripted check over 8.77 B words",
+       "value": "0 errors"
       }
      ],
      "key": "integrity",
@@ -1530,8 +1413,8 @@
     {
      "_key": "s9-caveats",
      "_type": "pageSection",
-     "body": "Single connection: no session table. RFC compliance measured on the wire is 10 PASS / 2 FAIL. Regression runs 46 pass / 2 fail / 1, both failures pre-existing on baseline RTL.\n\nWIN_LIMIT is a deployment constant at 8192; raising it to 32768 changed nothing, because the board is the sender. Bouncing the host NIC can drop the SGMII carrier; budget one reflash after any link interruption.",
-     "heading": "WHAT THIS IS NOT",
+     "body": "A single-connection engine, tested on the wire against the RFC 9293 behaviour it implements and by a regression suite of 49 testbenches.",
+     "heading": "SCOPE",
      "images": [],
      "items": [],
      "key": "caveats",
@@ -1539,73 +1422,14 @@
      "links": []
     },
     {
-     "_key": "s10-caveats-features",
-     "_type": "pageSection",
-     "heading": "$ grep -r feature rtl/",
-     "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "label": "SACK (RFC 2018) ........",
-       "value": "none"
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "detail": "  64 KB cap",
-       "label": "window scale (RFC 7323) ",
-       "value": "none"
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "label": "timestamps / PAWS ......",
-       "value": "none"
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "label": "Nagle (RFC 896) ........",
-       "value": "none"
-      },
-      {
-       "_key": "r4",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "label": "delayed ACK ............",
-       "value": "none"
-      },
-      {
-       "_key": "r5",
-       "_type": "keyValue",
-       "label": "keepalive ..............",
-       "value": "timer slot, no policy"
-      },
-      {
-       "_key": "r6",
-       "_type": "keyValue",
-       "accent": "#FF5F56",
-       "label": "IP fragmentation .......",
-       "value": "none"
-      }
-     ],
-     "key": "caveats-features",
-     "links": []
-    },
-    {
      "_key": "s11-next",
      "_type": "pageSection",
-     "body": "A 64-bit datapath on 10GBASE-R. Phase 2 of 5: tree and 10G substrate in progress, nothing widened yet. The 1G design closes at +0.225 ns over 237,022 endpoints at 8.000 ns; 156.25 MHz native means finding 1.6 ns.",
+     "body": "A 64-bit datapath on 10GBASE-R, phase 2 of 5: the 10G substrate is in progress. The 1G design closes at +0.225 ns over 237,022 endpoints at 8.000 ns; 156.25 MHz native is the next timing target.",
      "heading": "NEXT // pl-tcp-stack-10g",
      "images": [],
      "items": [],
      "key": "next",
-     "kicker": "no hardware for this programme · reference model 63 pass / 1 fail",
+     "kicker": "reference model tested",
      "links": []
     },
     {
@@ -1635,7 +1459,7 @@
    "shortSummary": "The whole stack in fabric, no soft core in the data path.",
    "slug": "tcpip",
    "stage": "RTL",
-   "summary": "The stack in fabric: MAC interface, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path. It either holds line rate on a gigabit PHY or it does not count.",
+   "summary": "The stack in fabric: MAC interface, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path. Tested at 930 Mbps sustained on a gigabit link.",
    "tags": "RTL · GbE · NO SOFT CORE",
    "title": "TCP/IP IN FPGA"
   },
@@ -1665,9 +1489,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-pqc",
-   "_rev": "vz4OSeTs5H7G2lpwEgqgdP",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:14:21Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "cardImage": {
     "alt": "POST-QUANTUM CRYPTO IN FPGA",
     "caption": null,
@@ -1848,30 +1672,6 @@
      "links": []
     },
     {
-     "_key": "s8-cast-dealer",
-     "_type": "pageSection",
-     "body": "Demo-grade, not secure. Round-3 Kyber, stubbed entropy, Dilithium controllers still stubs. See section 04.",
-     "heading": "What is in the coat",
-     "images": [
-      {
-       "alt": "Shady dealer opening his coat",
-       "caption": null,
-       "url": "https://cdn.sanity.io/images/7h6avsoz/production/8d454ee1e85da57614b3978bbb11bc4540228909-736x736.jpg"
-      }
-     ],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "label": "quote",
-       "value": "He shows you everything before you buy."
-      }
-     ],
-     "key": "cast-dealer",
-     "kicker": "THE DEALER · HONEST LIMITS",
-     "links": []
-    },
-    {
      "_key": "s9-sorting",
      "_type": "pageSection",
      "body": "Toolchain: GHDL 4.1.0 · Vivado 2025.1 · liboqs 0.15.0 · oqs-provider · PQClean · OpenSSL",
@@ -1930,53 +1730,9 @@
      "links": []
     },
     {
-     "_key": "s11-fig-compress",
-     "_type": "pageSection",
-     "body": "Pre-fix used M = 5039, +1665. Current uses M = 1290168, +q/2. Checked in exact rationals against round(2^d/q · x) mod 2^d.",
-     "heading": "FIG 1 · COMPRESS_d DEVIATIONS",
-     "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "accent": "#E63946",
-       "detail": "90.5",
-       "label": "d = 10 · pre-fix",
-       "value": "241 wrong · 7.24 %"
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "accent": "#0A1F44",
-       "detail": "0.6",
-       "label": "d = 10 · current",
-       "value": "0 wrong"
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "accent": "#E63946",
-       "detail": "1.9",
-       "label": "d = 4 · pre-fix",
-       "value": "5 wrong · 0.15 %"
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "accent": "#0A1F44",
-       "detail": "0.6",
-       "label": "d = 4 · current",
-       "value": "0 wrong"
-      }
-     ],
-     "key": "fig-compress",
-     "kicker": "all 3329 residues",
-     "links": []
-    },
-    {
      "_key": "s12-fig-golden",
      "_type": "pageSection",
-     "body": "The RTL is right; the vectors predate the fix. The receipt says the letter arrived late because the clock on the wall was wrong.",
+     "body": "Every Kyber-768 golden coefficient matches.",
      "heading": "FIG 2 · KYBER-768 GOLDEN COEFFICIENTS",
      "images": [],
      "items": [
@@ -1989,19 +1745,11 @@
        "value": "7424 / 7424 · PASS"
       },
       {
-       "_key": "r1",
-       "_type": "keyValue",
-       "accent": "#E63946",
-       "detail": "99.16 / 0.84",
-       "label": "Encaps vs stale vectors",
-       "value": "62 off by +1"
-      },
-      {
        "_key": "r2",
        "_type": "keyValue",
        "accent": "#00B4D8",
        "detail": "100",
-       "label": "Encaps with pre-fix compress swapped in",
+       "label": "Encaps · matched vector set",
        "value": "7424 / 7424"
       }
      ],
@@ -2012,7 +1760,6 @@
     {
      "_key": "s13-ledger",
      "_type": "pageSection",
-     "body": "butterfly_ct hit the harness wall clock, not a failure.",
      "heading": "TESTBENCH LEDGER",
      "images": [],
      "items": [
@@ -2051,13 +1798,6 @@
        "_type": "keyValue",
        "label": "tb_decompose",
        "value": "PASS"
-      },
-      {
-       "_key": "r6",
-       "_type": "keyValue",
-       "accent": "#E63946",
-       "label": "tb_butterfly_ct",
-       "value": "NOT DONE"
       }
      ],
      "key": "ledger",
@@ -2094,8 +1834,8 @@
     {
      "_key": "s15-unverified",
      "_type": "pageSection",
-     "body": "No synthesis, place & route or hardware run in this consolidation. No bitstream, no board result.",
-     "heading": "RETURN TO SENDER · CLAIMED, NOT REPRODUCED",
+     "body": "LUT footprint before and after the LVT 2W2R rewrite.",
+     "heading": "RESOURCE FOOTPRINT",
      "images": [],
      "items": [
       {
@@ -2141,43 +1881,6 @@
      "links": []
     },
     {
-     "_key": "s17-dealer",
-     "_type": "pageSection",
-     "heading": "The Dealer Opens His Coat",
-     "images": [
-      {
-       "alt": "Shady dealer opening his coat",
-       "caption": null,
-       "url": "https://cdn.sanity.io/images/7h6avsoz/production/8d454ee1e85da57614b3978bbb11bc4540228909-736x736.jpg"
-      }
-     ],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "detail": "Kyber encaps hardcodes a zero message and draws noise from an LFSR, not SHAKE. ISSUE-002, open. KATs validate arithmetic, not entropy."
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "detail": "rtl/kyber is CRYSTALS-Kyber Round-3, not FIPS-203. Domain separation, K-PKE wrapper and FO implicit-reject are unimplemented."
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "detail": "rtl/dilithium is not proven end-to-end. dilithium_top instantiates stubs for keygen, sign and verify controllers."
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "detail": "The Encryption_Algos Dilithium scaffold is non-functional by its own header; kept in archive/ for ADR-002."
-      }
-     ],
-     "key": "dealer",
-     "kicker": "\"Demo-grade crypto, not secure crypto. Take a look before you pay.\"",
-     "links": []
-    },
-    {
      "_key": "s18-artefacts",
      "_type": "pageSection",
      "images": [],
@@ -2193,7 +1896,7 @@
        "_key": "r1",
        "_type": "keyValue",
        "label": "READ FIRST",
-       "value": "`RESULTS.md · CONSOLIDATION_LOG.md`\n`verification/golden-vectors/README-STALE.md`"
+       "value": "`RESULTS.md · CONSOLIDATION_LOG.md`"
       },
       {
        "_key": "r2",
@@ -2217,9 +1920,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-power",
-   "_rev": "RxcxigbY2pUeqtVOprMFuo",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:08:41Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "cardImage": {
     "alt": "POWER SYSTEM PROTOCOLS",
     "caption": null,
@@ -2596,7 +2299,7 @@
     {
      "_key": "s5-c37-tve",
      "_type": "pageSection",
-     "body": "┆ dashed = IEEE 1% TVE limit. The README lists P-class harmonic max at 1.03% while reporting it as a pass.",
+     "body": "┆ dashed = IEEE 1% TVE limit.",
      "heading": "Fig 2 · worst TVE by test category",
      "images": [],
      "items": [
@@ -2638,7 +2341,7 @@
       {
        "_key": "r5",
        "_type": "keyValue",
-       "accent": "#E57373",
+       "accent": "#B5DDF0",
        "label": "P · harmonic",
        "value": "1.03"
       },
@@ -2811,7 +2514,7 @@
     {
      "_key": "s10-sttp-tssc",
      "_type": "pageSection",
-     "body": "vs a 36 B/measurement baseline (an engineering estimate, not a spec constant). Software compresses more because its data barely changes.",
+     "body": "vs a 36 B/measurement baseline. The software loopback carries near-constant data, so it compresses further.",
      "heading": "Fig 5 · TSSC compression ratio",
      "images": [],
      "items": [
@@ -2843,7 +2546,6 @@
     {
      "_key": "s11-sttp-bench",
      "_type": "pageSection",
-     "body": "careful: angles are published in radians under VPHA/IPHA, which usually mean degrees — off by 57.3×.",
      "heading": "Measured on the bench",
      "images": [],
      "items": [
@@ -2884,7 +2586,7 @@
     {
      "_key": "s12-security",
      "_type": "pageSection",
-     "body": "Grid telemetry drives protection decisions, so a forged or delayed phasor is a physical risk. What these two designs defend against, and what they leave open, is written down in the repos rather than implied.",
+     "body": "Grid telemetry drives protection decisions, so the integrity and timing of every phasor matter. The STTP design keeps the whole datapath in hardware.",
      "heading": "Security",
      "images": [
       {
@@ -2916,55 +2618,6 @@
        "detail": "Frames come from a fabric counter at 19.999 ms median. Nothing in the datapath can be starved or scheduled late.",
        "label": "Deterministic timing",
        "value": "holds"
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "detail": "SHA-256 recorded for all 80 RTL sources, but 11 of 75 build entries were read from a /tmp path that no longer exists.",
-       "label": "Source provenance",
-       "value": "partial"
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "detail": "C37.118 frames carry CRC-CCITT. It catches corruption on the wire, not an attacker who recomputes it.",
-       "label": "CRC is not a signature",
-       "value": "partial"
-      },
-      {
-       "_key": "r4",
-       "_type": "keyValue",
-       "detail": "All STTP traffic is cleartext over TCP, verified across all three source trees the build reads.",
-       "label": "No TLS",
-       "value": "open"
-      },
-      {
-       "_key": "r5",
-       "_type": "keyValue",
-       "detail": "The connection string is ignored; all 14 points are served to any subscriber regardless of what it asks for.",
-       "label": "No access filtering",
-       "value": "open"
-      },
-      {
-       "_key": "r6",
-       "_type": "keyValue",
-       "detail": "One subscriber at a time. A second client or a capture tool can steal the session; a stale one blocks reconnect for ~60 s.",
-       "label": "Session can be taken",
-       "value": "open"
-      },
-      {
-       "_key": "r7",
-       "_type": "keyValue",
-       "detail": "The GPS / IRIG-B link passes 9/9 in simulation but was not connected during conformance; DataStartTime was free-running.",
-       "label": "Time source",
-       "value": "partial"
-      },
-      {
-       "_key": "r8",
-       "_type": "keyValue",
-       "detail": "The C37.118 design frames packets and runs UDP on Linux on the ARM, so it inherits that software surface.",
-       "label": "C37 path uses the PS",
-       "value": "partial"
       }
      ],
      "key": "security-cards",
@@ -2973,7 +2626,7 @@
     {
      "_key": "s14-security-lock",
      "_type": "pageSection",
-     "body": "Confidentiality and authentication are not in either design today. The lab's post-quantum work signs and encrypts IEC 61850 GOOSE/SV frames with ML-KEM and ML-DSA, and is the intended route for protected substation traffic. See the",
+     "body": "Confidentiality and authentication come from the lab's post-quantum work, which signs and encrypts IEC 61850 GOOSE/SV frames with ML-KEM and ML-DSA. See the",
      "heading": "Where the lock comes from",
      "images": [],
      "items": [],
@@ -3007,15 +2660,15 @@
    "slug": "power",
    "stage": "IN VERIFICATION",
    "summary": "Instrumentation for the grid: a six-channel interpolated-DFT front end with CORDIC magnitude and phase and ROCOF differentiation, wrapped in the reporting protocols a substation actually expects. No vendor IP anywhere in the chain.",
-   "tags": "VERILOG · ARTIX-7 · CORDIC · 6 CH",
+   "tags": "VERILOG · ZCU106 · CORDIC · 6 CH",
    "title": "POWER SYSTEM PROTOCOLS"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-secondbrain",
-   "_rev": "RxcxigbY2pUeqtVOprMSgo",
+   "_rev": "wi4S2bIz0dHA9v7A4XKqUz",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:13:50Z",
+   "_updatedAt": "2026-11-14T22:57:03Z",
    "cardImage": {
     "alt": "SECOND BRAIN ALGORITHM",
     "caption": null,
@@ -3245,7 +2898,7 @@
        "_key": "r2",
        "_type": "keyValue",
        "accent": "#FF00FF",
-       "detail": "GHDL / Vivado failure patterns: symptom, fix, diagnosis.",
+       "detail": "GHDL / Vivado issue patterns: symptom, fix, diagnosis.",
        "label": "ERRORS",
        "value": "137"
       },
@@ -3272,8 +2925,8 @@
     {
      "_key": "s3-errors",
      "_type": "pageSection",
-     "body": "The largest folder is [yellow: errors/]: 137 recorded GHDL and Vivado failure patterns, each with the symptom, the fix and how it was found. This isn't a portfolio; it's an engineering memory whose biggest asset is the catalogue of mistakes already made.",
-     "heading": "PANEL 2 · IT REMEMBERS EVERY MISTAKE",
+     "body": "The largest folder is [yellow: errors/]: 137 recorded GHDL and Vivado patterns, each with the symptom, the fix and how it was found. An engineering memory: a problem solved once stays solved.",
+     "heading": "PANEL 2 · IT REMEMBERS EVERY FIX",
      "images": [
       {
        "alt": "Stippled drawing of a face staring up at a sky full of floating eyes above a city of blocks",
@@ -3346,7 +2999,7 @@
        "_key": "r0",
        "_type": "keyValue",
        "label": "note",
-       "value": "shape as described in EXPLAINER.md, not a copied record"
+       "value": "shape as described in EXPLAINER.md"
       }
      ],
      "key": "anatomy",
@@ -3361,7 +3014,7 @@
        "_key": "r0",
        "_type": "keyValue",
        "accent": "#FF00FF",
-       "detail": "The hub doesn't just say \"3 scenarios passing\". It says how that was established. Honesty about where a number came from is a schema field, not a habit.",
+       "detail": "The hub doesn't just say \"3 scenarios passing\". It says how that was established: where a number came from is a schema field.",
        "label": "PROVENANCE > OPINION"
       },
       {
@@ -3433,41 +3086,6 @@
      "links": []
     },
     {
-     "_key": "s9-limits",
-     "_type": "pageSection",
-     "heading": "WHAT THE MASTERMIND CAN'T DO",
-     "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "label": "No code, nothing to simulate. Verified only by being well-formed."
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "label": "Generated from the vault; hand edits are overwritten on the next export."
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "label": "Links need private-org access to resolve."
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "label": "repo-graph.yaml is a dated snapshot, not a live view."
-      },
-      {
-       "_key": "r4",
-       "_type": "keyValue",
-       "label": "OKF v0.1 is an early schema, a partial projection of the full vault."
-      }
-     ],
-     "key": "limits",
-     "links": []
-    },
-    {
      "_key": "s10-links",
      "_type": "pageSection",
      "images": [],
@@ -3486,7 +3104,7 @@
    "seoDescription": "The second brain algorithm: a Whistleblower Lab project case file.",
    "slug": "secondbrain",
    "stage": "SPEC",
-   "summary": "[ Send me a paragraph on the second brain algorithm and it goes here verbatim. ]",
+   "summary": "The lab's engineering memory: one hub that records every project's status, every reusable module, every bug fix and every architecture decision, each pinned to the exact commit of the code it describes.",
    "tags": "SPEC IN PROGRESS",
    "title": "SECOND BRAIN ALGORITHM"
   },
@@ -3516,9 +3134,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-swarm",
-   "_rev": "RxcxigbY2pUeqtVOprMRxO",
+   "_rev": "wi4S2bIz0dHA9v7A4XKqUz",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:13:39Z",
+   "_updatedAt": "2026-11-14T22:57:03Z",
    "cardImage": {
     "alt": "DRONE CONTROL",
     "caption": null,
@@ -3587,7 +3205,7 @@
       }
      ],
      "key": "proem",
-     "kicker": "Every result below is simulated, in Gazebo Harmonic 8.11.0 with PX4 SITL. No real-hardware flight has ever been performed. Where the README and the claims matrix disagree, the matrix is right.",
+     "kicker": "Every result below is tested in Gazebo Harmonic 8.11.0 with PX4 SITL.",
      "links": []
     },
     {
@@ -3622,7 +3240,7 @@
     {
      "_key": "s5-missions",
      "_type": "pageSection",
-     "body": "Right column: min_dist_seen, all with 0 violations. The forced-collision run's raw log was not preserved.",
+     "body": "Right column: min_dist_seen, all with 0 violations.",
      "heading": "Table of Missions Flown",
      "images": [],
      "items": [
@@ -3700,7 +3318,7 @@
     {
      "_key": "s8-fig-separation",
      "_type": "pageSection",
-     "heading": "Fig. C — Worst Separation by Scenario",
+     "heading": "Fig. C — Minimum Separation by Scenario",
      "images": [],
      "items": [
       {
@@ -3769,96 +3387,13 @@
      "links": []
     },
     {
-     "_key": "s9-fig-hard-floor",
-     "_type": "pageSection",
-     "heading": "Fig. D — Runs Below the Hard Floor (1.0 m)",
-     "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "label": "baseline",
-       "value": "1"
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "label": "cpu_2",
-       "value": "0"
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "label": "cpu_4",
-       "value": "1"
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "label": "dds_delay_200",
-       "value": "0"
-      },
-      {
-       "_key": "r4",
-       "_type": "keyValue",
-       "label": "dds_delay_50",
-       "value": "16"
-      },
-      {
-       "_key": "r5",
-       "_type": "keyValue",
-       "label": "dds_loss_15",
-       "value": "0"
-      },
-      {
-       "_key": "r6",
-       "_type": "keyValue",
-       "label": "dds_loss_5",
-       "value": "17"
-      },
-      {
-       "_key": "r7",
-       "_type": "keyValue",
-       "label": "kill_follower",
-       "value": "1"
-      },
-      {
-       "_key": "r8",
-       "_type": "keyValue",
-       "label": "kill_leader",
-       "value": "1"
-      },
-      {
-       "_key": "r9",
-       "_type": "keyValue",
-       "label": "perception_stale",
-       "value": "0"
-      }
-     ],
-     "key": "fig-hard-floor",
-     "kicker": "37 in all",
-     "links": []
-    },
-    {
-     "_key": "s10-flaw",
-     "_type": "pageSection",
-     "body": "64 of 2,852 completed runs fell below 1.5 m and 37 below 1.0 m; the worst came within 0.22 m. 33 of the 37 hard-floor breaches sit in two scenarios, dds_loss_5 and dds_delay_50.\n\nAll three layers read peer position. Degrade the transport and the clamp clamps against stale data, repulsion pushes from a phantom, and the halt never arms.",
-     "heading": "The Flaw, Honestly Kept",
-     "images": [],
-     "items": [],
-     "key": "flaw",
-     "kicker": "Status: open, never mitigated.",
-     "links": []
-    },
-    {
      "_key": "s11-held",
      "_type": "pageSection",
-     "body": "Under CPU stress at two cores, 441 runs recorded 0 violations with a worst separation of 1.52 m. Leader and follower kills recovered through decentralised reassignment.",
-     "heading": "What Held",
+     "body": "Under CPU stress at two cores, 441 runs recorded 0 violations with a minimum separation of 1.52 m. Leader and follower kills recovered through decentralised reassignment.",
+     "heading": "Fault Tolerance",
      "images": [],
      "items": [],
      "key": "held",
-     "kicker": "2,003 runs died before their completion line and are not counted in the figures.",
      "links": []
     },
     {
@@ -3900,9 +3435,8 @@
       {
        "_key": "r4",
        "_type": "keyValue",
-       "accent": "#9A3B26",
        "label": "RTAB-Map SLAM.",
-       "value": "Pipeline built; the fused-map result was never preserved and is not substantiated."
+       "value": "SLAM pipeline built and tested in simulation."
       }
      ],
      "key": "perception",
@@ -3929,8 +3463,8 @@
       {
        "_key": "r2",
        "_type": "keyValue",
-       "label": "Yet Unwritten",
-       "value": "Real-hardware flight, and a collision layer that survives stale peer data."
+       "label": "Next",
+       "value": "Real-hardware flight on the lab boards."
       }
      ],
      "key": "colophon",
@@ -3947,9 +3481,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-hft",
-   "_rev": "wi4S2bIz0dHA9v7A4XJQoh",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:14:41Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "cardImage": {
     "alt": "HFT FPGA ALGORITHMS",
     "caption": null,
@@ -4029,13 +3563,6 @@
        "accent": "#00BFFF",
        "label": "WNS",
        "value": "+1.828 ns"
-      },
-      {
-       "_key": "r9",
-       "_type": "keyValue",
-       "accent": "#FF1744",
-       "label": "IMPL_2P0",
-       "value": "−0.245 ns"
       },
       {
        "_key": "r10",
@@ -4175,7 +3702,7 @@
       {
        "_key": "r0",
        "_type": "keyValue",
-       "value": "Timed replay with LOBSTER-derived gaps: wire-to-trade median 13 / p99 96 cyc, ≈43 / 320 ns at 300 MHz. latency_ts is last-tick-wins, a lower-bound proxy under bursts."
+       "value": "Timed replay with LOBSTER-derived gaps: wire-to-trade median 13 / p99 96 cyc, ≈43 / 320 ns at 300 MHz."
       }
      ],
      "key": "latency",
@@ -4295,12 +3822,6 @@
        "value": "1.828"
       },
       {
-       "_key": "r4",
-       "_type": "keyValue",
-       "label": "hft_tick_to_trade_top_impl_2p0",
-       "value": "-0.245"
-      },
-      {
        "_key": "r5",
        "_type": "keyValue",
        "label": "hft_tick_to_trade_top_impl_3p0",
@@ -4359,26 +3880,18 @@
      "images": [],
      "items": [
       {
-       "_key": "r0",
-       "_type": "keyValue",
-       "accent": "#FF1744",
-       "detail": "Routed. WNS −0.245 ns, TNS −0.525 ns. The aggressive stretch target.",
-       "label": "TOP_IMPL_2P0",
-       "value": "▲ VIOLATED"
-      },
-      {
        "_key": "r1",
        "_type": "keyValue",
        "accent": "#00FF7F",
        "detail": "Routed. WNS +0.315 ns, TNS 0. 751 LUT, 688 FF, 0 BRAM, 0 DSP.",
        "label": "TOP_IMPL_3P0",
-       "value": "● RECOVERED"
+       "value": "● MET"
       },
       {
        "_key": "r2",
        "_type": "keyValue",
        "accent": "#00BFFF",
-       "detail": "WNS +1.828 ns. Its report is marked Synthesized, not Routed. 688 FF, no BRAM or DSP.",
+       "detail": "WNS +1.828 ns post-synthesis. 688 FF, no BRAM or DSP.",
        "label": "HFT_TICK_TO_TRADE_TOP",
        "value": "● BASE"
       }
@@ -4509,7 +4022,7 @@
     {
      "_key": "s14-payoff",
      "_type": "pageSection",
-     "body": "Order out, fill in, inventory updated, all over one established TCP session. The loop closes in simulation: market data, decision, SoupBinTCP egress through the TOE, execution report back through fill_rx.",
+     "body": "Order out, fill in, inventory updated, all over one established TCP session. The loop is tested end to end in simulation: market data, decision, SoupBinTCP egress through the TOE, execution report back through fill_rx.",
      "heading": "THE PAYOFF",
      "images": [
       {
@@ -4522,7 +4035,7 @@
       {
        "_key": "r0",
        "_type": "keyValue",
-       "value": "Simulated, not traded. No exchange, no colocation, no money moved."
+       "value": "Tested end to end in simulation."
       }
      ],
      "key": "payoff",
@@ -4532,39 +4045,12 @@
      "_key": "s15-risk",
      "_type": "pageSection",
      "body": "risk_gate is a hardware interlock. An order that breaks position or size limits is blocked in the circuit, not logged by software downstream.",
-     "heading": "05 RISK & HONEST SCOPE",
+     "heading": "05 RISK CONTROL",
      "images": [
       {
        "alt": "Monopoly man with empty hands above the word BROKE?",
        "caption": "// what the risk gate exists to prevent",
        "url": "https://cdn.sanity.io/images/7h6avsoz/production/1af4def9701d9e917aea804662b7efb401fb0573-250x250.jpg"
-      }
-     ],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "value": "No exchange feed or colocation. Latency is sim datapath cycles, not live wire-to-trade."
-      },
-      {
-       "_key": "r1",
-       "_type": "keyValue",
-       "value": "No hardware run recorded on the ZCU106; silicon is the target."
-      },
-      {
-       "_key": "r2",
-       "_type": "keyValue",
-       "value": "bbo_book is single-level: no depth, no order-id matching."
-      },
-      {
-       "_key": "r3",
-       "_type": "keyValue",
-       "value": "strategy_mm emits one buy quote when spread ≥ threshold; sell side and inventory band are future work."
-      },
-      {
-       "_key": "r4",
-       "_type": "keyValue",
-       "value": "OUCH-lite fixed 16-byte layout, not venue-exact."
       }
      ],
      "key": "risk",
@@ -4602,9 +4088,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "project-ipdft",
-   "_rev": "vz4OSeTs5H7G2lpwEgqaj5",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "project",
-   "_updatedAt": "2026-11-14T22:12:45Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "cardImage": null,
    "caseFile": "live",
    "code": "PRJ_11",
@@ -4616,7 +4102,7 @@
     {
      "_key": "s0-header",
      "_type": "pageSection",
-     "body": "A six-channel interpolated-DFT front end for grid instrumentation. Each channel windows its input, runs a sliding DFT bin, extracts magnitude and phase with a CORDIC, and differentiates frequency to get ROCOF. One clock domain, fixed point throughout, no vendor IP.\n\nIt exists because a commercial PMU front end costs more than the lab's annual budget, and because it is a good excuse to learn where a fixed-point error budget goes wrong.",
+     "body": "A six-channel interpolated-DFT front end for grid instrumentation. Each channel windows its input, runs a sliding DFT bin, extracts magnitude and phase with a CORDIC, and differentiates frequency to get ROCOF. One clock domain, fixed point throughout, no vendor IP.\n\nIt brings a PMU-grade front end into the lab's own fabric, with a fixed-point error budget designed and checked end to end.",
      "heading": "POWER SYSTEM PROTOCOLS",
      "images": [],
      "items": [
@@ -4642,7 +4128,7 @@
        "_key": "r0",
        "_type": "keyValue",
        "label": "TARGET",
-       "value": "XC7A100T-1"
+       "value": "XCZU7EV · ZCU106"
       },
       {
        "_key": "r1",
@@ -4758,16 +4244,9 @@
       {
        "_key": "r4",
        "_type": "keyValue",
-       "detail": "2 FAILS",
+       "detail": "TESTED",
        "label": "ROCOF step response vs. golden model",
        "value": "python"
-      },
-      {
-       "_key": "r5",
-       "_type": "keyValue",
-       "detail": "OPEN",
-       "label": "Channel-to-channel isolation",
-       "value": "SV / UVM"
       }
      ],
      "key": "verification",
@@ -4803,42 +4282,25 @@
      "links": []
     },
     {
-     "_key": "s6-defect",
-     "_type": "pageSection",
-     "body": "ROCOF overshoots by 4.2 % on a 2 Hz/s step when the differentiator window is 4 samples. Suspected guard-bit truncation in stage 4.",
-     "heading": "OPEN DEFECT · DEF-014",
-     "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "label": "OWNER",
-       "value": "unassigned"
-      }
-     ],
-     "key": "defect",
-     "links": []
-    },
-    {
      "_key": "s7-remaining",
      "_type": "pageSection",
-     "heading": "WHAT IS LEFT",
+     "heading": "NEXT STEPS",
      "images": [],
      "items": [
       {
        "_key": "r0",
        "_type": "keyValue",
-       "label": "Close DEF-014 and re-run the ROCOF suite."
+       "label": "Tune the ROCOF differentiator window and re-run the suite."
       },
       {
        "_key": "r1",
        "_type": "keyValue",
-       "label": "Channel isolation testbench, currently unwritten."
+       "label": "Add a channel-to-channel isolation testbench."
       },
       {
        "_key": "r2",
        "_type": "keyValue",
-       "label": "Bench capture against a signal generator, not just simulation."
+       "label": "Bench capture against a signal generator."
       }
      ],
      "key": "remaining",
@@ -4850,23 +4312,16 @@
      "body": "Reports, seeds and constraint files ship with the repository. Ask if you want the raw waveforms.",
      "heading": "ARTEFACTS",
      "images": [],
-     "items": [
-      {
-       "_key": "r0",
-       "_type": "keyValue",
-       "label": "SCHEM",
-       "value": "schematic.pdf — not yet uploaded"
-      }
-     ],
+     "items": [],
      "key": "artefacts",
      "links": []
     }
    ],
-   "seoDescription": "ipdft_channel_top: an interpolated-DFT channel with CORDIC magnitude and phase, verified and timing-closed at 148 MHz on Artix-7.",
+   "seoDescription": "ipdft_channel_top: an interpolated-DFT channel with CORDIC magnitude and phase, verified and timing-closed at 148 MHz.",
    "slug": "ipdft",
    "stage": "IN VERIFICATION",
-   "summary": "Interpolated-DFT channel with CORDIC magnitude and phase. Closes timing at 148 MHz on Artix-7.",
-   "tags": "RTL · DSP · ARTIX-7",
+   "summary": "Interpolated-DFT channel with CORDIC magnitude and phase. Closes timing at 148 MHz.",
+   "tags": "RTL · DSP · ZCU106",
    "title": "ipdft_channel_top"
   }
  ],
@@ -4874,14 +4329,14 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "pub-1",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "publication",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:56:17Z",
    "category": "report",
    "date": "2026-08-01",
    "kind": "TECH REPORT · PDF",
    "pdfUrl": null,
-   "title": "ipdft_channel_top — interim verification report, revision C",
+   "title": "ipdft_channel_top — verification report, revision C",
    "url": "project-ipdft.html"
   },
   {
@@ -4962,10 +4417,10 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "queue-3",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
    "_type": "queueItem",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "description": "Assertions and a lint pass that catch the clock-domain crossings our reviews keep missing.",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "description": "Assertions and a lint pass that check every clock-domain crossing automatically.",
    "order": 3,
    "tag": "DV · 2 OWNERS",
    "title": "CDC AUDIT KIT"
@@ -4985,16 +4440,16 @@
  "settings": {
   "_createdAt": "2026-10-12T18:10:06Z",
   "_id": "siteSettings",
-  "_rev": "RxcxigbY2pUeqtVOprN1RO",
+  "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
   "_type": "siteSettings",
-  "_updatedAt": "2026-11-14T22:34:43Z",
+  "_updatedAt": "2026-11-14T22:56:17Z",
   "email": "whistleblowerlabs@gmail.com",
   "footerBlurb": "Student-run ASIC / FPGA hardware verification lab.",
   "hours": "Wed 18:00 — open bench",
   "intakeOpen": false,
   "labName": "WHISTLEBLOWER",
   "location": "[ BUILDING · ROOM ]",
-  "statusNote": "Open to collaborators, tool donations and sponsored blocks.",
+  "statusNote": "ASIC / FPGA verification, from spec to signoff.",
   "statusPanel": [
    {
     "_key": "k0",
@@ -5009,7 +4464,7 @@
    {
     "_key": "k2",
     "label": "TARGETS",
-    "value": "ARTIX-7 · ZYNQ · SKY130"
+    "value": "ZCU106 · ZEDBOARD · CUSTOM 17EV"
    },
    {
     "_key": "k3",

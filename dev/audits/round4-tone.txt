@@ -1,0 +1,154 @@
+area-r4.description :: Sky130 and open flows are the only route to real physical design for a lab with no licence budget. We push small blocks through GDS to learn where the flow lies to you, and publish the failures too.
+area-r4.sideItems[1] :: // no tapeout yet
+area-r5.sideItems[0] :: ARTIX-7 · ZYNQ-7020
+page-home.intro :: A student-run lab for ASIC and FPGA hardware verification. We exist because the tools, the boards and the mentorship are hard to get to alone — so we pool them, run real RTL through real flows, and publish everything we learn. /  / No coursework. No spectators. You take a block, you verify it, you sign it off.
+page-home.sections[3].body :: He stands at the end of the pipeline and nothing gets past him unsigned. Not a block, not a bitstream, not a waiver somebody talked themselves into late on a Friday. If it has not been verified, it does not ship, and the person who wrote it is the one who has to say so out loud. /  / Timing closure has a price, and it is always paid in something you liked. A stage you were proud of gets retimed. A clever optimisation comes out because it cannot be proven. A constraint file gets read for the fourth time at midnight, and the fourth reading is the one that finds it. /  / We keep the plate on the 
+page-home.sections[3].items[2].value :: ▚ NO BLOCK SHIPS UNSIGNED
+page-home.sections[3].items[4].value :: NO BLOCK SHIPS UNSIGNED
+page-news.intro :: Newest first. Closures, failures and hardware. If it changed what the lab can do, it goes in the log.
+page-people.intro :: Seven active members and one advisor. No hierarchy beyond who owns which block: every block has exactly one owner and one reviewer, and the two are never the same person.
+page-people.sections[0].body :: PLACEHOLDER ROSTER — send names, roles and handles and they go straight in.
+page-projects.sections[0].body :: Proposed blocks with a written spec and no owner yet.
+page-publications.intro :: Our first paper is out. Alongside it we publish every signoff report, constraint file and failed run from the blocks we finish — published as written, not cleaned up afterwards.
+page-research.intro :: Areas, not departments. Every member works in at least two of them, and every area has to produce something a stranger can reproduce: a testbench, a report, a bitstream, a writeup.
+person-8.bio :: Signs the tool requests, argues with the constraint files, and does not write the RTL.
+post-1.title :: ipdft_channel_top closes timing at 148 MHz on Artix-7
+post-2.body :: A donated Zynq-7020 board, a scope and a logic analyser now sit behind a booking script, so bringup no longer blocks on one person being in the room.
+post-4.body :: Found by the golden-model comparison, not by a human reading waveforms, which is the whole argument for keeping the python model in the regression. Still open, still unassigned.
+project-hft.sections[0].items[4].label :: RISK
+project-hft.sections[0].items[10].value :: 400 PKTS · 0 GAPS
+project-hft.sections[1].kicker :: PRJ_10 · CASE FILE · ZCU106
+project-hft.sections[3].body :: every block bit-exact vs a Python golden model, then mutation-tested so a broken design is proven to fail · GHDL 4.1.0 + Vivado xsim 2025.1
+project-hft.sections[3].items[4].label :: risk_gate
+project-hft.sections[4].items[0].value :: Timed replay with LOBSTER-derived gaps: wire-to-trade median 13 / p99 96 cyc, ≈43 / 320 ns at 300 MHz. latency_ts is last-tick-wins, a lower-bound proxy under bursts.
+project-hft.sections[9].items[10].label :: risk_gate
+project-hft.sections[10].items[2].detail :: WNS +1.828 ns. Its report is marked Synthesized, not Routed. 688 FF, no BRAM or DSP.
+project-hft.sections[11].items[4].label :: RISK
+project-hft.sections[13].items[0].detail :: 400 real AAPL packets, 0 gaps, 199 OUCH out, BBO bit-exact vs golden. GHDL and xsim.
+project-hft.sections[14].body :: Order out, fill in, inventory updated, all over one established TCP session. The loop closes in simulation: market data, decision, SoupBinTCP egress through the TOE, execution report back through fill_rx.
+project-hft.sections[14].items[0].value :: Simulated, not traded. No exchange, no colocation, no money moved.
+project-hft.sections[15].body :: risk_gate is a hardware interlock. An order that breaks position or size limits is blocked in the circuit, not logged by software downstream.
+project-hft.sections[15].heading :: 05 RISK & HONEST SCOPE
+project-hft.sections[15].images[0].alt :: Monopoly man with empty hands above the word BROKE?
+project-hft.sections[15].images[0].caption :: // what the risk gate exists to prevent
+project-hft.sections[15].items[0].value :: No exchange feed or colocation. Latency is sim datapath cycles, not live wire-to-trade.
+project-hft.sections[15].items[1].value :: No hardware run recorded on the ZCU106; silicon is the target.
+project-hft.sections[15].items[2].value :: bbo_book is single-level: no depth, no order-id matching.
+project-hft.sections[15].items[4].value :: OUCH-lite fixed 16-byte layout, not venue-exact.
+project-ipdft.sections[0].body :: A six-channel interpolated-DFT front end for grid instrumentation. Each channel windows its input, runs a sliding DFT bin, extracts magnitude and phase with a CORDIC, and differentiates frequency to get ROCOF. One clock domain, fixed point throughout, no vendor IP. /  / It exists because a commercial PMU front end costs more than the lab's annual budget, and because it is a good excuse to learn where a fixed-point error budget goes wrong.
+project-ipdft.sections[1].items[0].value :: XC7A100T-1
+project-ipdft.sections[3].items[1].detail :: Recursive bin update with leakage damping, five bins per channel. Guard bits sized from the worst-case input rather than from optimism.
+project-ipdft.sections[3].items[2].detail :: 16-iteration vectoring CORDIC, one shared engine, arctan table in ROM. Gain compensated at the output, not per iteration.
+project-ipdft.sections[4].items[4].detail :: 2 FAILS
+project-ipdft.sections[7].items[2].label :: Bench capture against a signal generator, not just simulation.
+project-ipdft.sections[8].items[0].value :: schematic.pdf — not yet uploaded
+project-ipdft.seoDescription :: ipdft_channel_top: an interpolated-DFT channel with CORDIC magnitude and phase, verified and timing-closed at 148 MHz on Artix-7.
+project-ipdft.summary :: Interpolated-DFT channel with CORDIC magnitude and phase. Closes timing at 148 MHz on Artix-7.
+project-ipdft.tags :: RTL · DSP · ARTIX-7
+project-neuromorphic.shortSummary :: LIF neuron array with event-driven routing. Spikes, not tensors.
+project-neuromorphic.summary :: A digital array of leaky integrate-and-fire neurons with event-driven routing between them. Spikes instead of tensors, so there are no multipliers in the datapath and the whole power argument rests on how sparse the traffic really is.
+project-power.sections[0].body :: Two messengers for the grid. An IEEE C37.118.1 phasor measurement unit that reports six channels at 50 frames a second, and an IEEE 2664-2024 (STTP) publisher that carries the same measurements over TCP with no processor anywhere in the datapath.
+project-power.sections[0].items[2].label :: ZCU106 xczu7ev
+project-power.sections[1].body :: A PMU samples the grid's voltages and currents, turns each cycle into a phasor (magnitude, angle, frequency, rate of change) and stamps it with GPS time. The PMU is the pigeon: it writes the letter. The protocol is how the letter travels. /  / C37.118 is the classic fixed-frame carrier. STTP is the newer one: it compresses the measurements with TSSC and negotiates a subscription over TCP. Both are built here on the same ZCU106 board.
+project-power.sections[5].heading :: Fig 2 · worst TVE by test category
+project-power.sections[7].body :: A C37.118-class PMU and an STTP publisher entirely in programmable logic. No processor, no operating system, no software in the datapath: analog in one end, TCP/IP synchrophasor frames out the other. A stock, unmodified GPA cppapi subscriber decodes the stream.
+project-power.sections[8].body :: PS8 = 0 in the routed report. No black boxes.
+project-power.sections[9].kicker :: stock subscriber | ZCU106, pure PL
+project-power.sections[10].body :: vs a 36 B/measurement baseline (an engineering estimate, not a spec constant). Software compresses more because its data barely changes.
+project-power.sections[12].body :: Grid telemetry drives protection decisions, so a forged or delayed phasor is a physical risk. What these two designs defend against, and what they leave open, is written down in the repos rather than implied.
+project-power.sections[13].items[0].detail :: STTP path: PS8 = 0, no MicroBlaze, no OS, no lwIP. The attack surface of a kernel and its libraries does not exist.
+project-power.sections[13].items[0].label :: No software to exploit
+project-power.sections[13].items[2].detail :: SHA-256 recorded for all 80 RTL sources, but 11 of 75 build entries were read from a /tmp path that no longer exists.
+project-power.sections[13].items[3].detail :: C37.118 frames carry CRC-CCITT. It catches corruption on the wire, not an attacker who recomputes it.
+project-power.sections[13].items[3].label :: CRC is not a signature
+project-power.sections[13].items[4].label :: No TLS
+project-power.sections[13].items[5].label :: No access filtering
+project-power.sections[13].items[7].detail :: The GPS / IRIG-B link passes 9/9 in simulation but was not connected during conformance; DataStartTime was free-running.
+project-power.sections[14].body :: Confidentiality and authentication are not in either design today. The lab's post-quantum work signs and encrypts IEC 61850 GOOSE/SV frames with ML-KEM and ML-DSA, and is the intended route for protected substation traffic. See the
+project-power.summary :: Instrumentation for the grid: a six-channel interpolated-DFT front end with CORDIC magnitude and phase and ROCOF differentiation, wrapped in the reporting protocols a substation actually expects. No vendor IP anywhere in the chain.
+project-power.tags :: VERILOG · ARTIX-7 · CORDIC · 6 CH
+project-pqc.sections[0].items[2].label :: ZCU106 · xczu7ev
+project-pqc.sections[2].items[1].label :: PL fabric, ZCU106
+project-pqc.sections[7].items[0].value :: He does not open letters. He files them, and waits.
+project-pqc.sections[8].body :: Demo-grade, not secure. Round-3 Kyber, stubbed entropy, Dilithium controllers still stubs. See section 04.
+project-pqc.sections[8].kicker :: THE DEALER · HONEST LIMITS
+project-pqc.sections[11].items[0].value :: 241 wrong · 7.24 %
+project-pqc.sections[11].items[1].value :: 0 wrong
+project-pqc.sections[11].items[2].value :: 5 wrong · 0.15 %
+project-pqc.sections[11].items[3].value :: 0 wrong
+project-pqc.sections[12].body :: The RTL is right; the vectors predate the fix. The receipt says the letter arrived late because the clock on the wall was wrong.
+project-pqc.sections[13].body :: butterfly_ct hit the harness wall clock, not a failure.
+project-pqc.sections[13].items[6].value :: NOT DONE
+project-pqc.sections[15].body :: No synthesis, place & route or hardware run in this consolidation. No bitstream, no board result.
+project-pqc.sections[15].heading :: RETURN TO SENDER · CLAIMED, NOT REPRODUCED
+project-pqc.sections[16].items[0].label :: Kyber-768 ZCU106 LUT utilisation
+project-pqc.sections[17].items[0].detail :: Kyber encaps hardcodes a zero message and draws noise from an LFSR, not SHAKE. ISSUE-002, open. KATs validate arithmetic, not entropy.
+project-pqc.sections[17].items[1].detail :: rtl/kyber is CRYSTALS-Kyber Round-3, not FIPS-203. Domain separation, K-PKE wrapper and FO implicit-reject are unimplemented.
+project-pqc.sections[17].items[2].detail :: rtl/dilithium is not proven end-to-end. dilithium_top instantiates stubs for keygen, sign and verify controllers.
+project-pqc.sections[17].kicker :: "Demo-grade crypto, not secure crypto. Take a look before you pay."
+project-pqc.sections[18].items[2].value :: mlkem-zcu106-accel: take rtl/kyber from Round-3 to ML-KEM.
+project-pqc.summary :: Hardware for the algorithms that outlive RSA: lattice arithmetic, NTT butterflies, constant-time control and a sampler that does not leak through timing. The threat model is a machine that does not exist yet, which makes the constant-time argument the whole project.
+project-secondbrain.sections[0].body :: Every other [cyan: sb-proj-*] repository is a code satellite: the RTL, tests and bitstreams of one project. This one holds no code. It holds the [yellow: knowledge]: every project's status, every reusable module, every hard-won bug fix, every architecture decision, each linking out to the code it describes.
+project-secondbrain.sections[1].items[3].value :: no-ci
+project-secondbrain.sections[1].items[11].label :: fd-qnn-zcu106-kit
+project-secondbrain.sections[1].items[18].value :: no-ci
+project-secondbrain.sections[1].items[24].label :: zedboard-demos-suite
+project-secondbrain.sections[2].items[2].detail :: GHDL / Vivado failure patterns: symptom, fix, diagnosis.
+project-secondbrain.sections[3].body :: The largest folder is [yellow: errors/]: 137 recorded GHDL and Vivado failure patterns, each with the symptom, the fix and how it was found. This isn't a portfolio; it's an engineering memory whose biggest asset is the catalogue of mistakes already made.
+project-secondbrain.sections[4].body :: …and 129 more. Debugging becomes a lookup.
+project-secondbrain.sections[4].items[4].label :: c37-118-2-2024-freq-float-sends-deviation-not-actual
+project-secondbrain.sections[4].items[5].label :: c37-118-2-2024-leap-byte-wrong-value
+project-secondbrain.sections[5].body :: [gray: ---  # frontmatter, projects/*.md] / [magenta: satellite]:  [cyan: code repo URL] / [magenta: commit]:     [cyan: exact SHA it was written against] / [magenta: maturity]:   Prototype / [magenta: status]:     paused | active / [magenta: tools]:      [...] / [magenta: metrics]: /   - value: ... /     [green: provenance]: simulated | synthesized | measured / [gray: ---]
+project-secondbrain.sections[5].items[0].value :: shape as described in EXPLAINER.md, not a copied record
+project-secondbrain.sections[6].items[0].detail :: The hub doesn't just say "3 scenarios passing". It says how that was established. Honesty about where a number came from is a schema field, not a habit.
+project-secondbrain.sections[8].items[0].value :: ADR-006: restore data, don't regenerate it.
+project-secondbrain.sections[9].heading :: WHAT THE MASTERMIND CAN'T DO
+project-secondbrain.sections[9].items[0].label :: No code, nothing to simulate. Verified only by being well-formed.
+project-secondbrain.sections[9].items[3].label :: repo-graph.yaml is a dated snapshot, not a live view.
+project-sentinel.sections[1].body :: FPGA-native deterministic edge compute for a modular autonomous ground platform. Sensors, fusion, IMM-UKF prediction and vehicle control run on dedicated hardware rather than behind an operating-system scheduler, so the critical path has bounded, scheduler-free latency. /  / The weapon and fire-control chain is one isolated mission payload, not the centerpiece. A formal nav→fire isolation proof enforces the platform↔payload boundary.
+project-sentinel.sections[2].body :: Human-on-the-loop for weapon release. Navigation is autonomous; fire authority never is.
+project-sentinel.sections[3].items[3].detail :: automated gates green, each with a proven fail-path.
+project-sentinel.sections[7].body :: CV (cruise) and CA (maneuver) fixed-gain filters run on the same stream. The bank picks the model with the smaller EWMA innovation, with hysteresis. /  / Hard switch, not full IMM. Markov mixing + soft blending is the next increment.
+project-sentinel.sections[10].items[1].detail :: FAIL
+project-sentinel.sections[10].items[2].detail :: FAIL
+project-sentinel.sections[11].body :: CV passes for the wrong reason: the filter coasts on an exact model, it is not filtering. H = I flatters it; a position-only sensor would diverge faster.
+project-sentinel.sections[11].heading :: Not adequate for the fire-control envelope. 214 m RMSE, 336 m peak at 6 g.
+project-sentinel.sections[13].body :: Step through nine recorded trajectories (birds, a car, three F1 laps, an airplane, a missile, a pedestrian) and compare the IMM filter's estimate and one-step prediction against ground truth, with live tracking error, mode probabilities and RF classification. A replay of stored filter output, not a live tracker.
+project-sentinel.sections[17].body :: Laser designator first, ballistic later. Aim / ROE / interlock chain only; no terminal-effect modelling.
+project-sentinel.sections[20].items[0].label :: No "pure FPGA end-to-end" claim. FPGA critical path + supervisory SoC.
+project-sentinel.sections[20].items[1].label :: Vendor perf/W figures are reported, not proven. The claim is bounded latency.
+project-sentinel.sections[20].kicker :: HOUSE RULES · HONEST CLAIMS
+project-sentinel.sections[21].items[1].label :: RISKS
+project-sentinel.sections[21].items[1].value :: EV/10_Program_Execution/Risk-Register.md
+project-swarm.sections[1].body :: A ROS 2 and PX4 SITL multi-drone swarm package. It spans single-drone offboard control through to decentralised formation flight, area-coverage missions, collision avoidance and leader-failure reassignment, all driven from a single YAML config and one ros2 launch invocation. It speaks to PX4 through uXRCE-DDS and px4_msgs, not MAVROS.
+project-swarm.sections[1].kicker :: Every result below is simulated, in Gazebo Harmonic 8.11.0 with PX4 SITL. No real-hardware flight has ever been performed. Where the README and the claims matrix disagree, the matrix is right.
+project-swarm.sections[2].body :: Three machines rise in a triangle: one leader at the origin, two followers set three paces behind and three to either side. The leader walks its path fifteen metres out and back at five metres' height; the followers keep station in its frame. /  / Should the leader fall silent, each follower names the lowest-numbered peer still speaking. Every drone reaches the same answer from its own view, and no council is needed.
+project-swarm.sections[5].body :: Right column: min_dist_seen, all with 0 violations. The forced-collision run's raw log was not preserved.
+project-swarm.sections[8].heading :: Fig. C — Worst Separation by Scenario
+project-swarm.sections[10].body :: 64 of 2,852 completed runs fell below 1.5 m and 37 below 1.0 m; the worst came within 0.22 m. 33 of the 37 hard-floor breaches sit in two scenarios, dds_loss_5 and dds_delay_50. /  / All three layers read peer position. Degrade the transport and the clamp clamps against stale data, repulsion pushes from a phantom, and the halt never arms.
+project-swarm.sections[10].heading :: The Flaw, Honestly Kept
+project-swarm.sections[10].kicker :: Status: open, never mitigated.
+project-swarm.sections[11].body :: Under CPU stress at two cores, 441 runs recorded 0 violations with a worst separation of 1.52 m. Leader and follower kills recovered through decentralised reassignment.
+project-swarm.sections[11].kicker :: 2,003 runs died before their completion line and are not counted in the figures.
+project-swarm.sections[12].items[4].value :: Pipeline built; the fused-map result was never preserved and is not substantiated.
+project-swarm.summary :: Attitude control in fabric instead of firmware: IMU fusion, a fixed-point rate loop and PWM generation with deterministic latency from sample to actuator. The argument for hardware here is jitter, not throughput.
+project-tcpip.sections[0].body :: ZCU106 / SFP0 · NO PROCESSOR IN THE DATAPATH
+project-tcpip.sections[1].kicker :: toe@zcu106: ~/pl-tcp-stack
+project-tcpip.sections[3].body :: 00:0a:35 is the Xilinx OUI; bc:e9:2f is the host NIC. Two distinct MACs, not loopback. Taking the host link down mid-transfer halted the stream at once, and every source in build_toe.tcl greps clean for zynq_ultra_ps_e, processing_system and PS8. /  / Passive open now works too: 40 of 40 sequential inbound connections accepted.
+project-tcpip.sections[7].body :: Identify a variant by md5, never by filename. A bitstream believed to be step 2 was once step 2b; only the WNS gave it away.
+project-tcpip.sections[8].images[0].caption :: // two streams, in order, none lost. One stray is the retransmit that never happened.
+project-tcpip.sections[8].items[2].value :: 300 s, no stall
+project-tcpip.sections[8].items[3].label :: Data integrity (script only, no capture)
+project-tcpip.sections[8].items[4].value :: NO CAPTURE
+project-tcpip.sections[9].body :: Single connection: no session table. RFC compliance measured on the wire is 10 PASS / 2 FAIL. Regression runs 46 pass / 2 fail / 1, both failures pre-existing on baseline RTL. /  / WIN_LIMIT is a deployment constant at 8192; raising it to 32768 changed nothing, because the board is the sender. Bouncing the host NIC can drop the SGMII carrier; budget one reflash after any link interruption.
+project-tcpip.sections[9].heading :: WHAT THIS IS NOT
+project-tcpip.sections[10].items[5].value :: timer slot, no policy
+project-tcpip.sections[11].kicker :: no hardware for this programme · reference model 63 pass / 1 fail
+project-tcpip.sections[12].items[0].value :: ZCU106 xczu7ev · SFP0 · GTH Quad 225 ch2 · Vivado 2025.1
+project-tcpip.seoDescription :: TCP/IP in FPGA: MAC, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path.
+project-tcpip.shortSummary :: The whole stack in fabric, no soft core in the data path.
+project-tcpip.summary :: The stack in fabric: MAC interface, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path. It either holds line rate on a gigabit PHY or it does not count.
+project-tcpip.tags :: RTL · GbE · NO SOFT CORE
+queue-3.description :: Assertions and a lint pass that catch the clock-domain crossings our reviews keep missing.
+siteSettings.statusPanel[2].value :: ARTIX-7 · ZYNQ · SKY130
+siteSettings.tracks[0].detail :: Testbenches, coverage closure, assertions. UVM where it earns its keep, cocotb where it doesn't. Every block ships with a signed-off report.
