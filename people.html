@@ -102,7 +102,7 @@
 
       <sc-for list="{{ members }}" as="m">
       <div style="border: 1px solid #163D2A;" style-hover="border-color: #39FF88;">
-        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>{{ m.code }}</span><span>{{ m.tag }}</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>{{ m.tag }}</span></div>
         <sc-if value="{{ m.photo }}">
           <img sc-camel-src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid #163D2A; filter: grayscale(0.35) contrast(1.05);" />
         </sc-if>
@@ -201,8 +201,7 @@ class Component extends DCLogic {
       return { label: l.label, href, target: WB.isExternal(href) ? '_blank' : undefined };
     }).filter((l) => l.href);
 
-    const members = people.filter((p) => p.status === 'member').map((p, i) => ({
-      code: 'MBR_' + String(i + 1).padStart(2, '0'),
+    const members = people.filter((p) => p.status === 'member').map((p) => ({
       tag: p.tag, name: p.name, role: p.role, bio: p.bio,
       areas: (p.areas || []).filter(Boolean).join(' · '),
       photo: p.photo && WB.img(p.photo.url, 640), photoAlt: (p.photo && p.photo.alt) || p.name,
