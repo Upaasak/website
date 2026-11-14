@@ -123,6 +123,7 @@
     </div>
   </section>
 
+  <sc-if value="{{ hasAdvisorBlock }}">
   <section data-screen-label="Advisor" style="max-width: 1520px; margin: 0 auto; padding: 40px 28px 0;">
     <div style="border: 1px solid #163D2A; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
       <div style="padding: 24px 22px; border-right: 1px solid #182027; display: grid; gap: 22px; align-content: start;">
@@ -143,6 +144,7 @@
       </div>
     </div>
   </section>
+  </sc-if>
   </sc-if>
 
 
@@ -215,7 +217,7 @@ class Component extends DCLogic {
     return {
       loading: false, failed: false, ready: true, site,
       page, notice: page.slot.notice && page.slot.notice.body,
-      members, advisors, alumni,
+      members, advisors, alumni, hasAdvisorBlock: advisors.length > 0 || alumni.length > 0,
       alumniHeading: alumniSlot.heading || 'ALUMNI', alumniNote: alumniSlot.body,
     };
   }
