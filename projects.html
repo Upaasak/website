@@ -67,7 +67,6 @@
       <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
       <a href="publications.html" style="color: #7AAE91;">PUBS</a>
       <a href="news.html" style="color: #7AAE91;">NEWS</a>
-      <a href="join.html" style="color: #7AAE91;">JOIN</a>
     </div>
   </div>
 
@@ -148,6 +147,7 @@
     </div>
   </section>
 
+  <sc-if value="{{ cta.heading }}">
   <section data-screen-label="CTA" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
     <div style="border: 1px solid #39FF88; padding: 26px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;">
       <div style="font-size: 15px; color: #D7E0E6; letter-spacing: 0.06em;">{{ cta.heading }}</div>
@@ -156,6 +156,7 @@
       </sc-for>
     </div>
   </section>
+  </sc-if>
   </sc-if>
 
   <div style="max-width: 1520px; margin: 74px auto 0; padding: 0 28px;">
@@ -176,7 +177,6 @@
           <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
           <a href="publications.html" style="color: #7AAE91;">PUBS</a>
           <a href="news.html" style="color: #7AAE91;">NEWS</a>
-          <a href="join.html" style="color: #7AAE91;">JOIN</a>
         </div>
       </div>
     </div>

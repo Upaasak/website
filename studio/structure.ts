@@ -40,5 +40,4 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('publication').title('Publications'),
       S.documentTypeListItem('person').title('People'),
       S.documentTypeListItem('researchArea').title('Research areas'),
-      S.documentTypeListItem('openPosition').title('Open positions'),
     ])

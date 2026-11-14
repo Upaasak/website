@@ -8,7 +8,7 @@ import {publication} from './publication'
 import {researchArea} from './researchArea'
 import {siteSettings} from './siteSettings'
 
-// A role on the Join page and the home page "QUEUE" panel.
+// A recruiting role. Retired 2026-11-15 (no longer shown on the site); kept so old drafts open.
 const openPosition = defineType({
   name: 'openPosition',
   title: 'Open position',

@@ -148,7 +148,6 @@ First-time Netlify setup:
 | Publication | Lab reports and peer-reviewed papers (PDF upload or link) |
 | Person | Roster, advisor, alumni (photo, links, research areas) |
 | Research area | Research page and home teaser |
-| Open position | Join page intake list and home "Queue" panel |
 
 Page sections are addressed by a **slot** name (e.g. `cta`, `warden`, `notice`); the page's code
 decides where and how each slot appears. Keep slot names as they are when editing.

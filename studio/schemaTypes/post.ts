@@ -22,7 +22,7 @@ export const post = defineType({
       validation: (r) => r.required(),
     }),
     defineField({name: 'date', title: 'Posted on', type: 'date', validation: (r) => r.required()}),
-    defineField({name: 'tag', title: 'Card tag', type: 'string', description: 'Short label on the card, e.g. TIMING, BENCH, INTAKE'}),
+    defineField({name: 'tag', title: 'Card tag', type: 'string', description: 'Short label on the card, e.g. TIMING, BENCH, TAPEOUT'}),
     defineField({name: 'body', type: 'text', rows: 5}),
     defineField({name: 'image', type: 'figure'}),
     defineField({name: 'link', type: 'link'}),

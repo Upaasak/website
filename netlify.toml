@@ -19,3 +19,9 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# The Join page was removed; old links land on the home page.
+[[redirects]]
+  from = "/join.html"
+  to = "/"
+  status = 301

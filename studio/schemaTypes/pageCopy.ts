@@ -7,7 +7,6 @@ export const PAGES = [
   {title: 'People', value: 'people'},
   {title: 'Publications', value: 'publications'},
   {title: 'News', value: 'news'},
-  {title: 'Join', value: 'join'},
 ]
 
 // The fixed text of one page: its header plus any named sections (CTAs, side panels…).

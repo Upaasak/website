@@ -117,9 +117,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "page-home",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
    "_type": "pageCopy",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:34:43Z",
    "intro": "A student-run lab for ASIC and FPGA hardware verification. We exist because the tools, the boards and the mentorship are hard to get to alone — so we pool them, run real RTL through real flows, and publish everything we learn.\n\nNo coursework. No spectators. You take a block, you verify it, you sign it off.",
    "kicker": "ASIC / FPGA HARDWARE VERIFICATION COLLECTIVE",
    "page": "home",
@@ -145,11 +145,6 @@
        "_key": "k0",
        "href": "projects.html",
        "label": "[ ▸ SEE THE WORK ]"
-      },
-      {
-       "_key": "k1",
-       "href": "join.html",
-       "label": "[ ▸ JOIN THE LAB ]"
       }
      ]
     },
@@ -203,195 +198,16 @@
      "key": "warden",
      "kicker": "PLATE I ── THE WARDEN",
      "links": []
-    },
-    {
-     "_key": "k4",
-     "_type": "pageSection",
-     "body": "Undergrads and postgrads, any department. Bring a block you want to verify or pick one from the queue. No prior tapeout required — that is the point.",
-     "heading": "JOIN THE LAB",
-     "images": null,
-     "items": [],
-     "key": "join",
-     "kicker": "OPEN POSITIONS",
-     "links": []
     }
    ]
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
-   "_id": "page-join",
-   "_rev": "IG4Z2d4uQTGJQB5lvrSYpG",
-   "_type": "pageCopy",
-   "_updatedAt": "2026-10-12T18:40:28Z",
-   "intro": "Undergraduates and postgraduates, any department. You need curiosity and a term of time; you do not need a tapeout, a licence or prior lab experience. That is what the lab is for.\n\nSix slots this intake. One block each, one mentor each, one signoff at the end.",
-   "kicker": "▚▚ 07 / OPEN POSITIONS ▞▞",
-   "page": "join",
-   "sections": [
-    {
-     "_key": "k0",
-     "_type": "pageSection",
-     "body": "Rolling review. Applications close when the slots fill.",
-     "heading": "OPEN",
-     "images": null,
-     "items": [],
-     "key": "intake",
-     "kicker": "NEXT REVIEW: MONDAY",
-     "links": []
-    },
-    {
-     "_key": "k1",
-     "_type": "pageSection",
-     "heading": "HOW TO APPLY",
-     "images": null,
-     "items": [
-      {
-       "_key": "k0",
-       "detail": "Take one from the queue, or bring your own with a paragraph of spec.",
-       "label": "STEP 1",
-       "value": "PICK A BLOCK"
-      },
-      {
-       "_key": "k1",
-       "detail": "CV, the block you want, and one paragraph on why. No cover letter, no forms.",
-       "label": "STEP 2",
-       "value": "MAIL US"
-      },
-      {
-       "_key": "k2",
-       "detail": "Forty minutes with two members. We read code together; nobody quizzes you on trivia.",
-       "label": "STEP 3",
-       "value": "SIT A REVIEW"
-      },
-      {
-       "_key": "k3",
-       "detail": "Repository access, a booking slot, a mentor and the review checklist. Then it is on you.",
-       "label": "STEP 4",
-       "value": "GET BENCH TIME"
-      }
-     ],
-     "key": "steps",
-     "links": []
-    },
-    {
-     "_key": "k2",
-     "_type": "pageSection",
-     "heading": "WHAT YOU GET",
-     "images": null,
-     "items": [
-      {
-       "_key": "k0",
-       "value": "Bench time on Artix-7 and Zynq hardware, booked not begged."
-      },
-      {
-       "_key": "k1",
-       "value": "A reviewer who reads your code line by line."
-      },
-      {
-       "_key": "k2",
-       "value": "Tool access and the scripts that make the flows reproducible."
-      },
-      {
-       "_key": "k3",
-       "value": "A signed-off block with your name on the report."
-      }
-     ],
-     "key": "get",
-     "links": []
-    },
-    {
-     "_key": "k3",
-     "_type": "pageSection",
-     "heading": "WHAT WE EXPECT",
-     "images": null,
-     "items": [
-      {
-       "_key": "k0",
-       "value": "Six to eight hours a week, honestly counted."
-      },
-      {
-       "_key": "k1",
-       "value": "You review somebody else's block as well as your own."
-      },
-      {
-       "_key": "k2",
-       "value": "Failures written up, not quietly deleted."
-      },
-      {
-       "_key": "k3",
-       "value": "Everything in the repository, nothing on your laptop only."
-      }
-     ],
-     "key": "expect",
-     "links": []
-    },
-    {
-     "_key": "k4",
-     "_type": "pageSection",
-     "body": "He stands at the end of the pipeline and nothing gets past him unsigned. Not a block, not a bitstream, not a waiver somebody talked themselves into late on a Friday. If it has not been verified, it does not ship, and the person who wrote it is the one who has to say so out loud.\n\nTiming closure has a price, and it is always paid in something you liked. A stage you were proud of gets retimed. A clever optimisation comes out because it cannot be proven. A constraint file gets read for the fourth time at midnight, and the fourth reading is the one that finds it.",
-     "heading": "THE WARDEN",
-     "images": null,
-     "items": [
-      {
-       "_key": "k0",
-       "label": "subtitle",
-       "value": "PROTECTOR OF THE PIPELINE"
-      },
-      {
-       "_key": "k1",
-       "label": "caption",
-       "value": "ASCII · LUMINANCE RAMP .,:;+*?%S"
-      },
-      {
-       "_key": "k2",
-       "label": "motto",
-       "value": "▚ NO BLOCK SHIPS UNSIGNED"
-      },
-      {
-       "_key": "k3",
-       "label": "motto",
-       "value": "▚ THE PRICE OF TIMING CLOSURE"
-      },
-      {
-       "_key": "k4",
-       "label": "footer-left",
-       "value": "NO BLOCK SHIPS UNSIGNED"
-      },
-      {
-       "_key": "k5",
-       "label": "footer-right",
-       "value": "GUARDIAN OF THE PIPELINE"
-      }
-     ],
-     "key": "warden",
-     "kicker": "PLATE I ── THE WARDEN",
-     "links": []
-    },
-    {
-     "_key": "k5",
-     "_type": "pageSection",
-     "body": "We take collaborators, tool donations and sponsored blocks. A licence seat or a spare board changes what a whole intake can do.",
-     "heading": "NOT A STUDENT?",
-     "images": null,
-     "items": [],
-     "key": "collaborate",
-     "links": [
-      {
-       "_key": "k0",
-       "href": "mailto:whistleblowerlabs@gmail.com",
-       "label": "[ ▸ TALK TO US ]"
-      }
-     ]
-    }
-   ],
-   "title": "TAKE A BLOCK.\nSIGN IT OFF."
-  },
-  {
-   "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "page-news",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "wi4S2bIz0dHA9v7A4XK0yx",
    "_type": "pageCopy",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "intro": "Newest first. Closures, failures, intakes and hardware. If it changed what the lab can do, it goes in the log.",
+   "_updatedAt": "2026-11-14T22:35:27Z",
+   "intro": "Newest first. Closures, failures and hardware. If it changed what the lab can do, it goes in the log.",
    "kicker": "▚▚ 06 / NEWS ▞▞",
    "page": "news",
    "sections": [
@@ -442,9 +258,9 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "page-projects",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
    "_type": "pageCopy",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:34:43Z",
    "intro": "One entry per block, from proposal to signoff. Nothing is listed here until there is RTL and a testbench in the repository — proposals sit in the queue below until somebody owns them.",
    "kicker": "▚▚ 03 / PROJECTS ▞▞",
    "page": "projects",
@@ -452,28 +268,13 @@
     {
      "_key": "k0",
      "_type": "pageSection",
-     "body": "Proposed blocks with a written spec and no owner. Claim one when you join — you get the spec, a mentor and bench time.",
+     "body": "Proposed blocks with a written spec and no owner yet.",
      "heading": "QUEUE",
      "images": null,
      "items": [],
      "key": "queue",
      "kicker": "UNCLAIMED",
      "links": []
-    },
-    {
-     "_key": "k1",
-     "_type": "pageSection",
-     "heading": "Bringing your own block is also allowed.",
-     "images": null,
-     "items": [],
-     "key": "cta",
-     "links": [
-      {
-       "_key": "k0",
-       "href": "join.html",
-       "label": "[ ▸ CLAIM A BLOCK ]"
-      }
-     ]
     }
    ],
    "title": "BLOCKS IN FLIGHT"
@@ -527,29 +328,13 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "page-research",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
    "_type": "pageCopy",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:34:43Z",
    "intro": "Areas, not departments. Every member works in at least two of them, and every area has to produce something a stranger can reproduce: a testbench, a report, a bitstream, a writeup.",
    "kicker": "▚▚ 02 / RESEARCH ▞▞",
    "page": "research",
-   "sections": [
-    {
-     "_key": "k0",
-     "_type": "pageSection",
-     "heading": "Want one of these areas to be yours?",
-     "images": null,
-     "items": [],
-     "key": "cta",
-     "links": [
-      {
-       "_key": "k0",
-       "href": "join.html",
-       "label": "[ ▸ JOIN THE LAB ]"
-      }
-     ]
-    }
-   ],
+   "sections": [],
    "title": "SIX THINGS\nWE ARE TRYING\nTO GET GOOD AT"
   }
  ],
@@ -719,52 +504,7 @@
    "status": "alumni"
   }
  ],
- "positions": [
-  {
-   "_createdAt": "2026-10-12T18:10:06Z",
-   "_id": "position-1",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
-   "_type": "openPosition",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "filled": false,
-   "order": 1,
-   "role": "DV ENGINEER (SV/UVM)",
-   "slots": "3 SLOTS"
-  },
-  {
-   "_createdAt": "2026-10-12T18:10:06Z",
-   "_id": "position-2",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
-   "_type": "openPosition",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "filled": false,
-   "order": 2,
-   "role": "RTL DESIGN (DSP)",
-   "slots": "2 SLOTS"
-  },
-  {
-   "_createdAt": "2026-10-12T18:10:06Z",
-   "_id": "position-3",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
-   "_type": "openPosition",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "filled": false,
-   "order": 3,
-   "role": "FLOW / TOOLING",
-   "slots": "1 SLOT"
-  },
-  {
-   "_createdAt": "2026-10-12T18:10:06Z",
-   "_id": "position-4",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
-   "_type": "openPosition",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "filled": true,
-   "order": 4,
-   "role": "FACULTY ADVISOR",
-   "slots": "FILLED"
-  }
- ],
+ "positions": [],
  "posts": [
   {
    "_createdAt": "2026-10-12T18:10:06Z",
@@ -798,25 +538,6 @@
    "tag": "BENCH",
    "title": "Second bench online — shared JTAG and scope access",
    "type": "news"
-  },
-  {
-   "_createdAt": "2026-10-12T18:10:06Z",
-   "_id": "post-3",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
-   "_type": "post",
-   "_updatedAt": "2026-10-12T18:10:06Z",
-   "body": "Applications by mail with a CV and one paragraph on a block you would like to verify. No prior tapeout, no coursework requirement, no interview panel.",
-   "date": "2026-07-02",
-   "image": null,
-   "link": {
-    "_type": "link",
-    "href": "join.html",
-    "label": "HOW TO APPLY ▸"
-   },
-   "pinned": false,
-   "tag": "INTAKE",
-   "title": "Autumn intake open: three verification slots, two RTL slots",
-   "type": "announcement"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
@@ -5179,15 +4900,14 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "pub-3",
-   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
    "_type": "publication",
-   "_updatedAt": "2026-10-12T18:10:06Z",
+   "_updatedAt": "2026-11-14T22:34:43Z",
    "category": "report",
    "date": "2026-06-01",
    "kind": "CURRICULUM",
    "pdfUrl": null,
-   "title": "Intake curriculum: zero to signed-off block in one term",
-   "url": "join.html"
+   "title": "Intake curriculum: zero to signed-off block in one term"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
@@ -5265,13 +4985,13 @@
  "settings": {
   "_createdAt": "2026-10-12T18:10:06Z",
   "_id": "siteSettings",
-  "_rev": "IG4Z2d4uQTGJQB5lvrSYpG",
+  "_rev": "RxcxigbY2pUeqtVOprN1RO",
   "_type": "siteSettings",
-  "_updatedAt": "2026-10-12T18:40:28Z",
+  "_updatedAt": "2026-11-14T22:34:43Z",
   "email": "whistleblowerlabs@gmail.com",
   "footerBlurb": "Student-run ASIC / FPGA hardware verification lab.",
   "hours": "Wed 18:00 — open bench",
-  "intakeOpen": true,
+  "intakeOpen": false,
   "labName": "WHISTLEBLOWER",
   "location": "[ BUILDING · ROOM ]",
   "statusNote": "Open to collaborators, tool donations and sponsored blocks.",

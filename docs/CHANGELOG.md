@@ -13,6 +13,7 @@ To see a version: `git checkout <tag>`. To roll the live site back: see "Rolling
 | — | 2026-11-15 | Repository organized: development history moved into `dev/` (kept off the website), docs added. No change to any page. |
 | — | 2026-11-15 | Netlify hosting: `netlify.toml` publishes only the website files (studio, dev, docs stay private) and adds basic security headers. Went live on `main` at https://whistle-blower-labs.netlify.app; Sanity CORS allows it and its branch/preview URLs. |
 | `v3-project-pages` | 2026-11-15 | Round 3: all 8 project case-file pages read their content from Sanity (Sidebar → Project pages), designs unchanged. Content source files in `content/projects/`, loaded with `npm run seed-projects`. SENTINEL embed address is a CMS field. GitHub links removed from project pages. New "Search & share description" per project. Blank-page guard: a case file with no sections borrows them from the snapshot. |
+| `v3.1-no-join` | 2026-11-15 | Every "join the lab" reference removed: JOIN in the nav and footer of all pages, the Join page (`join.html` now redirects to the home page), the home "Join the lab / open positions" block, the INTAKE OPEN badge and JOIN button, the People "Apply" card, the Research and Projects join buttons, and the intake news post. In Sanity the intake post, the Join page text and the open positions were unpublished (kept as drafts); the Studio no longer lists Join or Open positions. Script: `studio/scripts/remove-join.ts`. |
 
 ## Next (planned)
 

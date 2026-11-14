@@ -14,7 +14,7 @@ export const siteSettings = defineType({
     defineField({name: 'labName', type: 'string', group: 'lab', validation: (r) => r.required()}),
     defineField({name: 'tagline', description: 'Shown next to the logo, e.g. ASIC · FPGA · DV', type: 'string', group: 'lab'}),
     defineField({name: 'footerBlurb', type: 'string', group: 'lab'}),
-    defineField({name: 'intakeOpen', title: 'Intake is open', type: 'boolean', group: 'lab', initialValue: true}),
+    defineField({name: 'intakeOpen', title: 'Intake is open', type: 'boolean', group: 'lab', initialValue: false, hidden: true}), // no longer shown on the site
     defineField({name: 'email', type: 'string', group: 'contact', validation: (r) => r.email()}),
     defineField({name: 'github', title: 'GitHub URL', type: 'url', group: 'contact'}),
     defineField({name: 'location', type: 'string', group: 'contact'}),

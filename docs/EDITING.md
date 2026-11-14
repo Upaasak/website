@@ -27,15 +27,14 @@ touch code, and changes appear on the site about a minute after you publish.
 
 | In the sidebar | Changes on the site |
 |---|---|
-| **Site settings** | Contact email, GitHub, room and hours, footer line, the home page LAB.STATUS panel and "What we do" tracks, and the **Intake is open** switch |
-| **Page text** | The heading, intro and buttons of each page (Home, Research, Projects, People, Publications, News, Join) |
+| **Site settings** | Contact email, GitHub, room and hours, footer line, the home page LAB.STATUS panel and "What we do" tracks |
+| **Page text** | The heading, intro and buttons of each page (Home, Research, Projects, People, Publications, News) |
 | **News, events & announcements** | The News log and the "Latest" list on the home page |
 | **Projects** | Project cards on Projects and Home, and the content of each project's case-file page |
 | **Project queue** | The unclaimed blocks under "Queue" on Projects |
 | **Publications** | Lab reports and peer-reviewed papers |
 | **People** | Members, advisor and alumni |
 | **Research areas** | The Research page and the home page teaser |
-| **Open positions** | The intake list on Join and the home page "Queue" panel |
 
 ## Common jobs
 
@@ -51,9 +50,6 @@ ResearchGate…). If both are set, the PDF wins.
 
 **Add or update a person.** People → open or create → name, status (Member / Advisor / Alumni), card
 tag (`DV`, `RTL`…), role, short bio, research areas, optional photo and links → Publish.
-
-**Close or open the intake.** Site settings → switch **Intake is open**. Update **Open positions** to
-match.
 
 **Add a project.** Projects → **+** → fill the *Listing card* tab (title, code, stage, tags, summary,
 one-line summary, card image). Tick **Show on home page** to feature it.
@@ -80,6 +76,6 @@ from top to bottom; each one's **slot** name (`header`, `about`, `security`…) 
   (what the image shows). Use the crop/hotspot tool to choose what stays visible.
 - **Line breaks** in titles are kept. In body text, a blank line starts a new paragraph.
 - **Links:** use full addresses (`https://…`), `mailto:someone@example.org`, or a site page such as
-  `join.html`.
+  `projects.html`.
 - **Slots** (in Page text → Sections and project pages) tie a section to a fixed place on the page.
   Change the text freely, but don't rename the slot.
