@@ -7,7 +7,7 @@ const client = getCliClient({apiVersion: '2025-02-19'}).withConfig({perspective:
 
 // [post, member name]
 const ROSTER = [
-  ['SENEX', 'Whistleblower'],
+  ['SENEX', 'nboruv'],
   ['PROTAGONIST', 'FastTrack'],
   ['JESTER', 'NimbleNova'],
   ['USURPER', 'GrandPrix'],

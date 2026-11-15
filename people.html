@@ -50,6 +50,8 @@
   @media (pointer: coarse) {
     .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
   }
+  .wb-member:focus-within .wb-member-ov, .wb-member:focus .wb-member-ov { opacity: 1 !important; }
+  @media (hover: none) { .wb-member-ov { opacity: 1 !important; } }
 </style>
 </helmet>
 <div style="background: #05070A; color: #39FF88; font-family: 'IBM Plex Mono', ui-monospace, monospace; min-height: 100vh; overflow-x: hidden;">
@@ -98,20 +100,19 @@
   </section>
 
   <section data-screen-label="Roster" style="max-width: 1520px; margin: 0 auto; padding: 40px 28px 0;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
 
       <sc-for list="{{ members }}" as="m">
-      <div style="border: 1px solid #163D2A;" style-hover="border-color: #39FF88;">
-        <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>{{ m.tag }}</span></div>
-        <div style="display: flex; gap: 16px; padding: 16px; align-items: flex-start;">
-          <sc-if value="{{ m.photo }}">
-            <img sc-camel-src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy" width="112" height="140" style="display: block; flex: 0 0 112px; width: 112px; height: 140px; object-fit: cover; object-position: center top; border: 1px solid #163D2A;" />
-          </sc-if>
-          <div style="display: grid; gap: 10px; min-width: 0; padding-top: 2px;">
-            <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
+      <div class="wb-member" tabindex="0" style="position: relative; border: 1px solid #163D2A; aspect-ratio: 4 / 5; background: #05070A; overflow: hidden;" style-hover="border-color: #39FF88;">
+        <sc-if value="{{ m.photo }}">
+          <img sc-camel-src="{{ m.photo }}" sc-camel-src-set="{{ m.srcset }}" sizes="(max-width: 700px) 100vw, 25vw" alt="{{ m.photoAlt }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+        </sc-if>
+        <div class="wb-member-ov" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 18px 20px; background: linear-gradient(to bottom, rgba(5,7,10,0.92) 0%, rgba(5,7,10,0.35) 32%, rgba(5,7,10,0.35) 62%, rgba(5,7,10,0.95) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+          <div style="font-size: 13px; letter-spacing: 0.22em; color: #39FF88;">{{ m.tag }}</div>
+          <div style="display: grid; gap: 8px;">
+            <div style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
             <sc-if value="{{ m.role }}"><div style="font-size: 11.5px; letter-spacing: 0.12em; color: #7AAE91;">{{ m.role }}</div></sc-if>
-            <sc-if value="{{ m.bio }}"><div style="font-size: 12.5px; line-height: 1.8; color: #A8B3BD;">{{ m.bio }}</div></sc-if>
-            <sc-if value="{{ m.areas }}"><div style="font-size: 11.5px; color: #77838E; letter-spacing: 0.1em;">{{ m.areas }}</div></sc-if>
+            <sc-if value="{{ m.bio }}"><div style="font-size: 12.5px; line-height: 1.7; color: #A8B3BD;">{{ m.bio }}</div></sc-if>
             <sc-if value="{{ m.hasLinks }}">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; letter-spacing: 0.1em;">
                 <sc-for list="{{ m.links }}" as="l"><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.label }} ▸</a></sc-for>
@@ -206,7 +207,7 @@ class Component extends DCLogic {
     const members = people.filter((p) => p.status === 'member').map((p) => ({
       tag: p.tag, name: p.name, role: p.role, bio: p.bio,
       areas: (p.areas || []).filter(Boolean).join(' · '),
-      photo: p.photo && WB.img(p.photo.url, 320), photoAlt: (p.photo && p.photo.alt) || p.name,
+      photo: p.photo && WB.img(p.photo.url, 700), srcset: p.photo && WB.imgSet(p.photo.url, [400, 700]), photoAlt: (p.photo && p.photo.alt) || p.name,
       links: links(p), hasLinks: links(p).length > 0,
     }));
     const advisors = people.filter((p) => p.status === 'advisor').map((p) => ({
