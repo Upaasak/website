@@ -104,7 +104,7 @@
       <sc-for list="{{ members }}" as="m">
       <div class="wb-member" tabindex="0" style="position: relative; border: 1px solid #163D2A; aspect-ratio: 4 / 5; background: #05070A; overflow: hidden;" style-hover="border-color: #39FF88;">
         <sc-if value="{{ m.photo }}">
-          <img sc-camel-src="{{ m.photo }}" sc-camel-src-set="{{ m.srcset }}" sizes="(max-width: 700px) 100vw, 25vw" alt="{{ m.photoAlt }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          <img sc-camel-src="{{ m.photo }}" sc-camel-src-set="{{ m.srcset }}" sizes="(max-width: 700px) 100vw, 25vw" alt="{{ m.photoAlt }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 15%;" />
         </sc-if>
         <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(to top, rgba(5,7,10,0.95) 0%, rgba(5,7,10,0.6) 55%, rgba(5,7,10,0) 100%);">
           <div style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
