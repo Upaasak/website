@@ -50,8 +50,7 @@
   @media (pointer: coarse) {
     .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
   }
-  .wb-member:focus-within .wb-member-ov, .wb-member:focus .wb-member-ov { opacity: 1 !important; }
-  @media (hover: none) { .wb-member-ov { opacity: 1 !important; } }
+  .wb-member:hover .wb-member-ov, .wb-member:focus-within .wb-member-ov, .wb-member:focus .wb-member-ov { opacity: 1 !important; }
 </style>
 </helmet>
 <div style="background: #05070A; color: #39FF88; font-family: 'IBM Plex Mono', ui-monospace, monospace; min-height: 100vh; overflow-x: hidden;">
@@ -107,18 +106,18 @@
         <sc-if value="{{ m.photo }}">
           <img sc-camel-src="{{ m.photo }}" sc-camel-src-set="{{ m.srcset }}" sizes="(max-width: 700px) 100vw, 25vw" alt="{{ m.photoAlt }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
         </sc-if>
-        <div class="wb-member-ov" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 18px 20px; background: linear-gradient(to bottom, rgba(5,7,10,0.92) 0%, rgba(5,7,10,0.35) 32%, rgba(5,7,10,0.35) 62%, rgba(5,7,10,0.95) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(to top, rgba(5,7,10,0.95) 0%, rgba(5,7,10,0.6) 55%, rgba(5,7,10,0) 100%);">
+          <div style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
+        </div>
+        <div class="wb-member-ov" style="position: absolute; left: 0; right: 0; top: 0; display: grid; gap: 8px; padding: 18px 18px 48px; background: linear-gradient(to bottom, rgba(5,7,10,0.95) 0%, rgba(5,7,10,0.6) 60%, rgba(5,7,10,0) 100%); opacity: 0; transition: opacity 200ms;">
           <div style="font-size: 13px; letter-spacing: 0.22em; color: #39FF88;">{{ m.tag }}</div>
-          <div style="display: grid; gap: 8px;">
-            <div style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
-            <sc-if value="{{ m.role }}"><div style="font-size: 11.5px; letter-spacing: 0.12em; color: #7AAE91;">{{ m.role }}</div></sc-if>
-            <sc-if value="{{ m.bio }}"><div style="font-size: 12.5px; line-height: 1.7; color: #A8B3BD;">{{ m.bio }}</div></sc-if>
-            <sc-if value="{{ m.hasLinks }}">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; letter-spacing: 0.1em;">
-                <sc-for list="{{ m.links }}" as="l"><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.label }} ▸</a></sc-for>
-              </div>
-            </sc-if>
-          </div>
+          <sc-if value="{{ m.role }}"><div style="font-size: 11.5px; letter-spacing: 0.12em; color: #7AAE91;">{{ m.role }}</div></sc-if>
+          <sc-if value="{{ m.bio }}"><div style="font-size: 12.5px; line-height: 1.7; color: #A8B3BD;">{{ m.bio }}</div></sc-if>
+          <sc-if value="{{ m.hasLinks }}">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; letter-spacing: 0.1em;">
+              <sc-for list="{{ m.links }}" as="l"><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.label }} ▸</a></sc-for>
+            </div>
+          </sc-if>
         </div>
       </div>
       </sc-for>
