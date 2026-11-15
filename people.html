@@ -103,19 +103,21 @@
       <sc-for list="{{ members }}" as="m">
       <div style="border: 1px solid #163D2A;" style-hover="border-color: #39FF88;">
         <div style="display: flex; justify-content: space-between; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>{{ m.tag }}</span></div>
-        <sc-if value="{{ m.photo }}">
-          <img sc-camel-src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid #163D2A; filter: grayscale(0.35) contrast(1.05);" />
-        </sc-if>
-        <div style="padding: 18px 16px; display: grid; gap: 10px;">
-          <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
-          <div style="font-size: 11.5px; letter-spacing: 0.12em; color: #7AAE91;">{{ m.role }}</div>
-          <div style="font-size: 12.5px; line-height: 1.8; color: #A8B3BD;">{{ m.bio }}</div>
-          <div style="font-size: 11.5px; color: #77838E; letter-spacing: 0.1em;">{{ m.areas }}</div>
-          <sc-if value="{{ m.hasLinks }}">
-            <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; letter-spacing: 0.1em;">
-              <sc-for list="{{ m.links }}" as="l"><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.label }} ▸</a></sc-for>
-            </div>
+        <div style="display: flex; gap: 16px; padding: 16px; align-items: flex-start;">
+          <sc-if value="{{ m.photo }}">
+            <img sc-camel-src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy" width="112" height="140" style="display: block; flex: 0 0 112px; width: 112px; height: 140px; object-fit: cover; object-position: center top; border: 1px solid #163D2A;" />
           </sc-if>
+          <div style="display: grid; gap: 10px; min-width: 0; padding-top: 2px;">
+            <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
+            <sc-if value="{{ m.role }}"><div style="font-size: 11.5px; letter-spacing: 0.12em; color: #7AAE91;">{{ m.role }}</div></sc-if>
+            <sc-if value="{{ m.bio }}"><div style="font-size: 12.5px; line-height: 1.8; color: #A8B3BD;">{{ m.bio }}</div></sc-if>
+            <sc-if value="{{ m.areas }}"><div style="font-size: 11.5px; color: #77838E; letter-spacing: 0.1em;">{{ m.areas }}</div></sc-if>
+            <sc-if value="{{ m.hasLinks }}">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; letter-spacing: 0.1em;">
+                <sc-for list="{{ m.links }}" as="l"><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.label }} ▸</a></sc-for>
+              </div>
+            </sc-if>
+          </div>
         </div>
       </div>
       </sc-for>
@@ -204,7 +206,7 @@ class Component extends DCLogic {
     const members = people.filter((p) => p.status === 'member').map((p) => ({
       tag: p.tag, name: p.name, role: p.role, bio: p.bio,
       areas: (p.areas || []).filter(Boolean).join(' · '),
-      photo: p.photo && WB.img(p.photo.url, 640), photoAlt: (p.photo && p.photo.alt) || p.name,
+      photo: p.photo && WB.img(p.photo.url, 320), photoAlt: (p.photo && p.photo.alt) || p.name,
       links: links(p), hasLinks: links(p).length > 0,
     }));
     const advisors = people.filter((p) => p.status === 'advisor').map((p) => ({

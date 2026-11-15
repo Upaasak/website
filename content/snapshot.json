@@ -322,65 +322,85 @@
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "person-1",
-   "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+   "_rev": "RxcxigbY2pUeqtVOprt1Kg",
    "_type": "person",
-   "_updatedAt": "2026-11-14T23:27:29Z",
+   "_updatedAt": "2026-11-15T09:41:16Z",
    "areas": null,
    "name": "Whistleblower",
    "order": 1,
-   "photo": null,
+   "photo": {
+    "alt": "Senex: an engraving of an elder holding stone tablets under a stormy sky",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/ed52e892f69ebcb92ebc339cd09ada8da042de2d-735x932.jpg"
+   },
    "status": "member",
    "tag": "SENEX"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "person-2",
-   "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+   "_rev": "vz4OSeTs5H7G2lpwEhMVhb",
    "_type": "person",
-   "_updatedAt": "2026-11-14T23:27:29Z",
+   "_updatedAt": "2026-11-15T09:41:18Z",
    "areas": null,
    "name": "FastTrack",
    "order": 2,
-   "photo": null,
+   "photo": {
+    "alt": "Protagonist: a figure rising through dark clouds toward a burst of light",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/a98870ceef4a38ac97921e70f50f9c01b791c104-736x920.jpg"
+   },
    "status": "member",
    "tag": "PROTAGONIST"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "person-3",
-   "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+   "_rev": "wi4S2bIz0dHA9v7A4XwWEJ",
    "_type": "person",
-   "_updatedAt": "2026-11-14T23:27:29Z",
+   "_updatedAt": "2026-11-15T09:41:21Z",
    "areas": null,
    "name": "NimbleNova",
    "order": 3,
-   "photo": null,
+   "photo": {
+    "alt": "Jester: a court jester in red slumped in a chair",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/709ae460a72cc34f6df7905a492c3ad9453db8c0-736x918.jpg"
+   },
    "status": "member",
    "tag": "JESTER"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "person-4",
-   "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+   "_rev": "wi4S2bIz0dHA9v7A4XwWin",
    "_type": "person",
-   "_updatedAt": "2026-11-14T23:27:29Z",
+   "_updatedAt": "2026-11-15T09:41:23Z",
    "areas": null,
    "name": "GrandPrix",
    "order": 4,
-   "photo": null,
+   "photo": {
+    "alt": "Usurper: a woodcut of a crowned king deep in thought",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/14fc922681393a1d4e6140d2dc28b8873039fa0d-436x652.jpg"
+   },
    "status": "member",
    "tag": "USURPER"
   },
   {
    "_createdAt": "2026-10-12T18:10:06Z",
    "_id": "person-5",
-   "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+   "_rev": "vz4OSeTs5H7G2lpwEhMWOh",
    "_type": "person",
-   "_updatedAt": "2026-11-14T23:27:29Z",
+   "_updatedAt": "2026-11-15T09:41:26Z",
    "areas": null,
    "name": "ZoomTrail",
    "order": 5,
-   "photo": null,
+   "photo": {
+    "alt": "Scapegoat: a white lamb before a red sun, surrounded by wolves",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/af5105ee724559b3ec80e1cdf499497e98759eb5-736x920.jpg"
+   },
    "status": "member",
    "tag": "SCAPEGOAT"
   }
