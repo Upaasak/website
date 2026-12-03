@@ -1,11 +1,14 @@
-# Netlify deploy settings (read automatically when the repo is connected).
-# Only website/ is copied into _site/ and published; studio/, incoming/, tools/, dev/, docs/ and
-# README stay private in the repo. No install step and no secrets are needed.
+# Netlify deploy settings. tools/build.mjs pre-renders website/ into _site/, then tools/test.mjs
+# checks it; a failed build or check leaves the previous deploy live. No secrets are needed.
+# Set SITE_URL in Netlify when a custom domain is added.
 
 [build]
   base    = ""
   publish = "_site"
-  command = "rm -rf _site && cp -r website _site"
+  command = "cd tools && npm ci && npm run build && npm test"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/*"
@@ -13,6 +16,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # Images rarely change: cache them for a day in browsers.
 [[headers]]
@@ -20,8 +24,19 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+# The live templates are fetched by the page script; they are not pages of their own.
+[[headers]]
+  for = "/_dc/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # The Join page was removed; old links land on the home page.
 [[redirects]]
   from = "/join.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/join"
   to = "/"
   status = 301

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,14 +16,20 @@
 <style>
   html, body { margin: 0; padding: 0; background: #FFFFFF; overflow-x: clip; }
   * { box-sizing: border-box; }
-  a { color: #2F7FA8; text-decoration: underline; text-decoration-style: wavy; text-underline-offset: 4px; }
+  a { color: #2C779E; text-decoration: underline; text-decoration-style: wavy; text-underline-offset: 4px; }
   a:hover { color: #333333; background: #FFD54F; }
   ::selection { background: #FFD54F; color: #333333; }
   img { max-width: 100%; }
   h1, h2, h3 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
+  .wb-skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
+  .wb-skip:focus { position: fixed; left: 8px; top: 8px; padding: 10px 14px; background: #05070A; color: #39FF88; border: 2px solid #39FF88; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace; }
+  .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #main { scroll-margin-top: 60px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </helmet>
+<a class="wb-skip" href="#main">Skip to content</a>
 <div style="position: relative; background: #FFFFFF; color: #333333; font-family: 'Lora', Georgia, serif; min-height: 100vh; overflow-x: hidden;">
   <sc-if value="{{ brush }}" hint-placeholder-val="{{ true }}">
     <div style="position: absolute; top: 260px; left: -120px; width: 420px; height: 260px; background: radial-gradient(ellipse, rgba(135,206,235,0.35), transparent 70%); transform: rotate(-12deg); pointer-events: none;"></div>
@@ -32,28 +38,28 @@
     <div style="position: absolute; top: 4400px; right: -120px; width: 420px; height: 260px; background: radial-gradient(ellipse, rgba(255,213,79,0.35), transparent 70%); pointer-events: none;"></div>
   </sc-if>
 
-  <div style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+  <nav aria-label="Primary" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
     <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
       <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace; text-decoration: none;">WHISTLEBLOWER</a>
-      <span style="color: #77838E;">│</span>
+      <span aria-hidden="true" style="color: #77838E;">│</span>
       <span>ASIC · FPGA · DV</span>
     </div>
     <div style="display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap;">
-      <a href="index.html" style="color: #7AAE91; text-decoration: none;">HOME</a>
-      <a href="research.html" style="color: #7AAE91; text-decoration: none;">RESEARCH</a>
-      <a href="projects.html" style="color: #D7E0E6; text-decoration: none;">PROJECTS</a>
-      <a href="people.html" style="color: #7AAE91; text-decoration: none;">PEOPLE</a>
-      <a href="publications.html" style="color: #7AAE91; text-decoration: none;">PUBS</a>
-      <a href="news.html" style="color: #7AAE91; text-decoration: none;">NEWS</a>
+      <a href="index.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px; text-decoration: none;">HOME</a>
+      <a href="research.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px; text-decoration: none;">RESEARCH</a>
+      <a aria-current="true" href="projects.html" style="color: #D7E0E6; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px; text-decoration: none;">PROJECTS</a>
+      <a href="people.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px; text-decoration: none;">PEOPLE</a>
+      <a href="publications.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px; text-decoration: none;">PUBS</a>
+      <a href="news.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px; text-decoration: none;">NEWS</a>
     </div>
-  </div>
+  </nav>
 
-  <main style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 32px 28px 0;">
+  <main id="main" style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 32px 28px 0;">
     <a href="projects.html" style="font-family: 'Shadows Into Light', cursive; font-size: 20px;">← back to all the projects</a>
 
     <header data-screen-label="Header" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 36px; align-items: center; padding: 26px 0 0;">
       <div style="display: grid; gap: 16px;">
-        <div style="font-family: 'Shadows Into Light', cursive; font-size: 22px; color: #E57373; transform: rotate(-2deg); transform-origin: left;">prj_06 · case file</div>
+        <div style="font-family: 'Shadows Into Light', cursive; font-size: 22px; color: #AD5757; transform: rotate(-2deg); transform-origin: left;">prj_06 · case file</div>
         <h1 style="margin: 0; font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: clamp(44px, 6.5vw, 82px); line-height: 0.98; text-shadow: 2px 2px 0 #87CEEB;">Power System Protocols</h1>
         <p style="margin: 0; max-width: 54ch; font-size: 17px; line-height: 1.75;">A synchrophasor publisher built entirely in FPGA fabric. Voltages and currents go in one end; standard, compressed grid measurements come out the other over TCP, to an ordinary subscriber on a PC. No processor, no operating system.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 18px;">
@@ -71,7 +77,7 @@
 
     <section data-screen-label="01 What it is" style="padding-top: 64px;">
       <div style="position: relative; border: 2px solid #333333; border-radius: 12px 225px 15px 255px / 255px 15px 225px 15px; padding: 30px 32px; background: #FFFFFF; background-image: linear-gradient(transparent 31px, rgba(135,206,235,0.28) 32px); background-size: 100% 32px; display: grid; gap: 22px;">
-        <div style="position: absolute; top: -16px; left: 28px; background: #FFFFFF; padding: 0 10px; font-family: 'Patrick Hand', cursive; font-size: 24px;">What this is, in plain words</div>
+        <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; position: absolute; top: -16px; left: 28px; background: #FFFFFF; padding: 0 10px; font-family: 'Patrick Hand', cursive; font-size: 24px;">What this is, in plain words</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px;">
           <p style="margin: 0; font-size: 16.5px; line-height: 2;">The grid's voltage is a wave that should repeat 50 times a second. A phasor measurement unit (PMU) watches that wave and, every 20 ms, writes down its size, its angle, its exact frequency and how fast the frequency is changing, stamped with the time. Grid operators compare these notes from many places to see trouble coming.</p>
           <p style="margin: 0; font-size: 16.5px; line-height: 2;">The PMU is the pigeon: it writes the letter. The protocol is how the letter travels. C37.118 is the classic fixed-size frame. STTP (IEEE 2664) is the newer carrier: it compresses the measurements and lets a subscriber negotiate what it wants over TCP. Here the whole chain, from the analog-to-digital converter to the TCP cable, is hardware.</p>
@@ -82,7 +88,7 @@
           <div style="border: 2px solid #FFD54F; border-radius: 15px 255px 15px 225px / 225px 15px 255px 15px; padding: 12px 6px; background: #FFFFFF;"><div style="font-family: 'Patrick Hand', cursive; font-size: 32px;">14</div><div style="font-size: 13px;">measurements per report</div></div>
           <div style="border: 2px solid #E57373; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 12px 6px; background: #FFFFFF;"><div style="font-family: 'Patrick Hand', cursive; font-size: 32px;">0</div><div style="font-size: 13px;">processors in the datapath</div></div>
         </div>
-        <div style="font-family: 'Shadows Into Light', cursive; font-size: 19px; color: #E57373;">note to self: the IpDFT front end has its own case file → <a href="project-ipdft.html">IpDFT channel page</a></div>
+        <div style="font-family: 'Shadows Into Light', cursive; font-size: 19px; color: #AD5757;">note to self: the IpDFT front end has its own case file → <a href="project-ipdft.html">IpDFT channel page</a></div>
       </div>
     </section>
 
@@ -90,16 +96,16 @@
       <h2 style="margin: 0; font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 40px; line-height: 1; border-bottom: 4px solid #FFD54F; padding-bottom: 6px; justify-self: start;">From a wire to a subscriber</h2>
       <p style="margin: 0; max-width: 70ch; font-size: 16.5px; line-height: 1.8;">Three engines in a row, each the subject of one folio below. They share one board and two clocks.</p>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; align-items: stretch;">
-        <div style="border: 2px solid #87CEEB; border-radius: 4px 14px 6px 12px; padding: 16px; display: grid; gap: 6px; align-content: start; background: rgba(135,206,235,0.12);"><span style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #2F7FA8;">folio one · 100 MHz</span><span style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Measurement engine</span><span style="font-size: 14.5px; line-height: 1.6;">6 × int16 samples at 15 kHz → 14 float32 values, a timestamp and quality flags every 20 ms.</span></div>
-        <div style="border: 2px solid #81C784; border-radius: 12px 6px 14px 4px; padding: 16px; display: grid; gap: 6px; align-content: start; background: rgba(129,199,132,0.12);"><span style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #3E8E48;">folio two · 100 → 125 MHz</span><span style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Communication engine</span><span style="font-size: 14.5px; line-height: 1.6;">TSSC compresses 14 measurements into ~24 bytes; the STTP session answers all ten commands.</span></div>
-        <div style="border: 2px solid #E57373; border-radius: 6px 12px 4px 14px; padding: 16px; display: grid; gap: 6px; align-content: start; background: rgba(229,115,115,0.08);"><span style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #C94A4A;">folio three · 125 MHz</span><span style="font-family: 'Patrick Hand', cursive; font-size: 22px;">TCP/IP in fabric</span><span style="font-size: 14.5px; line-height: 1.6;">Two TCP engines, MAC, IP, ARP and an SGMII transceiver out to a copper SFP on port 8080.</span></div>
+        <div style="border: 2px solid #87CEEB; border-radius: 4px 14px 6px 12px; padding: 16px; display: grid; gap: 6px; align-content: start; background: rgba(135,206,235,0.12);"><span style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #2C779E;">folio one · 100 MHz</span><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Measurement engine</h3><span style="font-size: 14.5px; line-height: 1.6;">6 × int16 samples at 15 kHz → 14 float32 values, a timestamp and quality flags every 20 ms.</span></div>
+        <div style="border: 2px solid #81C784; border-radius: 12px 6px 14px 4px; padding: 16px; display: grid; gap: 6px; align-content: start; background: rgba(129,199,132,0.12);"><span style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #387F41;">folio two · 100 → 125 MHz</span><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Communication engine</h3><span style="font-size: 14.5px; line-height: 1.6;">TSSC compresses 14 measurements into ~24 bytes; the STTP session answers all ten commands.</span></div>
+        <div style="border: 2px solid #E57373; border-radius: 6px 12px 4px 14px; padding: 16px; display: grid; gap: 6px; align-content: start; background: rgba(229,115,115,0.08);"><span style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #C24747;">folio three · 125 MHz</span><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">TCP/IP in fabric</h3><span style="font-size: 14.5px; line-height: 1.6;">Two TCP engines, MAC, IP, ARP and an SGMII transceiver out to a copper SFP on port 8080.</span></div>
       </div>
     </section>
 
     <section data-screen-label="03 Measurement engine" style="padding-top: 80px; display: grid; gap: 26px;">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 30px; align-items: center;">
         <div style="display: grid; gap: 14px;">
-          <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #2F7FA8;">folio one · the fast courier</div>
+          <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #2C779E;">folio one · the fast courier</div>
           <h2 style="margin: 0; font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 44px; line-height: 1; border-bottom: 4px solid #87CEEB; padding-bottom: 6px; justify-self: start;">The measurement engine</h2>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.8;">The grid is never exactly 50 Hz, and when it drifts a plain Fourier transform smears the wave's energy across neighbouring bins. The engine measures accurately in spite of that, using only integer arithmetic: an enhanced interpolated DFT (e-IpDFT).</p>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.8;">Six identical channels run side by side, each busy for only 80 µs of every 20 ms frame. 29 VHDL modules, one 100 MHz clock.</p>
@@ -109,7 +115,7 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px; align-items: start;">
         <div style="display: grid; gap: 14px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">The pipeline, one channel</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">The pipeline, one channel</h3>
           <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="font-family: 'Patrick Hand', cursive; font-size: 22px; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #87CEEB; border-radius: 50% 45% 55% 48%;">1</span><div style="font-size: 15px; line-height: 1.6;"><b style="font-weight: 600;">ADS8588 at exactly 15 kHz</b> — a fractional-N period of 6666 + 43691/65536 clocks, −0.8 ppb from ideal.</div></div>
           <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="font-family: 'Patrick Hand', cursive; font-size: 22px; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #87CEEB; border-radius: 50% 45% 55% 48%;">2</span><div style="font-size: 15px; line-height: 1.6;"><b style="font-weight: 600;">1500-sample Hann window</b> — five 50 Hz cycles, a new frame every 300 samples.</div></div>
           <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="font-family: 'Patrick Hand', cursive; font-size: 22px; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #87CEEB; border-radius: 50% 45% 55% 48%;">3</span><div style="font-size: 15px; line-height: 1.6;"><b style="font-weight: 600;">Five DFT bins, 30–70 Hz</b> — one pipelined complex multiplier, 48-bit accumulators.</div></div>
@@ -117,10 +123,10 @@
           <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="font-family: 'Patrick Hand', cursive; font-size: 22px; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #87CEEB; border-radius: 50% 45% 55% 48%;">5</span><div style="font-size: 15px; line-height: 1.6;"><b style="font-weight: 600;">Interpolate, remove the image, interpolate again</b> — locates the true frequency between bins to 1/32768 of a bin.</div></div>
           <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="font-family: 'Patrick Hand', cursive; font-size: 22px; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #87CEEB; border-radius: 50% 45% 55% 48%;">6</span><div style="font-size: 15px; line-height: 1.6;"><b style="font-weight: 600;">Correct, then ROCOF</b> — magnitude gain and phase shift from δ; a centred 4th-order difference for df/dt.</div></div>
           <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="font-family: 'Patrick Hand', cursive; font-size: 22px; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #87CEEB; border-radius: 50% 45% 55% 48%;">7</span><div style="font-size: 15px; line-height: 1.6;"><b style="font-weight: 600;">Stamp, flag, float</b> — 64-bit time in 100 ns ticks, STTP flags, IEEE-754, into a 128-deep FIFO.</div></div>
-          <div style="font-family: 'Shadows Into Light', cursive; font-size: 18px; color: #2F7FA8;">20,583 LUT · 116 DSP · 26 RAMB36 · WNS +0.033 ns</div>
+          <div style="font-family: 'Shadows Into Light', cursive; font-size: 18px; color: #2C779E;">20,583 LUT · 116 DSP · 26 RAMB36 · WNS +0.033 ns</div>
         </div>
         <div style="border: 1.5px solid #9A9A9A; border-radius: 4px 14px 6px 12px; padding: 18px; display: grid; gap: 12px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Worked example · a 49.5 Hz grid</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Worked example · a 49.5 Hz grid</h3>
           <p style="margin: 0; font-size: 15px; line-height: 1.7;">A tone half a hertz low lands between bins: bin 4 (40 Hz) holds more energy than bin 6 (60 Hz). That asymmetry is the whole signal.</p>
           <div style="display: grid; gap: 8px;">
             <div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-size: 13.5px; text-align: right;">k=3 · 30 Hz</span><div style="display: flex; align-items: center; gap: 6px;"><div style="width: 2px; height: 14px; background: #87CEEB; border: 1.5px solid #333333;"></div><span style="font-family: 'Patrick Hand', cursive; font-size: 16px;">55k</span></div></div>
@@ -144,7 +150,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 30px; align-items: center;">
         <div style="display: flex; justify-content: center;"><img src="https://cdn.sanity.io/images/7h6avsoz/production/aa04af6155ada679cb58ddc55b37524a1caabe7e-736x736.jpg?w=760&amp;auto=format" width="736" height="736" loading="lazy" alt="A blue bird carried by a red balloon among clouds" style="display: block; width: min(100%, 360px); height: auto; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;" /></div>
         <div style="display: grid; gap: 14px;">
-          <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #3E8E48;">folio two · the light traveller</div>
+          <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #387F41;">folio two · the light traveller</div>
           <h2 style="margin: 0; font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 44px; line-height: 1; border-bottom: 4px solid #81C784; padding-bottom: 6px; justify-self: start;">TSSC and the STTP session</h2>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.8;">Almost everything in a measurement is predictable from the last frame: the ids come in the same order, all fourteen share one timestamp, the flags rarely change and the values drift slowly. TSSC guesses each field from history and spends bits only on the difference.</p>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.8;">Beside it, a session layer holds the STTP conversation with an unmodified GPA subscriber, answering from ROMs generated offline.</p>
@@ -153,14 +159,14 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px; align-items: start;">
         <div style="border: 1.5px solid #9A9A9A; border-radius: 4px 14px 6px 12px; padding: 18px; display: grid; gap: 12px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Four questions per measurement</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Four questions per measurement</h3>
           <div style="display: grid; gap: 8px; font-size: 15px; line-height: 1.6;">
             <div><b style="font-weight: 600;">Is the id the one we predicted?</b> Then write nothing.</div>
             <div><b style="font-weight: 600;">Is the timestamp unchanged?</b> 13 of 14 are. Otherwise try one of four remembered deltas.</div>
             <div><b style="font-weight: 600;">Are the flags unchanged?</b> Then write nothing.</div>
             <div><b style="font-weight: 600;">What is the value?</b> Same as before, zero, or an XOR residue of 4 to 32 bits.</div>
           </div>
-          <div style="border: 1.5px solid #333333; border-radius: 3px 8px 4px 7px; padding: 12px 14px; display: grid; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; background: rgba(129,199,132,0.1);">
+          <div tabindex="0" style="border: 1.5px solid #333333; border-radius: 3px 8px 4px 7px; padding: 12px 14px; display: grid; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; background: rgba(129,199,132,0.1);">
             <span style="white-space: nowrap;">230.00 V = 0x43660000</span>
             <span style="white-space: nowrap;">230.01 V = 0x4366028F</span>
             <span style="white-space: nowrap; border-top: 1.5px solid #333333; padding-top: 4px;">XOR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 0x0000028F → 10 bits → ValueXOR12</span>
@@ -168,16 +174,16 @@
           <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #555555;">a 20-byte measurement becomes 1.7 bytes on live data</div>
         </div>
         <div style="border: 1.5px solid #9A9A9A; border-radius: 12px 6px 14px 4px; padding: 18px; display: grid; gap: 10px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">The session, as captured</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">The session, as captured</h3>
           <div style="display: grid; grid-template-columns: 1fr 1fr; font-family: 'Patrick Hand', cursive; font-size: 17px; text-align: center; border-bottom: 2px solid #333; padding-bottom: 4px;"><span>stock subscriber</span><span>ZCU106, pure PL</span></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="text-align: center; border-bottom: 2px solid #2F7FA8; padding: 3px 4px;">0x06 DefineOperationalModes <span style="font-family: 'Patrick Hand', cursive; color: #2F7FA8;">→</span></div></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x80 Succeeded, 72 B <span style="font-family: 'Patrick Hand', cursive; color: #3E8E48;">←</span></div></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="text-align: center; border-bottom: 2px solid #2F7FA8; padding: 3px 4px;">0x02 Subscribe <span style="font-family: 'Patrick Hand', cursive; color: #2F7FA8;">→</span></div></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x83 SignalIndexCache <span style="font-family: 'Patrick Hand', cursive; color: #3E8E48;">←</span></div></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="text-align: center; border-bottom: 2px solid #2F7FA8; padding: 3px 4px;">0x0A ConfirmCache <span style="font-family: 'Patrick Hand', cursive; color: #2F7FA8;">→</span></div></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x80 Succeeded · 0x86 StartTime <span style="font-family: 'Patrick Hand', cursive; color: #3E8E48;">←</span></div></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x82 DataPacket, every 20 ms <span style="font-family: 'Patrick Hand', cursive; color: #3E8E48;">←</span></div></div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0xFF NoOP, every 5 s <span style="font-family: 'Patrick Hand', cursive; color: #3E8E48;">←</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="text-align: center; border-bottom: 2px solid #2F7FA8; padding: 3px 4px;">0x06 DefineOperationalModes <span style="font-family: 'Patrick Hand', cursive; color: #2C779E;">→</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x80 Succeeded, 72 B <span style="font-family: 'Patrick Hand', cursive; color: #387F41;">←</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="text-align: center; border-bottom: 2px solid #2F7FA8; padding: 3px 4px;">0x02 Subscribe <span style="font-family: 'Patrick Hand', cursive; color: #2C779E;">→</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x83 SignalIndexCache <span style="font-family: 'Patrick Hand', cursive; color: #387F41;">←</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="text-align: center; border-bottom: 2px solid #2F7FA8; padding: 3px 4px;">0x0A ConfirmCache <span style="font-family: 'Patrick Hand', cursive; color: #2C779E;">→</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x80 Succeeded · 0x86 StartTime <span style="font-family: 'Patrick Hand', cursive; color: #387F41;">←</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0x82 DataPacket, every 20 ms <span style="font-family: 'Patrick Hand', cursive; color: #387F41;">←</span></div></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; font-size: 13.5px;"><div style="grid-column: 2; text-align: center; border-bottom: 2px solid #3E8E48; padding: 3px 4px;">0xFF NoOP, every 5 s <span style="font-family: 'Patrick Hand', cursive; color: #387F41;">←</span></div></div>
           <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #555555;">nothing is honoured before 0x06 · data waits for the cache to be confirmed</div>
         </div>
       </div>
@@ -185,26 +191,26 @@
 
     <section data-screen-label="05 TCP/IP" style="padding-top: 80px; display: grid; gap: 26px;">
       <div style="display: grid; gap: 14px; max-width: 760px;">
-        <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #C94A4A;">folio three · the road</div>
+        <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #C24747;">folio three · the road</div>
         <h2 style="margin: 0; font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 44px; line-height: 1; border-bottom: 4px solid #E57373; padding-bottom: 6px; justify-self: start;">TCP/IP in the fabric</h2>
         <p style="margin: 0; font-size: 16.5px; line-height: 1.8;">TSSC is stateful: the subscriber decodes each packet against the one before, so a lost or truncated packet breaks every packet after it. The network side therefore crosses clocks one whole packet at a time and never releases a partial one.</p>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px; align-items: start;">
         <div style="border: 1.5px solid #9A9A9A; border-radius: 4px 14px 6px 12px; padding: 18px; display: grid; gap: 10px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Two clocks, one crossing</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Two clocks, one crossing</h3>
           <div style="border: 2px dashed #87CEEB; border-radius: 10px; padding: 12px; display: grid; gap: 6px;">
-            <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #2F7FA8;">100 MHz · SI570 → MMCM</div>
+            <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #2C779E;">100 MHz · SI570 → MMCM</div>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: 'Patrick Hand', cursive; font-size: 15px;"><span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">ADC</span>→<span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">e-IpDFT ×6</span>→<span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">stamp + float</span>→<span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px; background: rgba(129,199,132,0.4);">TSSC</span></div>
           </div>
           <div style="text-align: center; font-family: 'Patrick Hand', cursive; font-size: 16px; background: rgba(255,213,79,0.5); border: 1.5px solid #333; border-radius: 12px 4px 12px 4px; padding: 4px 10px; justify-self: center;">sttp_pkt_cdc_fifo · whole packets only</div>
           <div style="border: 2px dashed #81C784; border-radius: 10px; padding: 12px; display: grid; gap: 6px;">
-            <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #3E8E48;">125 MHz · transceiver clock</div>
+            <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #387F41;">125 MHz · transceiver clock</div>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: 'Patrick Hand', cursive; font-size: 15px;"><span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">STTP adapter</span>→<span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">TCP engine ×2</span>→<span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">bridge + checksum</span>→<span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">MAC · IP · ARP</span>→<span style="border: 1.5px solid #333; border-radius: 4px 9px 5px 8px; padding: 3px 8px;">SGMII PCS/PMA</span>→<span style="font-family: 'Shadows Into Light', cursive; font-size: 17px;">TCP :8080</span></div>
           </div>
           <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #555555;">56 module types on the network side · PS8 = 0 in the routed report</div>
         </div>
         <div style="border: 1.5px solid #9A9A9A; border-radius: 12px 6px 14px 4px; padding: 18px; display: grid; gap: 12px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">One DataPacket, end to end</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">One DataPacket, end to end</h3>
           <div style="display: grid; gap: 8px;">
             <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-size: 13.5px; text-align: right;">STTP packet</span><div style="display: flex; align-items: center; gap: 6px;"><div style="width: 25.4%; height: 14px; background: #81C784; border: 1.5px solid #333333; border-radius: 2px 7px 3px 6px;"></div><span style="font-family: 'Patrick Hand', cursive; font-size: 16px;">30 B</span></div></div>
             <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-size: 13.5px; text-align: right;">+ envelope = TCP payload</span><div style="display: flex; align-items: center; gap: 6px;"><div style="width: 33.9%; height: 14px; background: #81C784; border: 1.5px solid #333333; border-radius: 2px 7px 3px 6px;"></div><span style="font-family: 'Patrick Hand', cursive; font-size: 16px;">40 B</span></div></div>
@@ -228,7 +234,7 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px; align-items: start;">
         <figure style="margin: 0; border: 1.5px solid #9A9A9A; border-radius: 6px 12px 4px 14px; padding: 18px; display: grid; gap: 12px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Fig 1 · TVE across 45–55 Hz (model)</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Fig 1 · TVE across 45–55 Hz (model)</h3>
           <div style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; align-items: end; height: 170px; border-bottom: 2px solid #333333; padding: 0 2px;">
             <div style="height: 89%; background: #87CEEB; border: 1.5px solid #333; border-bottom: 0; border-radius: 3px 7px 0 0;"></div>
             <div style="height: 38.7%; background: #87CEEB; border: 1.5px solid #333; border-bottom: 0; border-radius: 3px 7px 0 0;"></div>
@@ -245,10 +251,10 @@
             <div style="height: 89%; background: #87CEEB; border: 1.5px solid #333; border-bottom: 0; border-radius: 3px 7px 0 0;"></div>
           </div>
           <div style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; font-size: 11px; text-align: center; color: #555555;"><span>45</span><span>46</span><span>47</span><span>48</span><span>49</span><span>49.5</span><span>50</span><span>50.5</span><span>51</span><span>52</span><span>53</span><span>54</span><span>55</span></div>
-          <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #E57373;">worst 0.27% at the bin edges · the IEEE limit is 1%, far above the top of this chart</div>
+          <div style="font-family: 'Shadows Into Light', cursive; font-size: 17px; color: #AD5757;">worst 0.27% at the bin edges · the IEEE limit is 1%, far above the top of this chart</div>
         </figure>
         <figure style="margin: 0; border: 1.5px solid #9A9A9A; border-radius: 12px 4px 14px 6px; padding: 18px; display: grid; gap: 12px;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Fig 2 · TSSC priming, first 20 packets</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Fig 2 · TSSC priming, first 20 packets</h3>
           <div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; align-items: end; height: 170px; border-bottom: 2px solid #333333;">
             <div style="height: 93.3%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 37.3%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 31.3%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 32.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 28%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 26.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 28.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 26.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 26.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 26%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 22.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 27.3%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 27.3%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 26%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 28.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 27.3%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 25.3%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 24%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 24.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div><div style="height: 24.7%; background: #81C784; border: 1.5px solid #333; border-bottom: 0;"></div>
           </div>
@@ -259,7 +265,7 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px; align-items: start;">
         <div style="border: 1.5px solid #9A9A9A; border-radius: 14px 4px 12px 6px; padding: 18px; display: grid; gap: 10px; align-content: start;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Measured on the bench</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Measured on the bench</h3>
           <div style="display: grid; font-size: 15px;">
             <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1.5px dashed #BDBDBD;"><span>Endurance, 300.0 s</span><b style="font-weight: 600;">15,064 segments, 0 RST</b></div>
             <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1.5px dashed #BDBDBD;"><span>Pacing, intervals within 19.9–20.1 ms</span><b style="font-weight: 600;">99.6%</b></div>
@@ -270,7 +276,7 @@
           </div>
         </div>
         <div style="border: 1.5px solid #9A9A9A; border-radius: 4px 12px 6px 14px; padding: 18px; display: grid; gap: 10px; align-content: start;">
-          <div style="font-family: 'Patrick Hand', cursive; font-size: 22px;">Compression and equivalence</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 22px;">Compression and equivalence</h3>
           <div style="display: grid; font-size: 15px;">
             <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1.5px dashed #BDBDBD;"><span>TSSC block, bytes per measurement</span><b style="font-weight: 600;">1.70</b></div>
             <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1.5px dashed #BDBDBD;"><span>Ratio vs 36 B baseline, payload</span><b style="font-weight: 600;">15.9×</b></div>
@@ -285,7 +291,7 @@
 
     <section data-screen-label="07 Open items" style="padding-top: 72px;">
       <div style="border: 2px solid #333333; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 24px 28px; display: grid; gap: 12px; background: rgba(229,115,115,0.08);">
-        <div style="font-family: 'Patrick Hand', cursive; font-size: 26px;">Still open</div>
+        <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 26px;">Still open</h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px 28px; font-size: 15px; line-height: 1.65;">
           <div>The timestamp is latched about 90 ms after the centre of the window it describes.</div>
           <div>The STTP epoch constant disagrees with its own comment by 14.5 days; absolute time is untested.</div>
@@ -298,27 +304,27 @@
     <section data-screen-label="08 Security" style="padding-top: 72px; display: grid; gap: 22px;">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 30px; align-items: center;">
         <div style="display: grid; gap: 14px;">
-          <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #E57373;">folio four · who else is reading the mail</div>
+          <div style="font-family: 'Shadows Into Light', cursive; font-size: 20px; color: #AD5757;">folio four · who else is reading the mail</div>
           <h2 style="margin: 0; font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 44px; line-height: 1; border-bottom: 4px solid #E57373; padding-bottom: 6px; justify-self: start;">Security</h2>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.8;">Grid telemetry drives protection decisions, so the integrity and timing of every phasor matter. The STTP design keeps the whole datapath in hardware.</p>
         </div>
         <div style="display: flex; justify-content: center;"><img src="https://cdn.sanity.io/images/7h6avsoz/production/f14fbf3f7dc39a80caba1b4d3a4fa2d4ac366631-735x863.jpg?w=700&amp;auto=format" width="735" height="863" loading="lazy" alt="A burglar with bolt cutters inside a red prohibition sign" style="display: block; width: min(100%, 320px); height: auto; border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;" /></div>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px;">
-        <div style="border: 2px solid #81C784; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 16px; display: grid; gap: 8px; background: rgba(129,199,132,0.10);"><div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-family: 'Patrick Hand', cursive; font-size: 21px;">No software to exploit</span><span style="font-family: 'Shadows Into Light', cursive; font-size: 16px; color: #3E8E48;">holds</span></div><p style="margin: 0; font-size: 14.5px; line-height: 1.65;">PS8 = 0, no MicroBlaze, no OS, no lwIP. The attack surface of a kernel and its libraries does not exist.</p></div>
-        <div style="border: 2px solid #81C784; border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px; padding: 16px; display: grid; gap: 8px; background: rgba(129,199,132,0.10);"><div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-family: 'Patrick Hand', cursive; font-size: 21px;">Deterministic timing</span><span style="font-family: 'Shadows Into Light', cursive; font-size: 16px; color: #3E8E48;">holds</span></div><p style="margin: 0; font-size: 14.5px; line-height: 1.65;">Frames are paced by a fabric counter. Nothing in the datapath can be starved or scheduled late.</p></div>
-        <div style="border: 2px solid #FFD54F; border-radius: 225px 15px 255px 15px / 15px 255px 15px 225px; padding: 16px; display: grid; gap: 8px; background: rgba(255,213,79,0.12);"><div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-family: 'Patrick Hand', cursive; font-size: 21px;">Cleartext TCP</span><span style="font-family: 'Shadows Into Light', cursive; font-size: 16px; color: #9A7A00;">partial</span></div><p style="margin: 0; font-size: 14.5px; line-height: 1.65;">No TLS, and the initial sequence number is an LFSR rather than the keyed hash of RFC 6528.</p></div>
+        <div style="border: 2px solid #81C784; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 16px; display: grid; gap: 8px; background: rgba(129,199,132,0.10);"><div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-family: 'Patrick Hand', cursive; font-size: 21px;">No software to exploit</span><span style="font-family: 'Shadows Into Light', cursive; font-size: 16px; color: #387F41;">holds</span></div><p style="margin: 0; font-size: 14.5px; line-height: 1.65;">PS8 = 0, no MicroBlaze, no OS, no lwIP. The attack surface of a kernel and its libraries does not exist.</p></div>
+        <div style="border: 2px solid #81C784; border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px; padding: 16px; display: grid; gap: 8px; background: rgba(129,199,132,0.10);"><div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-family: 'Patrick Hand', cursive; font-size: 21px;">Deterministic timing</span><span style="font-family: 'Shadows Into Light', cursive; font-size: 16px; color: #387F41;">holds</span></div><p style="margin: 0; font-size: 14.5px; line-height: 1.65;">Frames are paced by a fabric counter. Nothing in the datapath can be starved or scheduled late.</p></div>
+        <div style="border: 2px solid #FFD54F; border-radius: 225px 15px 255px 15px / 15px 255px 15px 225px; padding: 16px; display: grid; gap: 8px; background: rgba(255,213,79,0.12);"><div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-family: 'Patrick Hand', cursive; font-size: 21px;">Cleartext TCP</span><span style="font-family: 'Shadows Into Light', cursive; font-size: 16px; color: #8D6F00;">partial</span></div><p style="margin: 0; font-size: 14.5px; line-height: 1.65;">No TLS, and the initial sequence number is an LFSR rather than the keyed hash of RFC 6528.</p></div>
       </div>
       <div style="border: 2px solid #333333; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 22px 26px; display: grid; gap: 10px; background: rgba(255,213,79,0.25);">
-        <div style="font-family: 'Patrick Hand', cursive; font-size: 24px;">Where the lock comes from</div>
+        <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 24px;">Where the lock comes from</h3>
         <p style="margin: 0; font-size: 16px; line-height: 1.75;">Confidentiality and authentication come from the lab's post-quantum work, which signs and encrypts IEC 61850 GOOSE/SV frames with ML-KEM and ML-DSA. See the <a href="project-pqc.html">Post-Quantum Post Office</a>.</p>
       </div>
     </section>
 
     <section data-screen-label="09 Links" style="padding-top: 60px;">
       <div style="border-top: 2px solid #333333; padding-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px; font-size: 15px;">
-        <div style="display: grid; gap: 6px; align-content: start;"><div style="font-family: 'Patrick Hand', cursive; font-size: 20px;">Signal sources</div><span>Omicron CMC · RTDS · live grid via VT/CT, into an ADS8588 at 15 kHz</span></div>
-        <div style="display: grid; gap: 6px; align-content: start;"><div style="font-family: 'Patrick Hand', cursive; font-size: 20px;">Subscriber</div><span>Unmodified GPA cppapi AdvancedSubscribe, 192.168.50.10 → :8080</span></div>
+        <div style="display: grid; gap: 6px; align-content: start;"><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 20px;">Signal sources</h3><span>Omicron CMC · RTDS · live grid via VT/CT, into an ADS8588 at 15 kHz</span></div>
+        <div style="display: grid; gap: 6px; align-content: start;"><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Patrick Hand', cursive; font-size: 20px;">Subscriber</h3><span>Unmodified GPA cppapi AdvancedSubscribe, 192.168.50.10 → :8080</span></div>
       </div>
     </section>
   </main>

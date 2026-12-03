@@ -51,34 +51,40 @@
   }
   @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
   .cms-cursor { animation: blink 1s steps(1) infinite; }
+  .wb-skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
+  .wb-skip:focus { position: fixed; left: 8px; top: 8px; padding: 10px 14px; background: #05070A; color: #39FF88; border: 2px solid #39FF88; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace; }
+  .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #main { scroll-margin-top: 60px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </helmet>
+<a class="wb-skip" href="#main">Skip to content</a>
 <div style="position: relative; background: #0D0D0D; color: #E8E8E8; font-family: 'Roboto Condensed', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
   <sc-if value="{{ halftone }}" hint-placeholder-val="{{ true }}">
     <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(rgba(255,255,255,0.07) 1.1px, transparent 1.4px); background-size: 7px 7px;"></div>
   </sc-if>
 
-  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
     <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
       <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
-      <span style="color: #77838E;">│</span>
+      <span aria-hidden="true" style="color: #77838E;">│</span>
       <span>ASIC · FPGA · DV</span>
     </div>
     <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
       <a href="index.html" style="color: #7AAE91;">HOME</a>
       <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
-      <a href="projects.html" style="color: #D7E0E6;">PROJECTS</a>
+      <a aria-current="true" href="projects.html" style="color: #D7E0E6;">PROJECTS</a>
       <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
       <a href="publications.html" style="color: #7AAE91;">PUBS</a>
       <a href="news.html" style="color: #7AAE91;">NEWS</a>
     </div>
-  </div>
+  </nav>
 
-  <main style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 28px 24px 0; display: grid; gap: 22px;">
+  <main id="main" style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 28px 24px 0; display: grid; gap: 22px;">
     <a href="projects.html" style="font-family: 'Permanent Marker', cursive; font-size: 17px; justify-self: start;">← back to the issue index</a>
 
     <sc-if value="{{ loading }}">
-      <div data-screen-label="Loading" style="min-height: 100vh; font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.06em; color: #FFE600;">PRINTING THE NEXT ISSUE <span class="cms-cursor" style="color: #39FF14;">▌</span></div>
+      <div data-screen-label="Loading" style="min-height: 100vh; font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.06em; color: #FFE600;">PRINTING THE NEXT ISSUE <span aria-hidden="true" class="cms-cursor" style="color: #39FF14;">▌</span></div>
     </sc-if>
     <sc-if value="{{ failed }}">
       <div data-screen-label="Error" style="min-height: 100vh; font-family: 'Permanent Marker', cursive; font-size: 20px; color: #FF00FF;">This issue didn't make it off the press. <a href="project-secondbrain.html">Try again ▸</a></div>
@@ -113,11 +119,11 @@
     <sc-if value="{{ net.has }}">
     <section data-screen-label="Constellation" style="border: 5px solid #FFFFFF; border-radius: 4px 9px 3px 11px; background: #0A0A1E; overflow: hidden;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 18px; border-bottom: 4px solid #FFFFFF; background: #FFE600; color: #0D0D0D;">
-        <span style="font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.04em;">{{ net.heading }}</span>
+        <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.04em;">{{ net.heading }}</h2>
         <span style="font-family: 'Permanent Marker', cursive; font-size: 16px;">{{ net.kicker }}</span>
       </div>
       <div style="position: relative;">
-        <canvas ref="{{ netRef }}" style="display: block; width: 100%; height: 520px;"></canvas>
+        <canvas role="img" aria-label="{{ netLabel }}" ref="{{ netRef }}" style="display: block; width: 100%; height: 520px;"></canvas>
         <div style="position: absolute; left: 16px; bottom: 14px; display: flex; gap: 14px; flex-wrap: wrap; font-family: 'Permanent Marker', cursive; font-size: 14px;">
           <span style="color: #FF00FF;">● control plane</span>
           <span style="color: #FFE600;">● index stores</span>
@@ -136,7 +142,7 @@
       <sc-for list="{{ records.cards }}" as="r" hint-placeholder-count="5">
         <div style="border: 5px solid #FFFFFF; border-radius: {{ r.radius }}; background: #1A1A40; padding: 18px 16px; display: grid; gap: 8px; align-content: start; transform: rotate({{ r.rot }});" style-hover="box-shadow: 0 0 0 3px #39FF14, 0 0 24px #39FF14;">
           <div style="font-family: 'Bangers', cursive; font-size: 58px; line-height: 0.9; color: {{ r.color }}; text-shadow: 3px 3px 0 #000000;">{{ r.n }}</div>
-          <div style="font-family: 'Bangers', cursive; font-size: 24px; letter-spacing: 0.04em; color: #FFFFFF;">{{ r.name }}</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 24px; letter-spacing: 0.04em; color: #FFFFFF;">{{ r.name }}</h3>
           <div style="font-size: 15px; line-height: 1.5; color: #D0D0D8;">{{ r.body }}</div>
         </div>
       </sc-for>
@@ -151,7 +157,7 @@
       </div>
       </sc-if>
       <div style="border: 5px solid #FFFFFF; border-radius: 3px 8px 4px 10px; background: #1A1A40; padding: 24px 22px; display: grid; gap: 16px; align-content: start;">
-        <div style="font-family: 'Bangers', cursive; font-size: 40px; line-height: 1; color: #FF00FF; text-shadow: 3px 3px 0 #000;">{{ errors.heading }}</div>
+        <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 40px; line-height: 1; color: #FF00FF; text-shadow: 3px 3px 0 #000;">{{ errors.heading }}</h2>
         <sc-for list="{{ errors.rich }}" as="p">
           <p style="margin: 0; font-size: 17px; line-height: 1.65;"><sc-for list="{{ p }}" as="t"><span style="color: {{ t.color }};">{{ t.text }}</span></sc-for></p>
         </sc-for>
@@ -170,15 +176,15 @@
     <section data-screen-label="Record anatomy" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px;">
       <sc-if value="{{ anatomy.has }}">
       <div style="border: 5px solid #FFFFFF; border-radius: 4px 10px 3px 8px; background: #0A0A1E; padding: 22px; display: grid; gap: 14px; align-content: start;">
-        <div style="font-family: 'Bangers', cursive; font-size: 34px; color: #00E5FF; text-shadow: 3px 3px 0 #000;">{{ anatomy.heading }}</div>
-        <pre style="margin: 0; padding: 16px; background: #000000; border: 3px solid #39FF14; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; line-height: 1.65; color: #E8E8E8; overflow-x: auto; white-space: pre;"><sc-for list="{{ anatomy.code }}" as="t"><span style="color: {{ t.color }};">{{ t.text }}</span></sc-for></pre>
+        <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 34px; color: #00E5FF; text-shadow: 3px 3px 0 #000;">{{ anatomy.heading }}</h2>
+        <pre tabindex="0" style="margin: 0; padding: 16px; background: #000000; border: 3px solid #39FF14; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; line-height: 1.65; color: #E8E8E8; overflow-x: auto; white-space: pre;"><sc-for list="{{ anatomy.code }}" as="t"><span style="color: {{ t.color }};">{{ t.text }}</span></sc-for></pre>
         <div style="font-family: 'Permanent Marker', cursive; font-size: 15px; color: #9A9AB0;">{{ anatomy.note }}</div>
       </div>
       </sc-if>
       <div style="display: grid; gap: 18px; align-content: start;">
         <sc-for list="{{ bubbles }}" as="b">
         <div style="position: relative; background: #FFFFFF; color: #0D0D0D; border: 4px solid #000000; border-radius: 30px; padding: 20px 22px; box-shadow: 6px 6px 0 {{ b.shadow }};">
-          <div style="font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.03em;">{{ b.label }}</div>
+          <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.03em;">{{ b.label }}</h3>
           <sc-for list="{{ b.paras }}" as="p">
             <p style="margin: 6px 0 0; font-size: 16px; line-height: 1.6;">{{ p }}</p>
           </sc-for>
@@ -186,7 +192,7 @@
         </sc-for>
         <sc-if value="{{ adrs.has }}">
         <div style="border: 5px solid #FFFFFF; border-radius: 8px 3px 10px 4px; background: #1A1A40; padding: 18px; display: grid; gap: 8px;">
-          <div style="font-family: 'Bangers', cursive; font-size: 26px; color: #FFE600;">{{ adrs.heading }}</div>
+          <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 26px; color: #FFE600;">{{ adrs.heading }}</h2>
           <sc-for list="{{ adrs.items }}" as="a" hint-placeholder-count="5">
             <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; font-size: 15px;"><span style="font-family: 'Bangers', cursive; font-size: 19px; color: #FF00FF;">{{ a.label }}</span><span>{{ a.value }}</span></div>
           </sc-for>
@@ -199,7 +205,7 @@
     <section data-screen-label="Resurrection" style="border: 5px solid #FFFFFF; border-radius: 3px 11px 4px 9px; background: #1A1A40; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));">
       <sc-if value="{{ rebuild.has }}">
       <div style="padding: 24px 22px; border-right: 4px solid #FFFFFF; display: grid; gap: 12px; align-content: start;">
-        <div style="font-family: 'Bangers', cursive; font-size: 36px; color: #39FF14; text-shadow: 3px 3px 0 #000;">{{ rebuild.heading }}</div>
+        <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 36px; color: #39FF14; text-shadow: 3px 3px 0 #000;">{{ rebuild.heading }}</h2>
         <sc-for list="{{ rebuild.paras }}" as="p">
           <p style="margin: 0; font-size: 16.5px; line-height: 1.65;">{{ p }}</p>
         </sc-for>
@@ -208,7 +214,7 @@
       </sc-if>
       <sc-if value="{{ limits.has }}">
       <div style="padding: 24px 22px; display: grid; gap: 10px; align-content: start;">
-        <div style="font-family: 'Bangers', cursive; font-size: 30px; color: #FF00FF;">{{ limits.heading }}</div>
+        <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bangers', cursive; font-size: 30px; color: #FF00FF;">{{ limits.heading }}</h2>
         <div style="display: grid; gap: 8px; font-size: 15.5px; line-height: 1.55;">
           <sc-for list="{{ limits.items }}" as="x">
             <div><span style="color: #FF00FF;">✕ </span>{{ x.label }}</div>
@@ -253,7 +259,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.pulses = [];
-    this.onResize = () => this.size();
+    this.onResize = () => { this.size(); this.draw(performance.now() / 1000); };
     window.addEventListener('resize', this.onResize);
     const go = () => { this.size(); this.loop(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go).catch(go); else go();
@@ -273,7 +279,9 @@ class Component extends DCLogic {
   }
 
   loop() {
-    const tick = (now) => { this.draw(now / 1000); this.raf = requestAnimationFrame(tick); };
+    // Reduced motion: one static frame.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = (now) => { this.draw(now / 1000); if (!still || !this.sats.length || !this.netRef.current) this.raf = requestAnimationFrame(tick); };
     cancelAnimationFrame(this.raf);
     this.raf = requestAnimationFrame(tick);
   }
@@ -404,6 +412,7 @@ class Component extends DCLogic {
     links.show = links.has && (links.items.length + links.links.length) > 0;
 
     return {
+      netLabel: 'Network diagram: ' + this.hub + ' linked to ' + this.stores.concat(this.sats.map((x) => x[0])).join(', '),
       netRef: this.netRef, loading: false, failed: false, ready: true, halftone,
       cover, net, records, errors, errlist, anatomy, bubbles, adrs: S('decisions'),
       rebuild, limits, resShow: rebuild.has || limits.has, links,
