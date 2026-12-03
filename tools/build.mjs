@@ -19,6 +19,7 @@ const OUT = join(HERE, '..', '_site')
 const SITE_URL = (process.env.SITE_URL || 'https://whistle-blower-labs.netlify.app').replace(/\/+$/, '')
 
 const read = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n')
+const mobileCss = read(join(HERE, 'mobile.css'))
 const sandbox = {window: {}}
 runInNewContext(read(join(SRC, 'cms.js')), sandbox)
 const {query, config} = sandbox.window.WB
@@ -226,6 +227,7 @@ ${meta}
 ${page.head}
 <style data-wb-static>html,body{height:100%;margin:0}#wb-static,#wb-static>.sc-host{height:100%}</style>
 <style>.wb-pending #dc-root{position:absolute;left:0;top:0;width:100%;visibility:hidden}</style>
+<style>${mobileCss}</style>
 </head>
 <body>
 <div id="wb-static">${page.body}</div>

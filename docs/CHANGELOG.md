@@ -19,6 +19,11 @@ To see a version: `git checkout <tag>`. To roll the live site back: see "Rolling
 | `v4.2-member-icons` | 2026-11-15 | People: each member card shows a portrait icon (Senex, Protagonist, Jester, Usurper, Scapegoat artwork) beside the rank and name, in full colour. Images in `assets/people/`, uploaded as each person's photo in Sanity by `studio/scripts/roster-photos.ts`; replace one in the dashboard (People → photo). Empty role/bio/area lines no longer leave gaps. |
 | `v4.3-member-hover` | 2026-11-15 | People cards now work like the Projects cards: the full portrait shows uncropped, and the name is always shown at the bottom and the rank appears at the top on hover (tap or keyboard focus on phones). The Senex member is renamed nboruv. |
 
+## v5.2.1 (preview)
+
+Phone layout (`tools/mobile.css`): compact two-row menu without the tagline, labels at least 11px.
+`tools/mobile-check.mjs` measures phone widths.
+
 ## v5.2.0 (preview)
 
 Phase III reliability: content failures stop a deploy, `version.json`, extensionless canonicals, stronger release

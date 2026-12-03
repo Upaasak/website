@@ -1,0 +1,10 @@
+/* Phone layout, added to every page by tools/build.mjs. Desktop is unaffected. */
+@media (max-width: 760px) {
+  /* Menu: logo row plus one row of links, instead of three or four rows stuck to the screen. */
+  nav[aria-label="Primary"] { padding: 6px 12px !important; gap: 2px !important; row-gap: 2px !important; flex-wrap: wrap !important; }
+  nav[aria-label="Primary"] > div:first-child > span:not(:first-child) { display: none !important; }
+  nav[aria-label="Primary"] > div:last-child { width: 100%; flex-wrap: nowrap !important; justify-content: space-between; gap: 4px !important; letter-spacing: 0.04em; }
+  nav[aria-label="Primary"] > div:last-child > * { display: inline-flex !important; align-items: center; justify-content: center; min-height: 32px !important; min-width: 24px !important; margin: 0 !important; padding: 0 2px !important; }
+  /* Labels set below 11px are unreadable on a phone. */
+  main [style*="font-size: 8px"], main [style*="font-size: 9px"], main [style*="font-size: 10px"], main [style*="font-size: 10.5px"] { font-size: 11px !important; }
+}
