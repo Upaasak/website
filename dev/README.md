@@ -1,7 +1,7 @@
 # dev/ — working files (not part of the website)
 
 Everything here is development history: before/after checks, audits and the one-off scripts used to
-convert the original design exports to the CMS. `.assetsignore` keeps this folder off the live site.
+convert the original design exports to the CMS. Only `website/` is published, so this folder stays off the live site. Current scripts are in `tools/`; new updates go in `incoming/`, not here.
 Nothing in the website depends on it; you can delete any of it without breaking a page.
 
 | Folder | What it holds |

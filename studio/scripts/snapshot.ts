@@ -6,7 +6,7 @@ import {resolve} from 'node:path'
 import {runInNewContext} from 'node:vm'
 import {getCliClient} from 'sanity/cli'
 
-const SITE_ROOT = resolve(process.cwd(), '..')
+const SITE_ROOT = resolve(process.cwd(), '..', 'website')
 
 // Reuse the exact query the website runs, straight from cms.js.
 const sandbox: any = {window: {}}

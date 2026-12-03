@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Whistleblower Lab — TCP/IP in FPGA</title>
+<link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@400;500;700&family=VT323&family=Silkscreen&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #1A1A1A; overflow-x: clip; }
+  * { box-sizing: border-box; }
+  a { color: #00BFFF; text-decoration: none; }
+  a:hover { color: #000000; background: #00BFFF; }
+  ::selection { background: #00FF7F; color: #000000; }
+  @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  img { max-width: 100%; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+</style>
+</helmet>
+<div style="position: relative; background: #1A1A1A; color: #FFFFFF; font-family: 'Roboto', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
+  <sc-if value="{{ grid }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(0,255,127,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,127,0.05) 1px, transparent 1px); background-size: 32px 32px, 32px 32px;"></div>
+  </sc-if>
+
+  <div style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
+      <a href="Home.dc.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
+      <span style="color: #77838E;">│</span>
+      <span>ASIC · FPGA · DV</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap;">
+      <a href="Home.dc.html" style="color: #7AAE91;">HOME</a>
+      <a href="Research.dc.html" style="color: #7AAE91;">RESEARCH</a>
+      <a href="Projects.dc.html" style="color: #D7E0E6;">PROJECTS</a>
+      <a href="People.dc.html" style="color: #7AAE91;">PEOPLE</a>
+      <a href="Publications.dc.html" style="color: #7AAE91;">PUBS</a>
+      <a href="News.dc.html" style="color: #7AAE91;">NEWS</a>
+    </div>
+  </div>
+
+  <header data-screen-label="Banner" style="position: relative; z-index: 1; background: #000000; border-bottom: 1px solid #00FF7F;">
+    <img src="https://cdn.sanity.io/images/7h6avsoz/production/3c2e95b355124ef85ff0d014bba75e2aa072d1b7-1000x515.webp?w=1400&amp;auto=format" width="1000" height="515" alt="Two dithered hands meeting through a PROJECT.EXE window under the letters TCP/IP" style="display: block; width: 100%; max-width: 1400px; margin: 0 auto; height: auto;" />
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 26px; background: linear-gradient(to top, #000000 30%, rgba(0,0,0,0));">
+      <div style="max-width: 1240px; margin: 0 auto; display: grid; gap: 10px;">
+        <div style="font-family: 'VT323', monospace; font-size: 22px; color: #00FF7F;">PRJ_03 // CASE FILE</div>
+        <h1 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: clamp(30px, 5vw, 64px); line-height: 1.02; letter-spacing: 0.02em;">PURE-RTL TCP OFFLOAD ENGINE</h1>
+        <div style="font-family: 'Share Tech Mono', monospace; font-size: 15px; color: #00BFFF; letter-spacing: 0.1em;">ZCU106 · 1G + 10G · NO PROCESSOR IN THE DATAPATH</div>
+      </div>
+    </div>
+  </header>
+
+  <main style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 28px;">
+    <div style="padding-top: 26px;"><a href="Projects.dc.html" style="font-family: 'VT323', monospace; font-size: 20px;">&lt; cd ../projects</a></div>
+
+    <section data-screen-label="01 What it is" style="padding-top: 22px;">
+      <div style="border: 1px solid #5A5A5A; border-radius: 10px; overflow: hidden; background: #0A0A0A;">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #242424; border-bottom: 1px solid #5A5A5A;">
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F56;"></span>
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #FFBD2E;"></span>
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #00FF7F;"></span>
+          <span style="margin-left: 10px; font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD;">toe@zcu106: ~/better-tcp</span>
+        </div>
+        <div style="padding: 22px 22px 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: center;">
+          <div style="display: grid; gap: 16px;">
+            <div style="font-family: 'VT323', monospace; font-size: 21px; color: #00FF7F;">$ cat README.md | head</div>
+            <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px; line-height: 1.25;">The internet's main transport protocol, built directly in hardware.</h2>
+            <p style="margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.75; color: #E6E6E6;">TCP is what moves data reliably between computers: it numbers every byte, resends what gets lost and slows down when the network is busy. Normally it runs as software on a processor. This project implements the whole stack as logic on an FPGA chip: Ethernet, ARP, IPv4, ICMP and TCP.</p>
+            <p style="margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.75; color: #E6E6E6;">No processor touches the data. The board plugs into a network over an SFP cable and talks to an ordinary Linux or Windows machine, which treats it like any other host.</p>
+            <p style="margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.75; color: #E6E6E6;">The same design is built two ways. A <b>fail-fast</b> build is tuned for a short trading link, where a silent peer is gone within a second. A <b>compliant</b> build follows the TCP standard for the open internet. Each deviation in the fail-fast build is written down.</p>
+          </div>
+          <figure style="margin: 0; display: grid; gap: 8px;">
+            <img src="https://cdn.sanity.io/images/7h6avsoz/production/5d0742a8ca1692e824d7e2ee0e7855dd833a884f-533x800.png?w=840&amp;auto=format" width="533" height="800" alt="Two columns of ants, blue and red, marching in parallel" style="display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto;" />
+            <figcaption style="font-family: 'VT323', monospace; font-size: 19px; color: #9E9E9E;">// two streams, in order, none lost.</figcaption>
+          </figure>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; background: #333333; border-top: 1px solid #333333;">
+          <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">LINK SPEEDS</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 24px; color: #00FF7F;">1G · 10G</span><span style="font-size: 13px; color: #BDBDBD;">one RTL tree, two board tops</span></div>
+          <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">SOFT CORE</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 24px; color: #00FF7F;">none</span><span style="font-size: 13px; color: #BDBDBD;">every layer is RTL</span></div>
+          <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">STANDARD</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 24px; color: #00FF7F;">RFC 9293</span><span style="font-size: 13px; color: #BDBDBD;">audited row by row</span></div>
+          <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">PEERS</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 24px; color: #00FF7F;">Linux · Windows</span><span style="font-size: 13px; color: #BDBDBD;">real host stacks, no custom driver</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-screen-label="02 The stack" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">01 //</span> THE STACK</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; align-items: start;">
+        <figure style="margin: 0; background: #000000; border: 1px solid #00FF7F; padding: 18px 18px 14px; display: grid; gap: 0;">
+          <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: 'VT323', monospace; font-size: 19px; color: #9E9E9E; padding-bottom: 14px;"><span style="color: #00FF7F;">$ tree --layers</span><span>TX ↓ · RX ↑</span></div>
+          <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px;">
+            <span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E; padding-top: 12px;">L7</span>
+            <div style="border: 1px dashed #5A5A5A; padding: 10px 14px; display: grid; gap: 2px;"><span style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #FFFFFF;">application</span><span style="font-family: 'VT323', monospace; font-size: 17px; color: #9E9E9E;">echo · counter · http</span></div>
+            <span></span><div style="height: 16px; margin-left: 22px; border-left: 1px solid #00FF7F;"></div>
+
+            <span style="font-family: 'VT323', monospace; font-size: 18px; color: #00FF7F; padding-top: 12px;">L4</span>
+            <div style="border: 1px solid #00FF7F; background: rgba(0,255,127,0.08); padding: 10px 14px; display: grid; gap: 2px;"><span style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00FF7F;">toe_tcp_engine</span><span style="font-family: 'VT323', monospace; font-size: 17px; color: #BDBDBD;">RFC 9293 FSM + sequencer · retransmit · cwnd · reassembly</span></div>
+            <span></span><div style="height: 16px; margin-left: 22px; border-left: 1px solid #00FF7F;"></div>
+
+            <span style="font-family: 'VT323', monospace; font-size: 18px; color: #00FF7F; padding-top: 12px;">L4/3</span>
+            <div style="border: 1px solid #00FF7F; padding: 10px 14px; display: grid; gap: 2px;"><span style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00FF7F;">toe_ip_bridge</span><span style="font-family: 'VT323', monospace; font-size: 17px; color: #BDBDBD;">header + checksum · ICMP echo / errors</span></div>
+            <span></span><div style="height: 16px; margin-left: 22px; border-left: 1px solid #00BFFF;"></div>
+
+            <span style="font-family: 'VT323', monospace; font-size: 18px; color: #00BFFF; padding-top: 12px;">L3/2</span>
+            <div style="border: 1px solid #00BFFF; padding: 10px 14px; display: grid; gap: 2px;"><span style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">IPv4 + ARP + MAC</span><span style="font-family: 'VT323', monospace; font-size: 17px; color: #BDBDBD;">line side · 8-bit (1G legacy) or 64-bit</span></div>
+            <span></span><div style="height: 16px; margin-left: 22px; border-left: 1px solid #00BFFF;"></div>
+
+            <span style="font-family: 'VT323', monospace; font-size: 18px; color: #00BFFF; padding-top: 12px;">L1</span>
+            <div style="border: 1px solid #00BFFF; padding: 10px 14px; display: grid; gap: 2px;"><span style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">PCS / PMA</span><span style="font-family: 'VT323', monospace; font-size: 17px; color: #BDBDBD;">SGMII (1G) · 10GBASE-R (10G)</span></div>
+            <span></span><div style="height: 16px; margin-left: 22px; border-left: 1px solid #5A5A5A;"></div>
+
+            <span></span>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #00FF7F; color: #000000; font-family: 'Share Tech Mono', monospace; font-size: 15px; letter-spacing: 0.08em;"><span>▶</span><span>SFP CAGE → WIRE</span></div>
+          </div>
+          <figcaption style="display: flex; gap: 14px; flex-wrap: wrap; padding-top: 14px; font-family: 'VT323', monospace; font-size: 17px; color: #9E9E9E;"><span><span style="color: #00FF7F;">■</span> project VHDL</span><span><span style="color: #00BFFF;">■</span> line side + transceiver</span><span>no processor on any path</span></figcaption>
+        </figure>
+        <div style="display: grid; gap: 18px;">
+          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">TWO MACHINES, NOT ONE</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">A table-driven state machine holds the connection state, CLOSED through TIME_WAIT, and knows only states and events. A sequencer around it runs every sequence-number test first, so no unchecked segment can reach the table.</p></div>
+          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">TX PATH</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The application writes into a send buffer. A segment is cut to the smaller of the congestion window and the peer's window, and to 1460 bytes less every option byte that may ride on it. The bridge builds the header and checksum while it reads.</p></div>
+          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">RX PATH</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The window test, PAWS and the RFC 5961 rules decide in one clock state whether a segment may change anything. Out-of-order bytes wait in a reassembly window of 4 KiB or 64 KiB.</p></div>
+          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">MANY CONNECTIONS</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">More connections come from replication: N complete engines behind one bridge, and on 10G, N lanes behind a steering block. The demux holds no TCP state, so a routing bug cannot corrupt a connection.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-screen-label="03 Two builds" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">02 //</span> ONE DESIGN, TWO BUILDS</h2>
+      <p style="margin: 0; max-width: 78ch; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">Compliance is a property of the bitstream, not the source. One switch, <span style="font-family: 'Share Tech Mono', monospace; color: #00BFFF;">BT_COMPLIANT</span>, fans out into about twenty engine generics. Profile <b>f</b> turns on every RFC knob.</p>
+      <div style="overflow-x: auto; border: 1px solid #333333; background: #0A0A0A;">
+        <div style="min-width: 640px; display: grid; grid-template-columns: 180px repeat(3, minmax(0, 1fr)); font-size: 14.5px;">
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;"></div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; font-family: 'Share Tech Mono', monospace; color: #FFFFFF;">FAIL-FAST · a, ll</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; font-family: 'Share Tech Mono', monospace; color: #00FF7F;">COMPLIANT · c, cll</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; font-family: 'Share Tech Mono', monospace; color: #00BFFF;">FULL · f</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #9E9E9E;">First retransmit</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">20 ms</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">20 ms</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">1 s</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #9E9E9E;">Give up (data / SYN)</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">1.50 s / 1.25 s</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">338 s / 262 s</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">603 s / 603 s</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #9E9E9E;">Recovery</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">Reno, RTO capped at 200 ms</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">NewReno, SACK recovery, ECN, IW10</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">same + delayed ACK, source routing</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #9E9E9E;">Initial sequence no.</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">free-running LFSR</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">clock + SipHash (RFC 6528)</div>
+          <div style="padding: 12px 16px; border-bottom: 1px solid #333333; color: #E6E6E6;">clock + SipHash (RFC 6528)</div>
+          <div style="padding: 12px 16px; color: #9E9E9E;">Area, 10G top</div>
+          <div style="padding: 12px 16px; color: #E6E6E6;">58,292 LUT · 50.5 BRAM</div>
+          <div style="padding: 12px 16px; color: #E6E6E6;">74,421 LUT · 84 BRAM</div>
+          <div style="padding: 12px 16px; color: #E6E6E6;">2 sessions on p1–p4</div>
+        </div>
+      </div>
+    </section>
+
+    <section data-screen-label="04 One connection" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: start;">
+        <div style="display: grid; gap: 16px;">
+          <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">03 //</span> ONE CONNECTION, END TO END</h2>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The real Linux TCP stack talks to the RTL running in simulation through a TUN device. The kernel is the judge: its checksum, PAWS, window and timer logic decide whether the engine is right.</p>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">In this run the harness drops the engine's twelfth data segment. Three duplicate ACKs with growing SACK blocks trigger fast recovery, one retransmit repairs the hole, and the connection closes cleanly. The byte counts close exactly: 20,042 bytes each way.</p>
+          <div style="font-family: 'VT323', monospace; font-size: 19px; color: #9E9E9E;">run kp20k_drop12b · echoed=20000/20000 · bad_csum=0 · VERDICT PASS</div>
+        </div>
+        <pre style="margin: 0; padding: 18px; background: #000000; border: 1px solid #333333; font-family: 'VT323', monospace; font-size: 18px; line-height: 1.35; color: #BDBDBD; overflow-x: auto; white-space: pre;"><span style="color: #9E9E9E;">  µs   dir  segment</span>
+  0.42 <span style="color: #00BFFF;">K→E</span>  SYN  mss 1460 sackOK TS ws 10
+  1.69 <span style="color: #00FF7F;">E→K</span>  SYN,ACK  win 4096
+  2.23      ESTABLISHED
+ 57.39 <span style="color: #00FF7F;">E→K</span>  data len 1420  (1460 −12 TS −28 SACK)
+       ...  slow start, cwnd 1460 → 17520
+<span style="color: #FF5F56;">318.28 E×K  seq 524297903 dropped</span>
+399.31 <span style="color: #00BFFF;">K→E</span>  3rd dup ACK + SACK
+446.90      ssthresh 8760, fast recovery
+467.30 <span style="color: #00FF7F;">E→K</span>  retransmit len 1228
+467.46 <span style="color: #00BFFF;">K→E</span>  ACK 524306231  hole closed
+488.20 <span style="color: #00BFFF;">K→E</span>  FIN
+489.21 <span style="color: #00FF7F;">E→K</span>  FIN,ACK
+489.81      LISTEN again</pre>
+      </div>
+    </section>
+
+    <section data-screen-label="05 Compliance" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">04 //</span> RFC COMPLIANCE</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: start;">
+        <div style="display: grid; gap: 14px;">
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The first compliance table was written in-house and said "conformant". Then the board sent 1512-byte datagrams, 12 bytes over the Ethernet MTU, and the host dropped them. 117 green benches had agreed with the table.</p>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">Since then the requirement list comes from outside the project: RFC 9293 Appendix B, every MUST and SHOULD. Each "met" must point at something that would fail if the rule were broken.</p>
+          <div style="border: 1px solid #333333; background: #0A0A0A; padding: 14px 16px; font-family: 'VT323', monospace; font-size: 18px; line-height: 1.4; color: #BDBDBD;">3 MUSTs are waived (source routing, dropped by default per RFC 7126). None are open.</div>
+        </div>
+        <figure style="margin: 0; border: 1px solid #333333; background: #0A0A0A; padding: 18px 16px 14px; display: grid; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'VT323', monospace; font-size: 19px;"><span>APPENDIX B, MET PER BUILD</span><span style="color: #9E9E9E;">MUST of 69 · SHOULD of 31</span></div>
+          <div style="display: grid; gap: 10px;">
+            <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">a / ll MUST</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 49.3%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px;">34</span></div></div>
+            <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">c / cll MUST</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 88.4%; height: 14px; background: #00FF7F;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #00FF7F;">61</span></div></div>
+            <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">f MUST</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 97.1%; height: 14px; background: #00BFFF;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #00BFFF;">67</span></div></div>
+            <div style="height: 4px;"></div>
+            <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">a / ll SHOULD</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 41.9%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px;">13</span></div></div>
+            <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">c / cll SHOULD</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 80.6%; height: 14px; background: #00FF7F;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #00FF7F;">25</span></div></div>
+            <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">f SHOULD</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 87.1%; height: 14px; background: #00BFFF;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #00BFFF;">27</span></div></div>
+          </div>
+          <figcaption style="font-family: 'VT323', monospace; font-size: 17px; color: #9E9E9E;">profile f counts are from simulation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section data-screen-label="06 Defects" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">05 //</span> WHAT THE TESTING FOUND</h2>
+      <p style="margin: 0; max-width: 78ch; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The compliance work found 22 defects with an RFC rule behind them, several reachable by a single packet from an off-path host. Each was found by a peer that behaved differently from the unit benches.</p>
+      <div style="display: grid; border-top: 1px solid #333333;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid #333333;"><span style="font-family: 'Share Tech Mono', monospace; color: #00BFFF;">RFC 6691 · silicon</span><span style="color: #E6E6E6; font-size: 15px; line-height: 1.6;">With timestamps on, full segments became 1512-byte datagrams and the NIC dropped them. The bench MAC had no MTU, so every bench passed.</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid #333333;"><span style="font-family: 'Share Tech Mono', monospace; color: #00BFFF;">D3 · window scale</span><span style="color: #E6E6E6; font-size: 15px; line-height: 1.6;">The peer's window shift was applied though the board offered none. A 10 KB window read as 10 MB, and 796 KB went out past it.</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid #333333;"><span style="font-family: 'Share Tech Mono', monospace; color: #00BFFF;">D19, D44 · fuzzer</span><span style="color: #E6E6E6; font-size: 15px; line-height: 1.6;">An out-of-order FIN closed the connection; a stray SYN|ACK to a listener took the demux tag and every later SYN was dropped.</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid #333333;"><span style="font-family: 'Share Tech Mono', monospace; color: #00BFFF;">h7, h8 · line side</span><span style="color: #E6E6E6; font-size: 15px; line-height: 1.6;">One unanswered ARP blocked all transmit for about 36 s; a ping of 8k+1 bytes wedged all TX until reset.</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid #333333;"><span style="font-family: 'Share Tech Mono', monospace; color: #00BFFF;">D31–D33 · second connection</span><span style="color: #E6E6E6; font-size: 15px; line-height: 1.6;">On 10G silicon, fresh connections alternated pass and fail. About 140 benches each opened one connection, so none could see state leak into the next.</span></div>
+      </div>
+    </section>
+
+    <section data-screen-label="07 Test numbers" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">06 //</span> THE NUMBERS</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; background: #333333; border: 1px solid #333333;">
+        <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">1G GOODPUT, SILICON</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 28px; color: #00FF7F;">930.33 Mbps</span><span style="font-size: 13px; color: #BDBDBD;">96% of the 964.33 Mbps ceiling</span></div>
+        <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">RETRANSMISSIONS</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 28px; color: #00FF7F;">0</span><span style="font-size: 13px; color: #BDBDBD;">of 2,398,934 segments</span></div>
+        <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">10G, LINUX PEER (SIM)</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 28px; color: #00FF7F;">5.72 Gbit/s</span><span style="font-size: 13px; color: #BDBDBD;">1 MB echo, 22/22 byte-exact</span></div>
+        <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">UNIT BENCHES</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 28px; color: #00FF7F;">310 / 311</span><span style="font-size: 13px; color: #BDBDBD;">the one fail is an expected XFAIL</span></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; align-items: start;">
+        <figure style="margin: 0; border: 1px solid #333333; background: #0A0A0A; padding: 18px 16px 12px; display: grid; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'VT323', monospace; font-size: 19px;"><span>FIG 1 · 1G THROUGHPUT BY STAGE</span><span style="color: #9E9E9E;">Mbps</span></div>
+          <div style="display: grid; gap: 10px;">
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">counter v1</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 2px; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">0.02</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">counter v2</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 4%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">38.75</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">D20 + C11</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 40.4%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">389.61</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">inline checksum</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 50.5%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">486.58</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">double buf + D21</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 96.5%; height: 14px; background: #00FF7F;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #00FF7F;">930.33</span></div></div>
+          </div>
+          <div style="font-family: 'VT323', monospace; font-size: 17px; color: #00BFFF;">~47,000× from the first run</div>
+        </figure>
+        <figure style="margin: 0; border: 1px solid #333333; background: #0A0A0A; padding: 18px 16px 12px; display: grid; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'VT323', monospace; font-size: 19px;"><span>FIG 2 · 10G SILICON, ONE FEATURE AT A TIME</span><span style="color: #9E9E9E;">median of 3, Mbit/s</span></div>
+          <div style="display: grid; gap: 10px;">
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">none (fail-fast)</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 82.4%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">961.8</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">ISN_HASH</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 83.3%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">972.7</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">RFC_STRICT</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 83%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">969.2</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">CHALL_MAX</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 82.6%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">963.8</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">ECN_EN</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 82.2%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">959.7</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">IW10</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 82.1%; height: 14px; background: #8A8A8A;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8A8A8A;">958.2</span></div></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">NEWRENO</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 69.1%; height: 14px; background: #FFBD2E;"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #FFBD2E;">807.1</span></div></div>
+          </div>
+          <div style="font-family: 'VT323', monospace; font-size: 17px; color: #00BFFF;">only NewReno cost throughput; its SACK interaction was later gated off</div>
+        </figure>
+      </div>
+
+      <div style="display: grid; border-top: 1px solid #333333;">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">1G endurance soak on silicon</span><span style="font-family: 'Share Tech Mono', monospace; color: #00FF7F;">300 s, no stall</span></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">Data integrity, scripted check over 8.77 B words</span><span style="font-family: 'Share Tech Mono', monospace; color: #00FF7F;">0 errors</span></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">Wire conformance on silicon, compliant 1G</span><span style="font-family: 'Share Tech Mono', monospace; color: #00FF7F;">17 / 21</span></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">Full line side in simulation (MAC, IP, ARP, ICMP)</span><span style="font-family: 'Share Tech Mono', monospace; color: #00FF7F;">40 / 40</span></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">Fuzzer, 8 seeds × 2 line sides × 2 profiles</span><span style="font-family: 'Share Tech Mono', monospace; color: #00FF7F;">32 / 32</span></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">Audit mutants killed (one-line RTL breaks a bench must catch)</span><span style="font-family: 'Share Tech Mono', monospace; color: #00FF7F;">40 / 40</span></div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">Timing, 1G design at 125 MHz</span><span style="font-family: 'Share Tech Mono', monospace; color: #00FF7F;">WNS +1.823 ns</span></div>
+      </div>
+    </section>
+
+    <section data-screen-label="08 Open items" style="padding-top: 72px;">
+      <div style="border: 1px solid #00BFFF; padding: 18px; display: grid; gap: 12px;">
+        <div style="font-family: 'Share Tech Mono', monospace; font-size: 15px; color: #00BFFF;">OPEN ITEMS</div>
+        <div style="display: grid; gap: 8px; font-size: 15px; line-height: 1.65; color: #E6E6E6;">
+          <div>The images that passed on silicon predate the red-team fixes; those are verified in simulation only.</div>
+          <div>Profile f has one silicon run. It found a defect (the give-up RST went to the wrong port), now fixed in simulation.</div>
+          <div>The 2- and 4-lane 10G builds answered ping but not TCP on silicon; the fix awaits a board run.</div>
+          <div>The ring-oscillator entropy behind the ISN key has not been measured on the board. No SYN cookies are built.</div>
+        </div>
+      </div>
+    </section>
+
+    <section data-screen-label="09 Build" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px; align-items: center; border-top: 1px solid #333333; padding-top: 36px;">
+        <img src="https://cdn.sanity.io/images/7h6avsoz/production/88dd75f1178110091770c1add16f8fb8c6b02cc7-736x839.jpg?w=840&amp;auto=format" width="736" height="839" loading="lazy" alt="Wireframe hand reaching out of a monitor to touch a human finger" style="display: block; width: 100%; max-width: 420px; height: auto;" />
+        <div style="display: grid; gap: 14px;">
+          <div style="font-family: 'VT323', monospace; font-size: 24px; line-height: 1.35; color: #00FF7F;">"Every build: TOE_COUNTER=1 TOE_ILA=1 vivado -mode batch -source build_toe.tcl"</div>
+          <div style="font-size: 15px;"><span style="color: #9E9E9E;">HW ▸ </span><span style="color: #E6E6E6;">ZCU106 xczu7ev · SFP · Vivado 2025.1</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="position: relative; z-index: 1; max-width: 1240px; margin: 64px auto 0; padding: 18px 28px 32px; border-top: 1px solid #00FF7F; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'VT323', monospace; font-size: 20px; color: #9E9E9E;">
+    <span><span style="color: #00FF7F;">lab@whistleblower:~$</span> <a href="Projects.dc.html">cd ../projects</a></span>
+    <span>exit 0 · MMXXVI</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;gridOverlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Background&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return { grid: this.props.gridOverlay ?? true }; }
+}
+</script>
+</body>
+</html>

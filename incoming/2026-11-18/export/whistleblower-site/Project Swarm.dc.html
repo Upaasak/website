@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./cms.js"></script>
+<script src="./support.js?v=2"></script>
+<meta name="description" content="Drone control in fabric: IMU fusion, a fixed-point rate loop and PWM generation with deterministic latency from sample to actuator.">
+<link rel="preconnect" href="https://7h6avsoz.apicdn.sanity.io" crossorigin="">
+<link rel="preconnect" href="https://cdn.sanity.io">
+<title>Whistleblower Lab — Codex of the Swarm</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Whistleblower Lab — Codex of the Swarm</title>
+<link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Silkscreen&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #E6D9B7; }
+  * { box-sizing: border-box; }
+  a { color: #6B4E2E; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #9A3B26; }
+  ::selection { background: #6B4E2E; color: #F5F0E1; }
+  /* Nav: wrap instead of overflowing on narrow screens */
+  .wb-nav, .wb-nav-links { flex-wrap: wrap; }
+  .wb-nav span, .wb-nav a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .wb-nav { padding: 10px 16px !important; row-gap: 10px !important; }
+    .wb-nav-links { gap: 6px 14px !important; }
+  }
+  /* Round 2: shared layout, legibility and interaction fixes */
+  html, body { overflow-x: clip; }
+  body { overflow-wrap: break-word; }
+  img { max-width: 100%; }
+  img[width][height] { height: auto; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  :where(a, button, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    a, [class^="scp"], [class*=" scp"] { transition: color .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+  }
+  @media (max-width: 760px) {
+    p { font-size: 16px !important; }
+  }
+  @media (pointer: coarse) {
+    .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
+  }
+  @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  .cms-cursor { animation: blink 1s steps(1) infinite; }
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; overflow-x: hidden; color: #3B2A1A; font-family: 'EB Garamond', Georgia, serif; background: radial-gradient(ellipse at center, rgba(245,240,225,0) 55%, rgba(107,78,46,0.28) 100%), linear-gradient(180deg, #F5F0E1 0%, #E6D9B7 100%);">
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+    <div style="position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.35; mix-blend-mode: multiply; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.18 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+  </sc-if>
+
+  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
+      <a href="Home.dc.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace; text-decoration: none;">WHISTLEBLOWER</a>
+      <span style="color: #77838E;">│</span>
+      <span>ASIC · FPGA · DV</span>
+    </div>
+    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <a href="Home.dc.html" style="color: #7AAE91; text-decoration: none;">HOME</a>
+      <a href="Research.dc.html" style="color: #7AAE91; text-decoration: none;">RESEARCH</a>
+      <a href="Projects.dc.html" style="color: #D7E0E6; text-decoration: none;">PROJECTS</a>
+      <a href="People.dc.html" style="color: #7AAE91; text-decoration: none;">PEOPLE</a>
+      <a href="Publications.dc.html" style="color: #7AAE91; text-decoration: none;">PUBS</a>
+      <a href="News.dc.html" style="color: #7AAE91; text-decoration: none;">NEWS</a>
+    </div>
+  </div>
+
+  <main style="position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 44px 32px 0;">
+    <a href="Projects.dc.html" style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 16px;">← return to the index of works</a>
+
+    <sc-if value="{{ loading }}">
+      <div data-screen-label="Loading" style="min-height: 100vh; padding-top: 48px; text-align: center; font-family: 'IM Fell English', serif; font-style: italic; font-size: 20px; color: #6B4E2E;">the codex is being unbound <span class="cms-cursor">❦</span></div>
+    </sc-if>
+    <sc-if value="{{ failed }}">
+      <div data-screen-label="Error" style="min-height: 100vh; padding-top: 48px; text-align: center; font-family: 'IM Fell English', serif; font-style: italic; font-size: 20px; color: #9A3B26;">the codex could not be fetched. <a href="Project%20Swarm.dc.html">try again</a></div>
+    </sc-if>
+
+    <sc-if value="{{ ready }}">
+    <sc-if value="{{ header.has }}">
+    <section data-screen-label="Frontispiece" style="padding: 36px 0 0; text-align: center; display: grid; gap: 18px; justify-items: center;">
+      <div style="font-family: 'IM Fell English', serif; font-size: 15px; letter-spacing: 0.3em; color: #6B4E2E;">{{ header.kicker }}</div>
+      <h1 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-weight: 700; font-size: clamp(36px, 6vw, 68px); line-height: 1.08; color: #3B2A1A;">{{ header.heading }}</h1>
+      <sc-for list="{{ header.paras }}" as="p">
+        <div style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 21px; color: #6B4E2E;">{{ p }}</div>
+      </sc-for>
+      <div style="width: min(100%, 520px); height: 1px; background: #6B4E2E; margin: 6px 0;"></div>
+      <sc-if value="{{ header.hasImg }}">
+      <figure style="margin: 8px 0 0; width: min(100%, 560px); display: grid; gap: 10px;">
+        <img sc-camel-src="{{ header.img.src }}" sc-camel-src-set="{{ header.img.srcset }}" sizes="(max-width: 624px) calc(100vw - 64px), 560px" width="{{ header.img.w }}" height="{{ header.img.h }}" fetchpriority="high" alt="{{ header.img.alt }}" style="display: block; width: 100%; height: auto; mix-blend-mode: multiply;" />
+        <figcaption style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 15px; color: #6B4E2E;">{{ header.img.caption }}</figcaption>
+      </figure>
+      </sc-if>
+      <sc-if value="{{ header.showMirror }}">
+        <div style="font-family: 'IM Fell English', serif; font-size: 17px; color: #9A3B26; transform: scaleX(-1); opacity: 0.7;">{{ header.mirror }}</div>
+      </sc-if>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ proem.has }}">
+    <section data-screen-label="Proemio" style="padding: 56px 0 0;">
+      <div style="border-top: 1px solid #6B4E2E; border-bottom: 1px solid #6B4E2E; padding: 30px 0; display: grid; gap: 18px;">
+        <sc-for list="{{ proem.blocks }}" as="p">
+          <p style="margin: 0; font-size: 20px; line-height: 1.7; text-wrap: pretty;"><sc-if value="{{ p.cap }}"><span style="float: left; font-family: 'Cinzel Decorative', serif; font-weight: 700; font-size: 74px; line-height: 0.82; padding: 6px 10px 0 0; color: #9A3B26;">{{ p.cap }}</span></sc-if>{{ p.text }}</p>
+        </sc-for>
+        <sc-if value="{{ proem.kicker }}">
+        <div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px; border: 1px solid #6B4E2E; background: rgba(245,240,225,0.6);">
+          <span style="font-family: 'Cinzel Decorative', serif; font-size: 22px; color: #9A3B26; line-height: 1;">✠</span>
+          <div style="font-family: 'IM Fell English', serif; font-size: 17px; line-height: 1.6;">{{ proem.kicker }}</div>
+        </div>
+        </sc-if>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; text-align: center;">
+          <sc-for list="{{ proem.items }}" as="s">
+            <div style="display: grid; gap: 4px;"><span style="font-family: 'Cinzel Decorative', serif; font-size: 30px; font-weight: 700;">{{ s.value }}</span><span style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 15px; color: #6B4E2E;">{{ s.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <section data-screen-label="Liber I formation" style="padding: 56px 0 0; display: grid; gap: 22px;">
+      <sc-if value="{{ formation.has }}">
+      <div style="text-align: center; display: grid; gap: 6px;">
+        <div style="font-family: 'IM Fell English', serif; font-size: 15px; letter-spacing: 0.24em; color: #6B4E2E;">{{ formation.kicker }}</div>
+        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; font-weight: 700;">{{ formation.heading }}</h2>
+      </div>
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: center;">
+        <div style="display: grid; gap: 14px;">
+          <sc-for list="{{ formation.paras }}" as="p">
+            <p style="margin: 0; font-size: 18px; line-height: 1.7; text-wrap: pretty;">{{ p }}</p>
+          </sc-for>
+          <sc-if value="{{ formationNote.has }}">
+          <div style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 16px; color: #6B4E2E; border-left: 1px solid #6B4E2E; padding-left: 14px;">{{ formationNote.body }}</div>
+          </sc-if>
+        </div>
+        <figure style="margin: 0; border: 1px solid #6B4E2E; padding: 14px; background: rgba(245,240,225,0.55); display: grid; gap: 8px;">
+          <svg viewBox="-6 -6 26 12" style="display: block; width: 100%; height: auto;" fill="none" stroke="#3B2A1A" stroke-width="0.06">
+            <line x1="-5" y1="0" x2="19" y2="0" stroke="#6B4E2E" stroke-dasharray="0.3 0.25"></line>
+            <line x1="0" y1="-5" x2="0" y2="5" stroke="#6B4E2E" stroke-dasharray="0.3 0.25"></line>
+            <path d="M0 0 L15 0" stroke="#9A3B26" stroke-width="0.12"></path>
+            <path d="M14.4 -0.4 L15 0 L14.4 0.4" stroke="#9A3B26" stroke-width="0.12"></path>
+            <path d="M0 0 L-3 -3 L-3 3 Z" stroke-dasharray="0.2 0.15"></path>
+            <circle cx="0" cy="0" r="0.55"></circle><circle cx="0" cy="0" r="1.5" stroke="#6B4E2E" stroke-dasharray="0.15 0.15"></circle>
+            <circle cx="-3" cy="-3" r="0.55"></circle><circle cx="-3" cy="-3" r="1.5" stroke="#6B4E2E" stroke-dasharray="0.15 0.15"></circle>
+            <circle cx="-3" cy="3" r="0.55"></circle><circle cx="-3" cy="3" r="1.5" stroke="#6B4E2E" stroke-dasharray="0.15 0.15"></circle>
+            <circle cx="15" cy="0" r="0.25" fill="#9A3B26" stroke="none"></circle>
+            <text x="0.8" y="-0.7" font-size="0.75" fill="#3B2A1A" stroke="none" font-family="IM Fell English">px4_0 · leader</text>
+            <text x="-2.2" y="-3.3" font-size="0.75" fill="#3B2A1A" stroke="none" font-family="IM Fell English">px4_1</text>
+            <text x="-2.2" y="3.9" font-size="0.75" fill="#3B2A1A" stroke="none" font-family="IM Fell English">px4_2</text>
+            <text x="12.2" y="-0.7" font-size="0.75" fill="#9A3B26" stroke="none" font-family="IM Fell English">wp 15 m</text>
+          </svg>
+          <figcaption style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 15px; color: #6B4E2E;">{{ formationFigure.body }}</figcaption>
+        </figure>
+      </div>
+      <sc-if value="{{ missions.has }}">
+      <div style="border: 1px solid #6B4E2E; background: rgba(245,240,225,0.55);">
+        <div style="padding: 10px 16px; border-bottom: 1px solid #6B4E2E; font-family: 'Cinzel Decorative', serif; font-size: 15px; font-weight: 700;">{{ missions.heading }}</div>
+        <sc-for list="{{ missions.items }}" as="m" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) 120px; gap: 14px; align-items: baseline; padding: 11px 16px; border-bottom: 1px solid rgba(107,78,46,0.35); font-size: 17px;">
+            <span style="font-weight: 600;">{{ m.label }}</span>
+            <span style="font-style: italic; color: #5A4228;">{{ m.detail }}</span>
+            <span style="font-family: 'IM Fell English', serif; text-align: right;">{{ m.value }}</span>
+          </div>
+        </sc-for>
+        <div style="padding: 10px 16px; font-family: 'IM Fell English', serif; font-style: italic; font-size: 14px; color: #6B4E2E;">{{ missions.body }}</div>
+      </div>
+      </sc-if>
+    </section>
+
+    <sc-if value="{{ plate.hasImg }}">
+    <figure data-screen-label="Plate descent" style="margin: 64px 0 0; display: grid; gap: 10px; justify-items: center;">
+      <div style="border: 1px solid #6B4E2E; padding: 10px; background: #F5F0E1; width: min(100%, 620px);">
+        <img sc-camel-src="{{ plate.img.src }}" sc-camel-src-set="{{ plate.img.srcset }}" sizes="(max-width: 684px) calc(100vw - 86px), 598px" width="{{ plate.img.w }}" height="{{ plate.img.h }}" loading="lazy" decoding="async" alt="{{ plate.img.alt }}" style="display: block; width: 100%; height: auto; mix-blend-mode: multiply;" />
+      </div>
+      <figcaption style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 16px; color: #6B4E2E; text-align: center; max-width: 52ch;">{{ plate.img.caption }}</figcaption>
+    </figure>
+    </sc-if>
+
+    <section data-screen-label="Liber II fault campaign" style="padding: 64px 0 0; display: grid; gap: 22px;">
+      <sc-if value="{{ collisions.has }}">
+      <div style="text-align: center; display: grid; gap: 6px;">
+        <div style="font-family: 'IM Fell English', serif; font-size: 15px; letter-spacing: 0.24em; color: #6B4E2E;">{{ collisions.kicker }}</div>
+        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; font-weight: 700;">{{ collisions.heading }}</h2>
+      </div>
+      <sc-for list="{{ collisions.blocks }}" as="p">
+        <p style="margin: 0; font-size: 18px; line-height: 1.7; text-wrap: pretty;"><sc-if value="{{ p.cap }}"><span style="float: left; font-family: 'Cinzel Decorative', serif; font-weight: 700; font-size: 62px; line-height: 0.82; padding: 6px 10px 0 0; color: #9A3B26;">{{ p.cap }}</span></sc-if>{{ p.text }}</p>
+      </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ sep.has }}">
+      <figure style="margin: 0; border: 1px solid #6B4E2E; background: rgba(245,240,225,0.55); padding: 18px 16px 12px; display: grid; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;"><span style="font-family: 'Cinzel Decorative', serif; font-size: 15px; font-weight: 700;">{{ sep.heading }}</span><span style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 14px; color: #6B4E2E;">{{ sep.kicker }}</span></div>
+        <div style="position: relative; display: grid; gap: 7px;">
+          <div style="position: absolute; top: -4px; bottom: -4px; left: calc(150px + 12px + (100% - 162px) * 0.5); border-left: 1px dashed #6B4E2E;"></div>
+          <div style="position: absolute; top: -4px; bottom: -4px; left: calc(150px + 12px + (100% - 162px) * 0.3333); border-left: 1.5px solid #9A3B26;"></div>
+          <sc-for list="{{ sep.bars }}" as="s" hint-placeholder-count="10">
+            <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center;">
+              <span style="font-family: 'IM Fell English', serif; font-size: 15px; text-align: right;">{{ s.name }}</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <div style="width: {{ s.w }}; height: 12px; background: {{ s.color }}; opacity: 0.85;"></div>
+                <span style="font-size: 14px; color: {{ s.color }}; background: #F1EAD6; padding: 0 3px; position: relative; z-index: 1;">{{ s.worst }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px;"><span></span><div style="position: relative; height: 22px; border-top: 1px solid #6B4E2E; font-size: 13px; color: #6B4E2E;"><span style="position: absolute; top: 4px; left: 0;">0</span><span style="position: absolute; top: 4px; left: 33.33%; transform: translateX(-50%); color: #9A3B26;">1.0 hard</span><span style="position: absolute; top: 4px; left: 50%; transform: translateX(-10%);">1.5 soft</span><span style="position: absolute; top: 4px; right: 0;">3.0</span></div></div>
+      </figure>
+      </sc-if>
+
+      <sc-if value="{{ hard.has }}">
+      <figure style="margin: 0; border: 1px solid #6B4E2E; background: rgba(245,240,225,0.55); padding: 18px 16px 12px; display: grid; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;"><span style="font-family: 'Cinzel Decorative', serif; font-size: 15px; font-weight: 700;">{{ hard.heading }}</span><span style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 14px; color: #6B4E2E;">{{ hard.kicker }}</span></div>
+        <div style="display: grid; grid-template-columns: repeat({{ hard.cols }}, minmax(0, 1fr)); gap: 6px; align-items: end; height: 170px; border-bottom: 1px solid #6B4E2E;">
+          <sc-for list="{{ hard.bars }}" as="s" hint-placeholder-count="10">
+            <div style="display: grid; gap: 4px; justify-items: center; align-content: end; height: 100%;">
+              <span style="font-size: 14px; color: {{ s.color }};">{{ s.count }}</span>
+              <div style="width: 70%; height: {{ s.h }}; background: {{ s.color }}; opacity: 0.85;"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat({{ hard.cols }}, minmax(0, 1fr)); gap: 6px;">
+          <sc-for list="{{ hard.bars }}" as="s" hint-placeholder-count="10">
+            <span style="font-family: 'IM Fell English', serif; font-size: 12px; text-align: center; line-height: 1.25; word-break: break-word;">{{ s.short }}</span>
+          </sc-for>
+        </div>
+      </figure>
+      </sc-if>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px;">
+        <sc-if value="{{ flaw.has }}">
+        <div style="border: 1px solid #9A3B26; padding: 18px; display: grid; gap: 10px; background: rgba(245,240,225,0.6);">
+          <div style="font-family: 'Cinzel Decorative', serif; font-size: 16px; font-weight: 700; color: #9A3B26;">{{ flaw.heading }}</div>
+          <sc-for list="{{ flaw.paras }}" as="p">
+            <p style="margin: 0; font-size: 17px; line-height: 1.65;">{{ p }}</p>
+          </sc-for>
+          <div style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 16px; color: #9A3B26;">{{ flaw.kicker }}</div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ held.has }}">
+        <div style="border: 1px solid #6B4E2E; padding: 18px; display: grid; gap: 10px; background: rgba(245,240,225,0.6);">
+          <div style="font-family: 'Cinzel Decorative', serif; font-size: 16px; font-weight: 700;">{{ held.heading }}</div>
+          <sc-for list="{{ held.paras }}" as="p">
+            <p style="margin: 0; font-size: 17px; line-height: 1.65;">{{ p }}</p>
+          </sc-for>
+          <div style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 16px; color: #6B4E2E;">{{ held.kicker }}</div>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+
+    <sc-if value="{{ perception.has }}">
+    <section data-screen-label="Liber III perception" style="padding: 64px 0 0; display: grid; gap: 22px;">
+      <div style="text-align: center; display: grid; gap: 6px;">
+        <div style="font-family: 'IM Fell English', serif; font-size: 15px; letter-spacing: 0.24em; color: #6B4E2E;">{{ perception.kicker }}</div>
+        <h2 style="margin: 0; font-family: 'Cinzel Decorative', serif; font-size: 30px; font-weight: 700;">{{ perception.heading }}</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px; align-items: center;">
+        <sc-if value="{{ perception.hasImg }}">
+        <figure style="margin: 0; display: grid; gap: 8px;">
+          <img sc-camel-src="{{ perception.img.src }}" sc-camel-src-set="{{ perception.img.srcset }}" sizes="(max-width: 760px) calc(100vw - 64px), 460px" width="{{ perception.img.w }}" height="{{ perception.img.h }}" loading="lazy" decoding="async" alt="{{ perception.img.alt }}" style="display: block; width: 100%; height: auto; mix-blend-mode: multiply; border: 1px solid #6B4E2E;" />
+          <figcaption style="font-family: 'IM Fell English', serif; font-style: italic; font-size: 15px; color: #6B4E2E;">{{ perception.img.caption }}</figcaption>
+        </figure>
+        </sc-if>
+        <div style="display: grid; gap: 0; border-top: 1px solid #6B4E2E;">
+          <sc-for list="{{ perception.rows }}" as="r">
+            <div style="padding: 11px 0; border-bottom: 1px solid rgba(107,78,46,0.35); font-size: 17px; line-height: 1.55; color: {{ r.color }};"><b>{{ r.label }}</b> <i>{{ r.value }}</i></div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+    </sc-if>
+
+    <section data-screen-label="Colophon" style="padding: 64px 0 0;">
+      <sc-if value="{{ ready }}"><sc-if value="{{ colophon.has }}">
+      <div style="border-top: 1px solid #6B4E2E; border-bottom: 1px solid #6B4E2E; padding: 22px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 22px; font-size: 16px;">
+        <sc-for list="{{ colophon.items }}" as="c">
+          <div style="display: grid; gap: 6px; align-content: start;"><div style="font-family: 'Cinzel Decorative', serif; font-size: 14px; font-weight: 700;">{{ c.label }}</div><div style="font-style: italic;">{{ c.value }}</div><sc-if value="{{ c.detail }}"><div style="font-style: italic;">{{ c.detail }}</div></sc-if></div>
+        </sc-for>
+        <sc-for list="{{ colophon.links }}" as="l">
+          <div style="display: grid; gap: 6px; align-content: start;"><div style="font-family: 'Cinzel Decorative', serif; font-size: 14px; font-weight: 700;">{{ l.label }}</div><div><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.href }}</a></div></div>
+        </sc-for>
+      </div>
+      </sc-if></sc-if>
+      <div style="padding: 18px 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'IM Fell English', serif; font-style: italic; font-size: 15px; color: #6B4E2E;">
+        <a href="Projects.dc.html">← index of works</a>
+        <span>Whistleblower Lab · MMXXVI</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;grain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Parchment&quot;},&quot;mirrorWriting&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Parchment&quot;}}">
+// Every word and picture on this page comes from Sanity: Projects → the swarm project →
+// Case file page → Page content. Each section there has a slot name (header, proem, formation, …)
+// that decides where it appears; this code only decides how it looks.
+class Component extends DCLogic {
+  state = { data: null, failed: false };
+
+  componentDidMount() {
+    WB.load().then(
+      (data) => { this.setState({ data }); WB.setDescription(WB.project(data, 'swarm').seo); },
+      () => this.setState({ failed: true })
+    );
+  }
+
+  renderVals() {
+    const grain = this.props.grain ?? true;
+    const mirrorOn = this.props.mirrorWriting ?? true;
+    const d = this.state.data;
+    if (!d) return { loading: !this.state.failed, failed: this.state.failed, ready: false, grain };
+
+    const S = WB.project(d, 'swarm').slot;
+    const withImg = (s) => Object.assign(s, { hasImg: Boolean(s.img.src) });
+    const num = (v) => parseFloat(String(v).replace(',', '.'));
+    // First paragraph opens with an illuminated capital.
+    const dropCap = (s) => Object.assign(s, { blocks: s.paras.map((p, i) => i === 0 ? { cap: p.charAt(0), text: p.slice(1) } : { cap: '', text: p }) });
+
+    const header = withImg(S('header'));
+    const mirrorRow = header.items.filter((r) => /mirror/i.test(r.label))[0];
+    header.mirror = mirrorRow ? mirrorRow.value : '';
+    header.showMirror = mirrorOn && Boolean(header.mirror);
+
+    // Fig. C: Rows = scenario name and worst separation in metres (scale 0–3 m; red below the 1.0 m hard floor).
+    const sep = S('fig-separation');
+    sep.bars = sep.items.map((r) => {
+      const v = num(r.value);
+      return { name: r.label, worst: isNaN(v) ? r.value : v.toFixed(2) + ' m', w: isNaN(v) ? '0%' : Math.min(100, v / 3 * 100).toFixed(1) + '%', color: r.accent || (v < 1.0 ? '#9A3B26' : '#6B4E2E') };
+    });
+
+    // Fig. D: Rows = scenario name and number of runs below the hard floor.
+    const hard = S('fig-hard-floor');
+    const counts = hard.items.map((r) => num(r.value) || 0);
+    const peak = Math.max(17, ...counts);
+    hard.cols = Math.max(1, hard.items.length);
+    hard.bars = hard.items.map((r, i) => ({
+      count: r.value, short: String(r.label).replace(/_/g, ' '),
+      h: Math.max(1, counts[i] / peak * 130).toFixed(0) + 'px',
+      color: r.accent || (counts[i] > 0 ? '#9A3B26' : '#6B4E2E'),
+    }));
+
+    const perception = withImg(S('perception'));
+    perception.rows = perception.items.map((r) => ({ label: r.label, value: r.value || r.detail, color: r.accent || 'inherit' }));
+
+    return {
+      loading: false, failed: false, ready: true, grain,
+      header, proem: dropCap(S('proem')), formation: S('formation'), formationNote: S('formation-note'),
+      formationFigure: S('formation-figure'), missions: S('missions'), plate: withImg(S('plate')),
+      collisions: dropCap(S('collisions')), sep, hard, flaw: S('flaw'), held: S('held'), perception,
+      colophon: S('colophon'),
+    };
+  }
+}
+</script>
+</body>
+</html>

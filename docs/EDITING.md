@@ -5,6 +5,10 @@ touch code, and changes appear on the site about a minute after you publish.
 
 **Dashboard:** https://whistleblower-lab.sanity.studio
 
+> **Exception:** the **Power System Protocols**, **SENTINEL** and **TCP/IP in FPGA** case-file pages, and the
+> pinned SENTINEL post on News, are written directly in the page (2026-11-18 design update). Editing them
+> in the dashboard changes nothing; they are changed in the code.
+
 ## Getting in
 
 1. Ask a project admin to invite you (sanity.io/manage → the Whistleblower Lab project → Members).

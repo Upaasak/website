@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./cms.js"></script>
+<script src="./support.js?v=2"></script>
+<meta name="description" content="Tick-to-trade in FPGA fabric: market-data feed parsing on the wire, an in-fabric order book and a decision path measured in nanoseconds.">
+<link rel="preconnect" href="https://7h6avsoz.apicdn.sanity.io" crossorigin="">
+<link rel="preconnect" href="https://cdn.sanity.io">
+<title>Whistleblower Lab — HFT Tick-to-Trade</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Whistleblower Lab — HFT Tick-to-Trade</title>
+<link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&family=Share+Tech+Mono&family=Silkscreen&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0D0D0D; }
+  * { box-sizing: border-box; }
+  a { color: #00BFFF; text-decoration: none; }
+  a:hover { color: #000000; background: #00FF7F; }
+  ::selection { background: #00FF7F; color: #000000; }
+  @keyframes tick { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+  @keyframes blinkhft { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0.2 } }
+  @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  .cms-cursor { animation: blink 1s steps(1) infinite; }
+  /* Nav: wrap instead of overflowing on narrow screens */
+  .wb-nav, .wb-nav-links { flex-wrap: wrap; }
+  .wb-nav span, .wb-nav a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .wb-nav { padding: 10px 16px !important; row-gap: 10px !important; }
+    .wb-nav-links { gap: 6px 14px !important; }
+  }
+  /* Round 2: shared layout, legibility and interaction fixes */
+  html, body { overflow-x: clip; }
+  body { overflow-wrap: break-word; }
+  img { max-width: 100%; }
+  img[width][height] { height: auto; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  :where(a, button, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    a, [class^="scp"], [class*=" scp"] { transition: color .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+  }
+  @media (max-width: 760px) {
+    p { font-size: 16px !important; }
+  }
+  @media (pointer: coarse) {
+    .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
+  }
+</style>
+</helmet>
+<div style="position: relative; background: linear-gradient(180deg, #0D0D0D 0%, #111814 55%, #0D0D0D 100%); color: #FFFFFF; font-family: 'Roboto', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
+  <sc-if value="{{ circuit }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(0,255,127,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,191,255,0.045) 1px, transparent 1px), linear-gradient(rgba(0,255,127,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,127,0.02) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;"></div>
+  </sc-if>
+
+  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
+      <a href="Home.dc.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
+      <span style="color: #77838E;">│</span>
+      <span>ASIC · FPGA · DV</span>
+    </div>
+    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <a href="Home.dc.html" style="color: #7AAE91;">HOME</a>
+      <a href="Research.dc.html" style="color: #7AAE91;">RESEARCH</a>
+      <a href="Projects.dc.html" style="color: #D7E0E6;">PROJECTS</a>
+      <a href="People.dc.html" style="color: #7AAE91;">PEOPLE</a>
+      <a href="Publications.dc.html" style="color: #7AAE91;">PUBS</a>
+      <a href="News.dc.html" style="color: #7AAE91;">NEWS</a>
+    </div>
+  </div>
+
+  
+  <div style="position: relative; z-index: 2; background: #000000; border-bottom: 1px solid #00FF7F; overflow: hidden; height: 34px; display: flex; align-items: center;">{{ ticker }}</div>
+
+  <main style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px;">
+    <div style="padding-top: 24px;"><a href="Projects.dc.html" style="font-family: 'Share Tech Mono', monospace; font-size: 14px;">&lt; ALL PROJECTS</a></div>
+
+    <sc-if value="{{ loading }}">
+      <div data-screen-label="Loading" style="min-height: 100vh; padding-top: 28px; font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 0.2em; color: #00FF7F;">&gt; CONNECTING TO FEED <span class="cms-cursor">▌</span></div>
+    </sc-if>
+    <sc-if value="{{ failed }}">
+      <div data-screen-label="Error" style="min-height: 100vh; padding-top: 28px; font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 0.1em; color: #FF1744;">▲ FEED DOWN — the content service did not answer. <a href="Project%20HFT.dc.html">[ RECONNECT ]</a></div>
+    </sc-if>
+
+    <sc-if value="{{ ready }}">
+    <sc-if value="{{ header.has }}">
+    <section data-screen-label="Hero" style="padding-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px; align-items: center;">
+      <div style="display: grid; gap: 18px;">
+        <div style="font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 0.2em; color: #00FF7F;">{{ header.kicker }}</div>
+        <h1 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(64px, 9vw, 132px); line-height: 0.86; letter-spacing: 0.01em;">{{ h1.a }}<sc-if value="{{ h1.arrow }}"><span style="color: #00FF7F;">→</span></sc-if>{{ h1.b }}</h1>
+        <sc-if value="{{ tagline.has }}">
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.06em; color: #00BFFF;">{{ tagline.heading }}</div>
+        </sc-if>
+        <sc-for list="{{ header.paras }}" as="p">
+          <p style="margin: 0; max-width: 58ch; font-size: 16.5px; line-height: 1.75; color: #E0E0E0; text-wrap: pretty;">{{ p }}</p>
+        </sc-for>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #2A2A2A; border: 1px solid #2A2A2A;">
+          <sc-for list="{{ header.stats }}" as="s">
+            <div style="background: #111111; padding: 14px 12px; display: grid; gap: 2px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: {{ s.color }}; line-height: 1;">{{ s.value }}</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #A0A0A0;">{{ s.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <sc-if value="{{ header.hasImg }}">
+      <figure style="margin: 0; display: grid; gap: 8px;">
+        <div style="border: 2px solid #00FF7F; box-shadow: 0 0 40px rgba(0,255,127,0.18); overflow: hidden;"><img sc-camel-src="{{ header.img.src }}" sc-camel-src-set="{{ header.img.srcset }}" sizes="(max-width: 980px) 100vw, 600px" width="{{ header.img.w }}" height="{{ header.img.h }}" fetchpriority="high" alt="{{ header.img.alt }}" style="display: block; width: 100%; height: auto;" /></div>
+        <figcaption style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #A0A0A0;">{{ header.img.caption }}</figcaption>
+      </figure>
+      </sc-if>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ pipeline.has }}">
+    <section data-screen-label="Pipeline" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px; letter-spacing: 0.02em;"><span style="color: #00FF7F;">{{ pipeline.kicker }}</span> {{ pipeline.heading }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px;">
+        <sc-for list="{{ pipeline.stages }}" as="s" hint-placeholder-count="7">
+          <div style="background: #141414; border: 1px solid {{ s.border }}; padding: 14px 12px; display: grid; gap: 8px; align-content: start;" style-hover="box-shadow: 0 0 0 1px #00FF7F, 0 0 22px rgba(0,255,127,0.35);">
+            <div style="display: flex; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #A0A0A0;"><span>{{ s.n }}</span><span style="color: #00FF7F;">PASS</span></div>
+            <div style="font-family: 'Share Tech Mono', monospace; font-size: 14.5px; color: {{ s.color }};">{{ s.name }}</div>
+            <div style="font-size: 13px; line-height: 1.5; color: #CFCFCF;">{{ s.role }}</div>
+            <div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #00BFFF;">{{ s.cov }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-family: 'Share Tech Mono', monospace; font-size: 13.5px; color: #A0A0A0;">{{ pipeline.body }}</div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ latency.has }}">
+    <section data-screen-label="Latency" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px;"><span style="color: #00FF7F;">{{ latency.kicker }}</span> {{ latency.heading }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 26px; align-items: start;">
+        <div style="display: grid; gap: 20px;">
+          <sc-if value="{{ split.has }}">
+          <figure style="margin: 0; background: #111111; border: 1px solid #2A2A2A; padding: 18px; display: grid; gap: 14px;">
+            <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 13px;"><span style="white-space: nowrap;">{{ split.heading }}</span><span style="color: #A0A0A0; white-space: nowrap;">{{ split.kicker }}</span></div>
+            <div style="display: flex; height: 38px; border: 1px solid #333333;">
+              <div style="width: {{ split.ingestW }}; background: repeating-linear-gradient(90deg, #1E4A6B 0 6px, #173A55 6px 12px); display: flex; align-items: center; padding-left: 10px; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #FFFFFF;">{{ split.ingestLabel }}</div>
+              <div style="width: {{ split.computeW }}; background: #00FF7F;"></div>
+            </div>
+            <div style="position: relative; height: 16px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #A0A0A0;"><span style="position: absolute; left: 0;">0</span><span style="position: absolute; right: {{ split.computeW }}; padding-right: 6px; color: #00FF7F; white-space: nowrap;">{{ split.computeLabel }}</span><span style="position: absolute; right: 0;">{{ split.total }}</span></div>
+          </figure>
+          </sc-if>
+          <sc-if value="{{ parse.has }}">
+          <figure style="margin: 0; background: #111111; border: 1px solid #2A2A2A; padding: 18px; display: grid; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 13px;"><span style="white-space: nowrap;">{{ parse.heading }}</span><span style="color: #A0A0A0; white-space: nowrap;">{{ parse.kicker }}</span></div>
+            <div style="display: grid; gap: 8px;">
+              <sc-for list="{{ parse.bars }}" as="b">
+                <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{ b.nameColor }};">{{ b.name }}</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: {{ b.w }}; height: 16px; background: {{ b.bg }}; box-shadow: {{ b.glow }};"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{ b.textColor }}; white-space: nowrap; flex-shrink: 0;">{{ b.text }}</span></div></div>
+              </sc-for>
+            </div>
+          </figure>
+          </sc-if>
+        </div>
+        <div style="display: grid; gap: 16px;">
+          <sc-if value="{{ table.has }}">
+          <div style="overflow-x: auto;">
+            <div style="min-width: 440px; display: grid; font-size: 14px;">
+              <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 0.7fr 0.7fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid #00FF7F; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #A0A0A0;"><sc-for list="{{ table.head }}" as="h"><span>{{ h }}</span></sc-for></div>
+              <sc-for list="{{ table.rows }}" as="r">
+                <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 0.7fr 0.7fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid #2A2A2A; color: {{ r.color }};"><sc-for list="{{ r.cells }}" as="c"><span style="font-family: {{ c.font }};">{{ c.text }}</span></sc-for></div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+          <sc-for list="{{ latency.paras }}" as="p">
+            <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #E0E0E0;">{{ p }}</p>
+          </sc-for>
+          <sc-for list="{{ latency.items }}" as="n">
+            <div style="border-left: 3px solid #00BFFF; padding: 4px 0 4px 14px; font-family: 'Share Tech Mono', monospace; font-size: 14px; line-height: 1.6; color: #CFCFCF;">{{ n.value }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ timing.has }}">
+    <section data-screen-label="Timing closure" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px;"><span style="color: #00FF7F;">{{ timing.kicker }}</span> {{ timing.heading }}</h2>
+      <sc-if value="{{ wns.has }}">
+      <figure style="margin: 0; background: #111111; border: 1px solid #2A2A2A; padding: 20px 18px 14px; display: grid; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 13px;"><span>{{ wns.heading }}</span><span style="color: #A0A0A0; white-space: nowrap;">{{ wns.kicker }}</span></div>
+        <div style="position: relative; display: grid; gap: 7px;">
+          <div style="position: absolute; top: -6px; bottom: -6px; left: calc(230px + 12px + (100% - 242px) * 0.125); border-left: 1px solid #FFFFFF;"></div>
+          <sc-for list="{{ wns.bars }}" as="t" hint-placeholder-count="13">
+            <div style="display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; align-items: center;">
+              <span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{ t.label }}; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.name }}</span>
+              <div style="position: relative; height: 18px;">
+                <div style="position: absolute; top: 2px; bottom: 2px; left: {{ t.left }}; width: {{ t.width }}; background: {{ t.color }}; box-shadow: 0 0 10px {{ t.glow }};"></div>
+                <span style="position: absolute; top: 0; left: {{ t.tagLeft }}; padding-left: 6px; font-family: 'Share Tech Mono', monospace; font-size: 12.5px; color: {{ t.color }}; white-space: nowrap;">{{ t.wns }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px;"><span></span><div style="position: relative; height: 16px; border-top: 1px solid #333333; font-family: 'Share Tech Mono', monospace; font-size: 11.5px; color: #A0A0A0;"><span style="position: absolute; left: 0; top: 3px;">−0.5</span><span style="position: absolute; left: 12.5%; top: 3px; transform: translateX(-50%);">0</span><span style="position: absolute; left: 37.5%; top: 3px; transform: translateX(-50%);">1</span><span style="position: absolute; left: 62.5%; top: 3px; transform: translateX(-50%);">2</span><span style="position: absolute; left: 87.5%; top: 3px; transform: translateX(-50%);">3</span></div></div>
+      </figure>
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px;">
+        <sc-for list="{{ tcards }}" as="c">
+          <div style="background: #111111; border: 1px solid {{ c.accent }}; padding: 16px; display: grid; gap: 6px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{ c.accent }}; animation: {{ c.anim }};">{{ c.value }}</div><div style="font-family: 'Bebas Neue', sans-serif; font-size: 26px;">{{ c.label }}</div><div style="font-size: 14px; color: #CFCFCF;">{{ c.detail }}</div></div>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ trade.has }}">
+    <section data-screen-label="Worked trade" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px;"><span style="color: #00FF7F;">{{ trade.kicker }}</span> {{ trade.heading }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; font-family: 'Share Tech Mono', monospace;">
+        <sc-for list="{{ trade.cells }}" as="c">
+          <div style="background: #111111; border: 1px solid {{ c.border }}; padding: 14px; display: grid; gap: 4px;"><span style="font-size: 12px; color: #A0A0A0;">{{ c.label }}</span><span style="font-size: 22px; color: {{ c.color }};">{{ c.value }}</span></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ frame.has }}">
+      <div style="background: #000000; border: 1px solid #00FF7F; padding: 18px; display: grid; gap: 12px;">
+        <div style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #A0A0A0;">{{ frame.heading }}</div>
+        <div style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px;">
+          <sc-for list="{{ frame.bytes }}" as="b" hint-placeholder-count="16">
+            <div style="display: grid; gap: 3px; text-align: center;">
+              <div style="font-family: 'Share Tech Mono', monospace; font-size: clamp(11px, 1.4vw, 17px); padding: 8px 0; border: 1px solid {{ b.c }}; color: {{ b.c }}; background: #0A0A0A;">{{ b.hex }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 12px;">
+          <sc-for list="{{ frame.legend }}" as="g">
+            <span style="color: {{ g.c }};">{{ g.text }}</span>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px;">
+        <sc-for list="{{ ecards }}" as="c">
+          <div style="background: #111111; border: 1px solid #2A2A2A; padding: 16px; display: grid; gap: 6px;"><div style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: {{ c.color }};">{{ c.label }}</div><div style="font-size: 14px; line-height: 1.6; color: #CFCFCF;">{{ c.detail }}</div></div>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ payoff.has }}">
+    <section data-screen-label="Payoff" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 30px; align-items: center; border: 1px solid #00FF7F; background: #07120C; padding: 26px;">
+        <sc-if value="{{ payoff.hasImg }}">
+        <figure style="margin: 0; display: grid; gap: 8px; justify-items: center;">
+          <img sc-camel-src="{{ payoff.img.src }}" sc-camel-src-set="{{ payoff.img.srcset }}" sizes="380px" width="{{ payoff.img.w }}" height="{{ payoff.img.h }}" loading="lazy" decoding="async" alt="{{ payoff.img.alt }}" style="display: block; width: min(100%, 380px); height: auto; border: 2px solid #00FF7F; box-shadow: 0 0 36px rgba(0,255,127,0.22);" />
+          <figcaption style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #00FF7F;">{{ payoff.img.caption }}</figcaption>
+        </figure>
+        </sc-if>
+        <div style="display: grid; gap: 14px;">
+          <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px; color: #00FF7F;">{{ payoff.heading }}</h2>
+          <sc-for list="{{ payoff.paras }}" as="p">
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.7; color: #E0E0E0;">{{ p }}</p>
+          </sc-for>
+          <sc-for list="{{ payoff.items }}" as="n">
+            <div style="font-family: 'Share Tech Mono', monospace; font-size: 14px; line-height: 1.6; color: #CFCFCF; border-left: 3px solid #00FF7F; padding-left: 14px;">{{ n.value }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ risk.has }}">
+    <section data-screen-label="Risk" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px; align-items: center; border: 1px solid #FF1744; background: #120709; padding: 26px;">
+        <sc-if value="{{ risk.hasImg }}">
+        <figure style="margin: 0; display: grid; gap: 8px; justify-items: center;">
+          <img sc-camel-src="{{ risk.img.src }}" sc-camel-src-set="{{ risk.img.srcset }}" sizes="260px" width="{{ risk.img.w }}" height="{{ risk.img.h }}" loading="lazy" decoding="async" alt="{{ risk.img.alt }}" style="display: block; width: min(100%, 260px); height: auto; filter: grayscale(1) contrast(1.1);" />
+          <figcaption style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #FF1744;">{{ risk.img.caption }}</figcaption>
+        </figure>
+        </sc-if>
+        <div style="display: grid; gap: 14px;">
+          <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px; color: #FF1744;">{{ risk.heading }}</h2>
+          <sc-for list="{{ risk.paras }}" as="p">
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.7; color: #E0E0E0;">{{ p }}</p>
+          </sc-for>
+          <div style="display: grid; gap: 8px; font-size: 14.5px; line-height: 1.55; color: #E0E0E0;">
+            <sc-for list="{{ risk.items }}" as="r">
+              <div><span style="color: #FF1744; font-family: 'Share Tech Mono', monospace;">▲ </span>{{ r.value }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ artefacts.has }}">
+    <section data-screen-label="Artefacts" style="padding-top: 48px;">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; border-top: 1px solid #2A2A2A; padding-top: 18px; font-size: 14.5px;">
+        <sc-for list="{{ artefacts.rows }}" as="r">
+          <sc-if value="{{ r.labelled }}"><span><span style="font-family: 'Share Tech Mono', monospace; color: #A0A0A0;">{{ r.label }}</span>{{ r.value }} <span style="color: #A0A0A0;">{{ r.detail }}</span></span></sc-if><sc-if value="{{ r.plain }}"><span style="font-family: 'Share Tech Mono', monospace; color: #A0A0A0;">{{ r.value }}</span></sc-if>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+    </sc-if>
+  </main>
+
+  <footer style="position: relative; z-index: 1; max-width: 1280px; margin: 40px auto 0; padding: 16px 28px 30px; border-top: 1px solid #00FF7F; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'Share Tech Mono', monospace; font-size: 14px; color: #A0A0A0;">
+    <a href="Projects.dc.html">&lt; BACK TO ALL PROJECTS</a>
+    <span>WHISTLEBLOWER LAB · MMXXVI · MARKET CLOSED</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showTicker&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Market feed&quot;},&quot;tickerSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:40,&quot;min&quot;:10,&quot;max&quot;:90,&quot;step&quot;:5,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Market feed&quot;},&quot;circuitGrid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Background&quot;}}">
+// Every word and picture on this page comes from Sanity: Projects → "HFT TICK-TO-TRADE" →
+// Case file page → Page content. Each section there has a slot name (ticker, header, pipeline, …)
+// that decides where it appears; this code only decides how it looks.
+class Component extends DCLogic {
+  state = { data: null, failed: false };
+
+  componentDidMount() {
+    WB.load().then(
+      (data) => { this.setState({ data }); WB.setDescription(WB.project(data, 'hft').seo); },
+      () => this.setState({ failed: true })
+    );
+  }
+
+  renderVals() {
+    const circuit = this.props.circuitGrid ?? true;
+    const d = this.state.data;
+    if (!d) return { loading: !this.state.failed, failed: this.state.failed, ready: false, circuit, ticker: null };
+
+    const S = WB.project(d, 'hft').slot;
+    const num = (v) => parseFloat(String(v).replace('−', '-').replace(',', '.'));
+    const withImg = (s) => Object.assign(s, { hasImg: Boolean(s.img.src) });
+
+    // Ticker tape: Rows = tag (label), message (value), colour (accent). Shown twice for a seamless loop.
+    const tape = S('ticker').items;
+    const one = tape.map((it, i) => React.createElement('span', { key: i, style: { display: 'inline-flex', gap: '8px', padding: '0 22px', borderRight: '1px solid #222' } },
+      React.createElement('span', { style: { color: '#777' } }, it.label),
+      React.createElement('span', { style: { color: it.accent || '#FFFFFF' } }, it.value)));
+    const speed = this.props.tickerSeconds ?? 40;
+    const ticker = (this.props.showTicker ?? true) && tape.length ? React.createElement('div', {
+      style: { display: 'inline-flex', whiteSpace: 'nowrap', fontFamily: "'Share Tech Mono', monospace", fontSize: '13px', animation: 'tick ' + speed + 's linear infinite' }
+    }, one, one.map((e, i) => React.cloneElement(e, { key: 'b' + i }))) : null;
+
+    const header = withImg(S('header'));
+    header.stats = header.items.map((r) => ({ value: r.value, label: r.label, color: r.accent || '#00FF7F' }));
+    const cut = header.heading.indexOf('→');
+    const h1 = cut === -1 ? { a: header.heading, arrow: false, b: '' } : { a: header.heading.slice(0, cut), arrow: true, b: header.heading.slice(cut + 1) };
+
+    // Pipeline stages: name (label), role (detail), coverage (value); an accent colour marks a special stage.
+    const pipeline = S('pipeline');
+    pipeline.stages = pipeline.items.map((r, i) => ({
+      n: String(i + 1).padStart(2, '0'), name: r.label, role: r.detail, cov: r.value,
+      color: r.accent || '#FFFFFF', border: r.accent ? '#5A1A24' : '#2A2A2A',
+    }));
+
+    // Fig 1: first Row = ingest (label shown inside the bar), second = compute; values are cycles.
+    const split = S('latency-split');
+    const [ing, cmp] = [split.items[0] || {}, split.items[1] || {}];
+    const total = (num(ing.value) || 0) + (num(cmp.value) || 0);
+    Object.assign(split, {
+      ingestLabel: ing.label, computeLabel: cmp.label, total: total || '',
+      ingestW: total ? (num(ing.value) / total * 100).toFixed(1) + '%' : '0%',
+      computeW: total ? (num(cmp.value) / total * 100).toFixed(1) + '%' : '0%',
+    });
+
+    // Fig 2: bars scaled so the largest value fills 88% of the track; an accent highlights a row.
+    const parse = S('latency-parse');
+    const pmax = Math.max(...parse.items.map((r) => num(r.value) || 0), 1);
+    parse.bars = parse.items.map((r) => {
+      const v = num(r.value) || 0;
+      return {
+        name: r.label, text: r.detail || r.value, w: (v / pmax * 88).toFixed(1) + '%',
+        bg: r.accent || '#555555', glow: r.accent ? '0 0 12px ' + r.accent : 'none',
+        nameColor: r.accent || '#CFCFCF', textColor: r.accent || 'inherit',
+      };
+    });
+
+    // Table: column titles in the kicker separated by "|"; each Row = first cell (label) + "|"-separated cells (value).
+    const table = S('latency-table');
+    const mono = "'Share Tech Mono', monospace";
+    table.head = String(table.kicker).split('|').map((t) => t.trim());
+    table.rows = table.items.map((r) => ({
+      color: r.accent || 'inherit',
+      cells: [r.label].concat(String(r.value).split('|')).map((t, i) => ({ text: String(t).trim(), font: i === 0 ? mono : 'inherit' })),
+    }));
+
+    // Fig 3: WNS in ns per demo (value), axis −0.5 … 3.5.
+    const wns = S('timing-wns');
+    const pct = (v) => v / 4 * 100;
+    wns.bars = wns.items.map((r) => {
+      const v = num(r.value) || 0, neg = v < 0;
+      const left = neg ? 12.5 - pct(-v) : 12.5, width = Math.max(0.4, pct(Math.abs(v)));
+      return {
+        name: r.label, wns: (v > 0 ? '+' : '') + v.toFixed(3),
+        left: left.toFixed(2) + '%', width: width.toFixed(2) + '%',
+        tagLeft: (neg ? 12.5 : 12.5 + width).toFixed(2) + '%',
+        color: neg ? '#FF1744' : (v < 0.4 ? '#00BFFF' : '#00FF7F'),
+        glow: neg ? 'rgba(255,23,68,0.6)' : 'rgba(0,255,127,0.25)',
+        label: neg ? '#FF1744' : '#CFCFCF',
+      };
+    });
+
+    // Status cards: a status starting with ▲ blinks.
+    const tcards = S('timing-cards').items.map((r) => ({
+      label: r.label, value: r.value, detail: r.detail, accent: r.accent || '#00BFFF',
+      anim: /^▲/.test(String(r.value).trim()) ? 'blinkhft 1.4s step-end infinite' : 'none',
+    }));
+
+    // Trade cells: detail "highlight" draws the border in the accent colour.
+    const trade = S('trade');
+    trade.cells = trade.items.map((r) => ({
+      label: r.label, value: r.value, color: r.accent || 'inherit',
+      border: /highlight/i.test(r.detail) && r.accent ? r.accent : '#2A2A2A',
+    }));
+
+    // OUCH frame: each Row is a group of hex bytes (label) with a meaning (detail) and colour (accent).
+    const frame = S('trade-frame');
+    frame.bytes = [];
+    frame.legend = frame.items.map((r) => {
+      const c = r.accent || '#FFFFFF';
+      String(r.label).split(/\s+/).filter(Boolean).forEach((h) => frame.bytes.push({ hex: h, c }));
+      return { c, text: '■ ' + r.label + (r.detail ? ' · ' + r.detail : '') };
+    });
+
+    const ecards = S('trade-cards').items.map((r) => ({ label: r.label, detail: r.detail || r.value, color: r.accent || '#00BFFF' }));
+
+    const artefacts = S('artefacts');
+    artefacts.rows = artefacts.items.map((r) => ({ label: r.label, value: r.value, detail: r.detail, labelled: Boolean(r.label), plain: !r.label }));
+
+    return {
+      loading: false, failed: false, ready: true, circuit, ticker,
+      header, h1, tagline: S('tagline'), pipeline, latency: S('latency'), split, parse, table,
+      timing: S('timing'), wns, tcards, trade, frame, ecards,
+      payoff: withImg(S('payoff')), risk: withImg(S('risk')), artefacts,
+    };
+  }
+}
+</script>
+</body>
+</html>

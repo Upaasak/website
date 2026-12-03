@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../cms.js"></script>
+<script src="../support.js?v=2"></script>
+<meta name="description" content="TCP/IP in FPGA: MAC, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path.">
+<link rel="preconnect" href="https://7h6avsoz.apicdn.sanity.io" crossorigin="">
+<link rel="preconnect" href="https://cdn.sanity.io">
+<title>Whistleblower Lab — TCP/IP in FPGA</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Whistleblower Lab — TCP/IP in FPGA</title>
+<link rel="icon" href="../assets/brand/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@400;500;700&family=VT323&family=Silkscreen&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #1A1A1A; }
+  * { box-sizing: border-box; }
+  a { color: #00BFFF; text-decoration: none; }
+  a:hover { color: #000000; background: #00BFFF; }
+  ::selection { background: #00FF7F; color: #000000; }
+  @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  /* Nav: wrap instead of overflowing on narrow screens */
+  .wb-nav, .wb-nav-links { flex-wrap: wrap; }
+  .wb-nav span, .wb-nav a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .wb-nav { padding: 10px 16px !important; row-gap: 10px !important; }
+    .wb-nav-links { gap: 6px 14px !important; }
+  }
+  /* Round 2: shared layout, legibility and interaction fixes */
+  html, body { overflow-x: clip; }
+  body { overflow-wrap: break-word; }
+  img { max-width: 100%; }
+  img[width][height] { height: auto; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  :where(a, button, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    a, [class^="scp"], [class*=" scp"] { transition: color .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+  }
+  @media (max-width: 760px) {
+    p { font-size: 16px !important; }
+  }
+  @media (pointer: coarse) {
+    .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
+  }
+</style>
+</helmet>
+<div style="position: relative; background: #1A1A1A; color: #FFFFFF; font-family: 'Roboto', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
+  <sc-if value="{{ grid }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(0,255,127,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,127,0.05) 1px, transparent 1px), radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.2px); background-size: 32px 32px, 32px 32px, 6px 6px;"></div>
+  </sc-if>
+
+  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
+      <a href="Home.dc.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
+      <span style="color: #77838E;">│</span>
+      <span>ASIC · FPGA · DV</span>
+    </div>
+    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <a href="Home.dc.html" style="color: #7AAE91;">HOME</a>
+      <a href="Research.dc.html" style="color: #7AAE91;">RESEARCH</a>
+      <a href="Projects.dc.html" style="color: #D7E0E6;">PROJECTS</a>
+      <a href="People.dc.html" style="color: #7AAE91;">PEOPLE</a>
+      <a href="Publications.dc.html" style="color: #7AAE91;">PUBS</a>
+      <a href="News.dc.html" style="color: #7AAE91;">NEWS</a>
+    </div>
+  </div>
+
+  <sc-if value="{{ loading }}">
+    <div data-screen-label="Loading" style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 26px 28px 0; min-height: 100vh; font-family: 'VT323', monospace; font-size: 22px; color: #00FF7F;">
+      <a href="Projects.dc.html" style="font-size: 20px;">&lt; cd ../projects</a>
+      <div style="margin-top: 22px;">$ cat CASE_FILE.md <span style="animation: blink 1s step-end infinite;">█</span></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ failed }}">
+    <div data-screen-label="Error" style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 26px 28px 0; min-height: 100vh; font-family: 'VT323', monospace; font-size: 22px; color: #FF5F56;">
+      <a href="Projects.dc.html" style="font-size: 20px;">&lt; cd ../projects</a>
+      <div style="margin-top: 22px;">ERR: case file unreachable — the content service did not answer. <a href="Project%20TCPIP.dc.html">[ retry ]</a></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ ready }}">
+  <sc-if value="{{ header.has }}">
+  <header data-screen-label="Banner" style="position: relative; z-index: 1; background: #000000; border-bottom: 1px solid #00FF7F;">
+    <sc-if value="{{ header.hasImg }}">
+    <img sc-camel-src="{{ header.img.src }}" sc-camel-src-set="{{ header.img.srcset }}" sizes="(max-width: 1400px) 100vw, 1400px" width="{{ header.img.w }}" height="{{ header.img.h }}" fetchpriority="high" alt="{{ header.img.alt }}" style="display: block; width: 100%; max-width: 1400px; margin: 0 auto; height: auto;" />
+    </sc-if>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 26px; background: linear-gradient(to top, #000000 30%, rgba(0,0,0,0));">
+      <div style="max-width: 1240px; margin: 0 auto; display: grid; gap: 10px;">
+        <div style="font-family: 'VT323', monospace; font-size: 22px; color: #00FF7F;">{{ header.kicker }}</div>
+        <h1 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: clamp(30px, 5vw, 64px); line-height: 1.02; color: #FFFFFF; letter-spacing: 0.02em;">{{ header.heading }}</h1>
+        <div style="font-family: 'Share Tech Mono', monospace; font-size: 15px; color: #00BFFF; letter-spacing: 0.1em;">{{ header.body }}</div>
+      </div>
+    </div>
+  </header>
+  </sc-if>
+
+  <main style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 28px;">
+    <div style="padding-top: 26px;"><a href="Projects.dc.html" style="font-family: 'VT323', monospace; font-size: 20px;">&lt; cd ../projects</a></div>
+
+    <sc-if value="{{ intro.has }}">
+    <section data-screen-label="Terminal intro" style="padding-top: 22px;">
+      <div style="border: 1px solid #5A5A5A; border-radius: 10px; overflow: hidden; background: #0A0A0A;">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #242424; border-bottom: 1px solid #5A5A5A;">
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F56;"></span>
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #FFBD2E;"></span>
+          <span style="width: 11px; height: 11px; border-radius: 50%; background: #00FF7F;"></span>
+          <span style="margin-left: 10px; font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD;">{{ intro.kicker }}</span>
+        </div>
+        <div style="padding: 22px 22px 24px; display: grid; gap: 16px;">
+          <div style="font-family: 'VT323', monospace; font-size: 21px; color: #00FF7F;">{{ intro.heading }}</div>
+          <sc-for list="{{ intro.paras }}" as="p">
+            <p style="margin: 0; max-width: 78ch; font-size: 16px; line-height: 1.75; color: #E6E6E6; text-wrap: pretty;">{{ p }}</p>
+          </sc-for>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; background: #333333; border: 1px solid #333333;">
+            <sc-for list="{{ intro.items }}" as="s">
+              <div style="background: #0A0A0A; padding: 14px 16px; display: grid; gap: 4px;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">{{ s.label }}</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 28px; color: #00FF7F;">{{ s.value }}</span><span style="font-size: 13px; color: #BDBDBD;">{{ s.detail }}</span></div>
+            </sc-for>
+          </div>
+          <div style="font-family: 'VT323', monospace; font-size: 20px; color: #00FF7F;">$ <span style="animation: blink 1s step-end infinite;">█</span></div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ stack.has }}">
+    <section data-screen-label="Stack" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px; color: #FFFFFF;"><span style="color: #00FF7F;">{{ stack.kicker }}</span> {{ stack.heading }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; align-items: start;">
+        <pre style="margin: 0; padding: 20px; background: #000000; border: 1px solid #00FF7F; font-family: 'VT323', monospace; font-size: 20px; line-height: 1.25; color: #00FF7F; overflow-x: auto; overflow-y: hidden; white-space: pre;">{{ stack.body }}</pre>
+        <div style="display: grid; gap: 18px;">
+          <sc-for list="{{ stack.paths }}" as="r">
+            <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">{{ r.label }}</div><sc-for list="{{ r.paras }}" as="p"><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">{{ p }}</p></sc-for></div>
+          </sc-for>
+          <sc-for list="{{ stack.notes }}" as="r">
+            <div style="font-family: 'VT323', monospace; font-size: 19px; color: #9E9E9E;">{{ r.value }}</div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ handshake.has }}">
+    <section data-screen-label="Handshake" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: center;">
+        <sc-if value="{{ handshake.hasImg }}">
+        <figure style="margin: 0; display: grid; gap: 8px;">
+          <img sc-camel-src="{{ handshake.img.src }}" sc-camel-src-set="{{ handshake.img.srcset }}" sizes="(max-width: 860px) 100vw, 600px" width="{{ handshake.img.w }}" height="{{ handshake.img.h }}" loading="lazy" decoding="async" alt="{{ handshake.img.alt }}" style="display: block; width: 100%; height: auto; border: 1px solid #333333;" />
+          <figcaption style="font-family: 'VT323', monospace; font-size: 19px; color: #9E9E9E;">{{ handshake.img.caption }}</figcaption>
+        </figure>
+        </sc-if>
+        <div style="display: grid; gap: 18px;">
+          <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">{{ handshake.kicker }}</span> {{ handshake.heading }}</h2>
+          <sc-for list="{{ handshake.items }}" as="c">
+            <pre style="margin: 0; padding: 16px; background: #000000; border: 1px solid #333333; font-family: 'VT323', monospace; font-size: 18px; line-height: 1.3; color: #FFFFFF; overflow-x: auto; white-space: pre;"><span style="color: #00FF7F;">{{ c.label }}</span> &gt; <span style="color: #00BFFF;">{{ c.value }}</span>{{ c.detail }}</pre>
+          </sc-for>
+          <sc-for list="{{ handshake.paras }}" as="p">
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">{{ p }}</p>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ progress.show }}">
+    <section data-screen-label="Progression" style="padding-top: 72px; display: grid; gap: 22px;">
+      <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">{{ progress.kicker }}</span> {{ progress.heading }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; align-items: start;">
+        <div style="display: grid; gap: 22px;">
+          <sc-if value="{{ fig1.has }}">
+          <figure style="margin: 0; border: 1px solid #333333; background: #0A0A0A; padding: 18px 16px 12px; display: grid; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'VT323', monospace; font-size: 19px;"><span style="color: #FFFFFF;">{{ fig1.heading }}</span><span style="color: #9E9E9E; white-space: nowrap;">{{ fig1.kicker }}</span></div>
+            <div style="position: relative; display: grid; gap: 10px;">
+              <div style="position: absolute; top: -4px; bottom: -4px; left: calc(150px + 10px + (100% - 160px) * 1); border-left: 1px dashed #00BFFF;"></div>
+              <sc-for list="{{ fig1.bars }}" as="s" hint-placeholder-count="5">
+                <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: center;">
+                  <span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right; line-height: 1.1;">{{ s.name }}</span>
+                  <div style="display: flex; align-items: center; gap: 8px;"><div style="width: {{ s.w }}; min-width: 2px; height: 14px; background: {{ s.c }};"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{ s.c }}; white-space: nowrap;">{{ s.v }}</span></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-family: 'VT323', monospace; font-size: 17px; color: #00BFFF;">{{ fig1.body }}</div>
+          </figure>
+          </sc-if>
+          <sc-if value="{{ fig2.has }}">
+          <figure style="margin: 0; border: 1px solid #333333; background: #0A0A0A; padding: 18px 16px 12px; display: grid; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'VT323', monospace; font-size: 19px;"><span style="color: #FFFFFF;">{{ fig2.heading }}</span><span style="color: #9E9E9E; white-space: nowrap;">{{ fig2.kicker }}</span></div>
+            <div style="position: relative; display: grid; gap: 10px;">
+              <sc-if value="{{ fig2.hasLine }}">
+              <div style="position: absolute; top: -4px; bottom: -4px; left: calc(150px + 10px + (100% - 160px) * {{ fig2.line }}); border-left: 1px dashed #00BFFF;"></div>
+              </sc-if>
+              <sc-for list="{{ fig2.bars }}" as="s">
+                <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: center;"><span style="font-family: 'VT323', monospace; font-size: 18px; color: #BDBDBD; text-align: right;">{{ s.name }}</span><div style="display: flex; align-items: center; gap: 8px;"><div style="width: {{ s.w }}; height: 14px; background: {{ s.bg }};"></div><span style="font-family: 'Share Tech Mono', monospace; font-size: 13px; color: {{ s.c }};">{{ s.v }}</span></div></div>
+              </sc-for>
+            </div>
+          </figure>
+          </sc-if>
+        </div>
+        <sc-if value="{{ changes.has }}">
+        <div style="display: grid; gap: 16px;">
+          <div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">{{ changes.heading }}</div>
+          <sc-for list="{{ changes.steps }}" as="c">
+            <div style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px;"><span style="font-family: 'VT323', monospace; font-size: 26px; color: #00FF7F; line-height: 1;">{{ c.n }}</span><p style="margin: 0; font-size: 15.5px; line-height: 1.7; color: #E6E6E6;"><b>{{ c.label }}</b> {{ c.detail }}</p></div>
+          </sc-for>
+          <sc-if value="{{ changes.body }}">
+          <div style="border: 1px solid #333333; background: #0A0A0A; padding: 14px 16px; font-family: 'VT323', monospace; font-size: 18px; line-height: 1.4; color: #BDBDBD;">{{ changes.body }}</div>
+          </sc-if>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ integrity.has }}">
+    <section data-screen-label="Integrity" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px; align-items: center;">
+        <sc-if value="{{ integrity.hasImg }}">
+        <figure style="margin: 0; display: grid; gap: 8px; max-width: 420px;">
+          <img sc-camel-src="{{ integrity.img.src }}" sc-camel-src-set="{{ integrity.img.srcset }}" sizes="420px" width="{{ integrity.img.w }}" height="{{ integrity.img.h }}" loading="lazy" decoding="async" alt="{{ integrity.img.alt }}" style="display: block; width: 100%; height: auto;" />
+          <figcaption style="font-family: 'VT323', monospace; font-size: 19px; color: #9E9E9E;">{{ integrity.img.caption }}</figcaption>
+        </figure>
+        </sc-if>
+        <div style="display: grid; gap: 18px;">
+          <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">{{ integrity.kicker }}</span> {{ integrity.heading }}</h2>
+          <div style="display: grid; border-top: 1px solid #333333;">
+            <sc-for list="{{ integrity.rows }}" as="r">
+              <sc-if value="{{ r.ok }}">
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #E6E6E6;">{{ r.label }}</span><span style="font-family: 'Share Tech Mono', monospace; color: {{ r.c }}; white-space: nowrap;">{{ r.value }}</span></div>
+              </sc-if>
+              <sc-if value="{{ r.struck }}">
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid #333333;"><span style="color: #9E9E9E; text-decoration: line-through;">{{ r.label }}</span><span style="font-family: 'VT323', monospace; font-size: 18px; color: {{ r.c }}; white-space: nowrap;">{{ r.value }}</span></div>
+              </sc-if>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ caveats.show }}">
+    <section data-screen-label="Caveats" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: start;">
+        <div style="display: grid; gap: 16px;">
+          <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">{{ caveats.kicker }}</span> {{ caveats.heading }}</h2>
+          <sc-if value="{{ feats.has }}">
+          <div style="margin: 0; padding: 18px; background: #000000; border: 1px solid #333333; font-family: 'VT323', monospace; font-size: 19px; line-height: 1.35; color: #BDBDBD; overflow-x: auto;">
+            <div style="white-space: pre; color: #00FF7F;">{{ feats.heading }}</div>
+            <sc-for list="{{ feats.rows }}" as="r">
+              <div style="white-space: pre;">{{ r.label }} <span style="color: {{ r.c }};">{{ r.value }}</span>{{ r.detail }}</div>
+            </sc-for>
+          </div>
+          </sc-if>
+        </div>
+        <div style="display: grid; gap: 14px; padding-top: 4px;">
+          <sc-for list="{{ caveats.paras }}" as="p">
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">{{ p }}</p>
+          </sc-for>
+          <sc-if value="{{ next.has }}">
+          <div style="border: 1px solid #00BFFF; padding: 16px; display: grid; gap: 10px;">
+            <div style="font-family: 'Share Tech Mono', monospace; font-size: 15px; color: #00BFFF;">{{ next.heading }}</div>
+            <sc-for list="{{ next.paras }}" as="p">
+              <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #E6E6E6;">{{ p }}</p>
+            </sc-for>
+            <div style="font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;">{{ next.kicker }}</div>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ touch.has }}">
+    <section data-screen-label="Touch" style="padding-top: 72px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px; align-items: center; border-top: 1px solid #333333; padding-top: 36px;">
+        <sc-if value="{{ touch.hasImg }}">
+        <img sc-camel-src="{{ touch.img.src }}" sc-camel-src-set="{{ touch.img.srcset }}" sizes="420px" width="{{ touch.img.w }}" height="{{ touch.img.h }}" loading="lazy" decoding="async" alt="{{ touch.img.alt }}" style="display: block; width: 100%; max-width: 420px; height: auto;" />
+        </sc-if>
+        <div style="display: grid; gap: 14px;">
+          <div style="font-family: 'VT323', monospace; font-size: 24px; line-height: 1.35; color: #00FF7F;">{{ touch.heading }}</div>
+          <div style="display: grid; gap: 6px; font-size: 15px;">
+            <sc-for list="{{ touch.links }}" as="l">
+              <div><span style="color: #9E9E9E;">{{ l.label }} ▸ </span><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.href }}</a></div>
+            </sc-for>
+            <sc-for list="{{ touch.items }}" as="r">
+              <div><span style="color: #9E9E9E;">{{ r.label }} ▸ </span><span style="color: #E6E6E6;">{{ r.value }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+  </main>
+  </sc-if>
+
+  <footer style="position: relative; z-index: 1; max-width: 1240px; margin: 64px auto 0; padding: 18px 28px 32px; border-top: 1px solid #00FF7F; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'VT323', monospace; font-size: 20px; color: #9E9E9E;">
+    <span style="white-space: nowrap;"><span style="color: #00FF7F;">lab@whistleblower:~$</span> <a href="Projects.dc.html">cd ../projects</a></span>
+    <span>exit 0 · MMXXVI</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;gridOverlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Background&quot;}}">
+// Every word and picture on this page comes from Sanity: Projects → "TCP/IP" → Case file page →
+// Page content. Each section has a slot name (header, intro, stack, …) that decides where it
+// appears; this code only decides how it looks.
+class Component extends DCLogic {
+  state = { data: null, failed: false };
+
+  componentDidMount() {
+    WB.load().then(
+      (data) => { this.setState({ data }); WB.setDescription(WB.project(data, 'tcpip').seo); },
+      () => this.setState({ failed: true })
+    );
+  }
+
+  renderVals() {
+    const grid = this.props.gridOverlay ?? true;
+    const d = this.state.data;
+    if (!d) return { loading: !this.state.failed, failed: this.state.failed, ready: false, grid };
+
+    const S = WB.project(d, 'tcpip').slot;
+    const withImg = (s) => Object.assign(s, { hasImg: Boolean(s.img.src) });
+    const num = (v) => parseFloat(String(v).replace(/,/g, ''));
+
+    // Stack: Rows with a label are TX/RX path blocks; a Row with only a value is a grey footnote.
+    const stack = S('stack');
+    stack.paths = stack.items.filter((r) => r.label);
+    stack.notes = stack.items.filter((r) => !r.label && r.value);
+
+    const progress = S('progress');
+    const fig1 = S('progress-throughput');
+    const fig2 = S('progress-clocks');
+    const changes = S('progress-changes');
+    progress.show = progress.has || fig1.has || fig2.has || changes.has;
+
+    // Fig 1: bars scaled to the 964.33 Mbps goodput ceiling (or the largest value); last bar highlighted.
+    const top1 = Math.max(964.33, ...fig1.items.map((r) => num(r.value) || 0));
+    fig1.bars = fig1.items.map((r, i, a) => {
+      const v = num(r.value);
+      return { name: r.label, v: isNaN(v) ? r.value : r.value + ' Mbps', w: isNaN(v) ? '0%' : (v / top1 * 100).toFixed(1) + '%', c: r.accent || (i === a.length - 1 ? '#00FF7F' : '#8A8A8A') };
+    });
+
+    // Fig 2: bars relative to the largest value; the dashed line sits at the number in the kicker ("line rate = 1480").
+    const top2 = Math.max(1, ...fig2.items.map((r) => num(r.value) || 0));
+    fig2.bars = fig2.items.map((r, i, a) => {
+      const v = num(r.value);
+      const last = i === a.length - 1;
+      return { name: r.label, v: r.value, w: isNaN(v) ? '0%' : +(v / top2 * 100).toFixed(1) + '%', bg: r.accent || (last ? '#00FF7F' : '#8A8A8A'), c: last ? (r.accent || '#00FF7F') : '#FFFFFF' };
+    });
+    const rate = num((/[\d.,]+/.exec(fig2.kicker) || [''])[0]);
+    fig2.hasLine = !isNaN(rate) && rate > 0;
+    fig2.line = fig2.hasLine ? Math.min(1, rate / top2).toFixed(4) : '0';
+
+    changes.steps = changes.items.map((r, i) => ({ n: i + 1, label: r.label, detail: r.detail || r.value }));
+
+    // Capture rows: accent #FF5F56 marks a retracted claim (struck through); any other accent colours the value.
+    const integrity = withImg(S('integrity'));
+    integrity.rows = integrity.items.map((r) => {
+      const struck = String(r.accent).toUpperCase() === '#FF5F56';
+      return { label: r.label, value: r.value, struck, ok: !struck, c: r.accent || '#00FF7F' };
+    });
+
+    const caveats = S('caveats');
+    const feats = S('caveats-features');
+    const next = S('next');
+    caveats.show = caveats.has || feats.has || next.has;
+    feats.rows = feats.items.map((r) => ({ label: r.label, value: r.value, detail: r.detail, c: r.accent || '#BDBDBD' }));
+
+    return {
+      loading: false, failed: false, ready: true, grid,
+      header: withImg(S('header')), intro: S('intro'), stack, handshake: withImg(S('handshake')),
+      progress, fig1, fig2, changes, integrity, caveats, feats, next, touch: withImg(S('touch')),
+    };
+  }
+}
+</script>
+</body>
+</html>

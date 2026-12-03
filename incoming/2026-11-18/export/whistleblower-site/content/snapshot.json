@@ -1,0 +1,4403 @@
+{
+ "areas": [
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "area-r1",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "researchArea",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "code": "R1",
+   "description": "Constrained-random and coverage-driven testbenches for new blocks. Reproducible seeds, coverage that means something, and a signoff document that stands up to review.",
+   "order": 1,
+   "related": [],
+   "sideItems": [
+    "SystemVerilog · UVM",
+    "cocotb · Verilator",
+    "SVA · formal (open flows)"
+   ],
+   "sideLabel": "TOOLING",
+   "status": "PRIMARY",
+   "title": "FUNCTIONAL VERIFICATION"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "area-r2",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "researchArea",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "code": "R2",
+   "description": "Transforms and estimators that have to run in real time on a mid-range part: interpolated DFT, CORDIC magnitude and phase, rate-of-change estimation, decimation chains. Fixed point, error budgets written down before the RTL.",
+   "order": 2,
+   "related": [
+    {
+     "_key": "k0",
+     "href": "project-ipdft.html",
+     "label": "ipdft_channel_top ▸"
+    }
+   ],
+   "sideItems": [],
+   "sideLabel": "SEE ALSO",
+   "status": "ACTIVE",
+   "title": "DSP FOR INSTRUMENTATION"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "area-r3",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "researchArea",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "code": "R3",
+   "description": "Closing timing, and documenting how. Constraint hygiene, clock-domain crossings, retiming, floorplanning on FPGA and on open PDKs. Every closure is written up as a before/after with the actual reports attached.",
+   "order": 3,
+   "related": [],
+   "sideItems": [
+    "Vivado · OpenSTA",
+    "OpenROAD · OpenLane"
+   ],
+   "sideLabel": "TOOLING",
+   "status": "ACTIVE",
+   "title": "TIMING & PHYSICAL CLOSURE"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "area-r4",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "researchArea",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "code": "R4",
+   "description": "Sky130 and open flows give the lab a route to real physical design. We push small blocks through to GDS, learn every stage of the flow, and publish the results.",
+   "order": 4,
+   "related": [],
+   "sideItems": [
+    "SKY130 · 130 nm",
+    "// RTL → GDS tested"
+   ],
+   "sideLabel": "TARGET",
+   "status": "EXPLORATORY",
+   "title": "OPEN-SOURCE SILICON"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "area-r5",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "researchArea",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "code": "R5",
+   "description": "Two benches, shared boards, one JTAG server, regression running on whatever machine is free. Access is the resource we are actually pooling, so the scripts that manage it are treated as first-class work.",
+   "order": 5,
+   "related": [],
+   "sideItems": [
+    "ZCU106 · ZEDBOARD · CUSTOM 17EV",
+    "SCOPE · LOGIC ANALYSER"
+   ],
+   "sideLabel": "BENCH",
+   "status": "ONGOING",
+   "title": "BRINGUP & LAB INFRASTRUCTURE"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "area-r6",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "researchArea",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "code": "R6",
+   "description": "How do you take somebody from a first Verilog module to signing off a block in one term? We keep the curriculum, the exercises and the review checklists in the open, and revise them every intake.",
+   "order": 6,
+   "related": [],
+   "sideItems": [
+    "INTAKE CURRICULUM",
+    "REVIEW CHECKLISTS"
+   ],
+   "sideLabel": "OUTPUT",
+   "status": "ONGOING",
+   "title": "VERIFICATION PEDAGOGY"
+  }
+ ],
+ "pages": [
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "page-home",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
+   "_type": "pageCopy",
+   "_updatedAt": "2026-11-14T22:34:43Z",
+   "intro": "A student-run lab for ASIC and FPGA hardware verification. We exist because the tools, the boards and the mentorship are hard to get to alone — so we pool them, run real RTL through real flows, and publish everything we learn.\n\nNo coursework. No spectators. You take a block, you verify it, you sign it off.",
+   "kicker": "ASIC / FPGA HARDWARE VERIFICATION COLLECTIVE",
+   "page": "home",
+   "sections": [
+    {
+     "_key": "k0",
+     "_type": "pageSection",
+     "heading": "INK · FIVE FRAMES",
+     "images": null,
+     "items": [],
+     "key": "hero",
+     "kicker": "MARK ── FIVE STAGES OF STANDING UP",
+     "links": []
+    },
+    {
+     "_key": "k1",
+     "_type": "pageSection",
+     "images": null,
+     "items": [],
+     "key": "cta",
+     "links": [
+      {
+       "_key": "k0",
+       "href": "projects.html",
+       "label": "[ ▸ SEE THE WORK ]"
+      }
+     ]
+    },
+    {
+     "_key": "k2",
+     "_type": "pageSection",
+     "heading": "+ 6 MORE BLOCKS IN THE QUEUE",
+     "images": null,
+     "items": [],
+     "key": "projects-more",
+     "links": []
+    },
+    {
+     "_key": "k3",
+     "_type": "pageSection",
+     "body": "He stands at the end of the pipeline and nothing gets past him unsigned. Not a block, not a bitstream, not a waiver somebody talked themselves into late on a Friday. If it has not been verified, it does not ship, and the person who wrote it is the one who has to say so out loud.\n\nTiming closure has a price, and it is always paid in something you liked. A stage you were proud of gets retimed. A clever optimisation comes out because it cannot be proven. A constraint file gets read for the fourth time at midnight, and the fourth reading is the one that finds it.\n\nWe keep the plate on the wall because that price is the actual work. Everything else is waiting for a run to finish.",
+     "heading": "THE WARDEN",
+     "images": null,
+     "items": [
+      {
+       "_key": "k0",
+       "label": "subtitle",
+       "value": "PROTECTOR OF THE PIPELINE"
+      },
+      {
+       "_key": "k1",
+       "label": "caption",
+       "value": "ASCII · LUMINANCE RAMP .,:;+*?%S"
+      },
+      {
+       "_key": "k2",
+       "label": "motto",
+       "value": "▚ NO BLOCK SHIPS UNSIGNED"
+      },
+      {
+       "_key": "k3",
+       "label": "motto",
+       "value": "▚ THE PRICE OF TIMING CLOSURE"
+      },
+      {
+       "_key": "k4",
+       "label": "footer-left",
+       "value": "NO BLOCK SHIPS UNSIGNED"
+      },
+      {
+       "_key": "k5",
+       "label": "footer-right",
+       "value": "GUARDIAN OF THE PIPELINE"
+      }
+     ],
+     "key": "warden",
+     "kicker": "PLATE I ── THE WARDEN",
+     "links": []
+    }
+   ]
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "page-news",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "pageCopy",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "intro": "Newest first. Closures, results and hardware. If it changed what the lab can do, it goes in the log.",
+   "kicker": "▚▚ 06 / NEWS ▞▞",
+   "page": "news",
+   "sections": [
+    {
+     "_key": "k0",
+     "_type": "pageSection",
+     "body": "SAMPLE ENTRIES — send the real log and these get replaced.",
+     "images": null,
+     "items": [],
+     "key": "notice",
+     "links": []
+    }
+   ],
+   "title": "LAB LOG"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "page-people",
+   "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+   "_type": "pageCopy",
+   "_updatedAt": "2026-11-14T23:27:29Z",
+   "intro": "Five members, five posts. Every block has exactly one owner and one reviewer, and the two are never the same person.",
+   "kicker": "▚▚ 04 / PEOPLE ▞▞",
+   "page": "people",
+   "sections": [],
+   "title": "WHO SIGNS OFF"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "page-projects",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
+   "_type": "pageCopy",
+   "_updatedAt": "2026-11-14T22:34:43Z",
+   "intro": "One entry per block, from proposal to signoff. Nothing is listed here until there is RTL and a testbench in the repository — proposals sit in the queue below until somebody owns them.",
+   "kicker": "▚▚ 03 / PROJECTS ▞▞",
+   "page": "projects",
+   "sections": [
+    {
+     "_key": "k0",
+     "_type": "pageSection",
+     "body": "Proposed blocks with a written spec and no owner yet.",
+     "heading": "QUEUE",
+     "images": null,
+     "items": [],
+     "key": "queue",
+     "kicker": "UNCLAIMED",
+     "links": []
+    }
+   ],
+   "title": "BLOCKS IN FLIGHT"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "page-publications",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "pageCopy",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "intro": "Our first paper is out. Alongside it we publish the signoff reports, constraint files and test results from the blocks we finish.",
+   "kicker": "▚▚ 05 / PUBLICATIONS ▞▞",
+   "page": "publications",
+   "sections": [
+    {
+     "_key": "k0",
+     "_type": "pageSection",
+     "heading": "LAB REPORTS",
+     "images": null,
+     "items": [],
+     "key": "reports",
+     "links": []
+    },
+    {
+     "_key": "k1",
+     "_type": "pageSection",
+     "heading": "PEER-REVIEWED",
+     "images": null,
+     "items": [],
+     "key": "papers",
+     "links": []
+    },
+    {
+     "_key": "k2",
+     "_type": "pageSection",
+     "heading": "Want the raw reports, seeds or waveforms? Ask.",
+     "images": null,
+     "items": [],
+     "key": "cta",
+     "links": [
+      {
+       "_key": "k0",
+       "href": "mailto:whistleblowerlabs@gmail.com",
+       "label": "[ ▸ REQUEST ARTEFACTS ]"
+      }
+     ]
+    }
+   ],
+   "title": "WHAT WE PUBLISH"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "page-research",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
+   "_type": "pageCopy",
+   "_updatedAt": "2026-11-14T22:34:43Z",
+   "intro": "Areas, not departments. Every member works in at least two of them, and every area has to produce something a stranger can reproduce: a testbench, a report, a bitstream, a writeup.",
+   "kicker": "▚▚ 02 / RESEARCH ▞▞",
+   "page": "research",
+   "sections": [],
+   "title": "SIX THINGS\nWE ARE TRYING\nTO GET GOOD AT"
+  }
+ ],
+ "people": [
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "person-1",
+   "_rev": "vz4OSeTs5H7G2lpwEhMgTb",
+   "_type": "person",
+   "_updatedAt": "2026-11-15T09:50:03Z",
+   "areas": null,
+   "name": "nboruv",
+   "order": 1,
+   "photo": {
+    "alt": "Senex: an engraving of an elder holding stone tablets under a stormy sky",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/ed52e892f69ebcb92ebc339cd09ada8da042de2d-735x932.jpg"
+   },
+   "status": "member",
+   "tag": "SENEX"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "person-2",
+   "_rev": "vz4OSeTs5H7G2lpwEhMVhb",
+   "_type": "person",
+   "_updatedAt": "2026-11-15T09:41:18Z",
+   "areas": null,
+   "name": "FastTrack",
+   "order": 2,
+   "photo": {
+    "alt": "Protagonist: a figure rising through dark clouds toward a burst of light",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/a98870ceef4a38ac97921e70f50f9c01b791c104-736x920.jpg"
+   },
+   "status": "member",
+   "tag": "PROTAGONIST"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "person-3",
+   "_rev": "wi4S2bIz0dHA9v7A4XwWEJ",
+   "_type": "person",
+   "_updatedAt": "2026-11-15T09:41:21Z",
+   "areas": null,
+   "name": "NimbleNova",
+   "order": 3,
+   "photo": {
+    "alt": "Jester: a court jester in red slumped in a chair",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/709ae460a72cc34f6df7905a492c3ad9453db8c0-736x918.jpg"
+   },
+   "status": "member",
+   "tag": "JESTER"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "person-4",
+   "_rev": "wi4S2bIz0dHA9v7A4XwWin",
+   "_type": "person",
+   "_updatedAt": "2026-11-15T09:41:23Z",
+   "areas": null,
+   "name": "GrandPrix",
+   "order": 4,
+   "photo": {
+    "alt": "Usurper: a woodcut of a crowned king deep in thought",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/14fc922681393a1d4e6140d2dc28b8873039fa0d-436x652.jpg"
+   },
+   "status": "member",
+   "tag": "USURPER"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "person-5",
+   "_rev": "vz4OSeTs5H7G2lpwEhMWOh",
+   "_type": "person",
+   "_updatedAt": "2026-11-15T09:41:26Z",
+   "areas": null,
+   "name": "ZoomTrail",
+   "order": 5,
+   "photo": {
+    "alt": "Scapegoat: a white lamb before a red sun, surrounded by wolves",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/af5105ee724559b3ec80e1cdf499497e98759eb5-736x920.jpg"
+   },
+   "status": "member",
+   "tag": "SCAPEGOAT"
+  }
+ ],
+ "positions": [],
+ "posts": [
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "post-1",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "post",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "body": "Retiming the CORDIC output stage and moving the window multiplier to a DSP48 bought 620 ps of slack. Utilisation went up two points, which we will take. Reports are in the repository.",
+   "date": "2026-08-14",
+   "image": null,
+   "link": {
+    "_type": "link",
+    "href": "project-ipdft.html",
+    "label": "CASE FILE ▸"
+   },
+   "pinned": false,
+   "tag": "TIMING",
+   "title": "ipdft_channel_top closes timing at 148 MHz",
+   "type": "news"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "post-2",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "post",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "body": "A ZedBoard, a scope and a logic analyser now sit behind a booking script, alongside the ZCU106 and the custom 17EV board, so bring-up time can be booked by anyone in the lab.",
+   "date": "2026-07-30",
+   "image": null,
+   "pinned": false,
+   "tag": "BENCH",
+   "title": "Second bench online — shared JTAG and scope access",
+   "type": "news"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "post-5",
+   "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+   "_type": "post",
+   "_updatedAt": "2026-11-14T23:27:29Z",
+   "body": "Founded to pool the things a single student cannot get alone: a licence, a board, a reviewer. First block claimed the same week.",
+   "date": "2026-05-20",
+   "image": null,
+   "pinned": false,
+   "tag": "LAB",
+   "title": "Whistleblower starts with five members and one board",
+   "type": "news"
+  }
+ ],
+ "projects": [
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-neuromorphic",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "project",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "cardImage": {
+    "alt": "NEUROMORPHIC SPIKING NETWORK",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/16b069a187f9fcdcd6f47336c955d1cbcaa8b028-695x1024.jpg"
+   },
+   "caseFile": "pending",
+   "code": "PRJ_01",
+   "featured": true,
+   "listed": true,
+   "order": 1,
+   "sections": null,
+   "shortSummary": "LIF neuron array with event-driven routing. Spikes, not tensors.",
+   "slug": "neuromorphic",
+   "stage": "RTL",
+   "summary": "A digital array of leaky integrate-and-fire neurons with event-driven routing between them. Spikes instead of tensors, so there are no multipliers in the datapath and the whole power argument rests on how sparse the traffic really is.",
+   "tags": "RTL · SNN · EVENT-DRIVEN",
+   "title": "NEUROMORPHIC SPIKING NETWORK"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-sentinel",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "cardImage": {
+    "alt": "SENTINEL",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/7063bb0c43b80d86d7a7de6ad3ebb3800de1a719-320x477.jpg"
+   },
+   "caseFile": "live",
+   "code": "PRJ_02",
+   "design": "sentinel",
+   "featured": true,
+   "listed": true,
+   "order": 2,
+   "sections": [
+    {
+     "_key": "s0-hud",
+     "_type": "pageSection",
+     "heading": "BITSTREAMS BUILT",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#FF5454",
+       "label": "1UP",
+       "value": "SENTINEL"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#FFB000",
+       "label": "HI-SCORE",
+       "value": "53 CORES @ 200 MHZ"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#FFB000",
+       "label": "STAGE",
+       "value": "02 / 10"
+      }
+     ],
+     "key": "hud",
+     "kicker": "TRL 3",
+     "links": []
+    },
+    {
+     "_key": "s1-header",
+     "_type": "pageSection",
+     "body": "FPGA-native deterministic edge compute for a modular autonomous ground platform. Sensors, fusion, IMM-UKF prediction and vehicle control run on dedicated hardware rather than behind an operating-system scheduler, so the critical path has bounded, scheduler-free latency.\n\nThe weapon and fire-control chain is one isolated mission payload, not the centerpiece. A formal nav→fire isolation proof enforces the platform↔payload boundary.",
+     "heading": "SENTINEL",
+     "images": [
+      {
+       "alt": "SENTINEL — pixel interceptor clearing a wave",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/7063bb0c43b80d86d7a7de6ad3ebb3800de1a719-320x477.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "subtitle",
+       "value": "SOFTWARE-DEFINED AUTONOMOUS MISSION VEHICLE"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "screen-top-left",
+       "value": "WAVE 02"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "screen-top-right",
+       "value": "READY"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "screen-bottom",
+       "value": "PRESS START"
+      }
+     ],
+     "key": "header",
+     "kicker": "PRJ_02 · CASE FILE",
+     "links": []
+    },
+    {
+     "_key": "s2-rule",
+     "_type": "pageSection",
+     "body": "Human-on-the-loop for weapon release. Navigation is autonomous; fire authority never is.",
+     "images": [],
+     "items": [],
+     "key": "rule",
+     "kicker": "RULE 00 · ABSOLUTE",
+     "links": []
+    },
+    {
+     "_key": "s3-scoreboard",
+     "_type": "pageSection",
+     "heading": "SCOREBOARD",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "cores with measured Vivado OOC STA at 200 MHz. 9/9 board bitstreams built.",
+       "label": "RTL",
+       "value": "~53"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "ROE fire interlock formally proven unbounded (k-induction, sby + z3).",
+       "label": "SAFETY",
+       "value": "∞"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "waypoints on real Nav2 + slam_toolbox, mission BT, obstacle replan.",
+       "label": "AUTONOMY",
+       "value": "3/3"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "automated gates green, each with a proven fail-path.",
+       "label": "V&V",
+       "value": "10/10"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "detail": "PTP / IRIG-B, board-measured.",
+       "label": "TIME SYNC",
+       "value": "1.441ns"
+      }
+     ],
+     "key": "scoreboard",
+     "kicker": "01",
+     "links": []
+    },
+    {
+     "_key": "s4-critical-path",
+     "_type": "pageSection",
+     "body": "FPGA-deterministic critical path plus a supervisory SoC. Mission planning, operator UX and non-deterministic inference run on the SoC; detect → track → lead → aim runs on fabric.",
+     "heading": "THE CRITICAL PATH",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "· variable latency",
+       "label": "CONVENTIONAL",
+       "value": "CPU ▸ GPU ▸ AI ▸ DECISION"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "SENTINEL",
+       "value": "SENSORS ▶ FPGA AI ▶ HW FUSION ▶ *IMM-UKF* ▶ MISSION PLAN ▶ VEHICLE CTRL ▶ DRIVE-BY-WIRE"
+      }
+     ],
+     "key": "critical-path",
+     "kicker": "02",
+     "links": []
+    },
+    {
+     "_key": "s5-boss",
+     "_type": "pageSection",
+     "heading": "BOSS FIGHT · UKF + IMM",
+     "images": [],
+     "items": [],
+     "key": "boss",
+     "kicker": "03",
+     "links": []
+    },
+    {
+     "_key": "s6-ukf",
+     "_type": "pageSection",
+     "body": "Full UKF predict + update in one entity. 1-D constant-acceleration model, state [p, v, a], H = I, Q16.16 throughout. One shared matmul, time-multiplexed.\n\nPart xczu7ev-ffvc1156-2-e · OOC · dt = 0.1 s · R = 0.01·I",
+     "heading": "INTERIM · SWAP SLOT",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "WNS @ 200 MHz",
+       "value": "+0.396 ns"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "LATENCY / STEP",
+       "value": "843 cycles"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "GHDL vs TWIN",
+       "value": "20/20 bit-exact"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "xsim + GHDL",
+       "value": "8/8 adversarial"
+      }
+     ],
+     "key": "ukf",
+     "kicker": "sentinel_ukf",
+     "links": []
+    },
+    {
+     "_key": "s7-imm",
+     "_type": "pageSection",
+     "body": "CV (cruise) and CA (maneuver) fixed-gain filters run on the same stream. The bank picks the model with the smaller EWMA innovation, with hysteresis.\n\nMarkov mixing and soft blending are the next increment.",
+     "heading": "IMM-FAMILY · 2 MODELS",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "xsim + GHDL",
+       "value": "300/300 match"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "GOLDEN TB",
+       "value": "222 cyc · 0 miss"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "CA PICKED IN MANEUVER",
+       "value": "100 %"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "FUNCTIONAL FINDINGS",
+       "value": "None"
+      }
+     ],
+     "key": "imm",
+     "kicker": "sentinel_imm_tracker",
+     "links": []
+    },
+    {
+     "_key": "s8-fig-rmse",
+     "_type": "pageSection",
+     "body": "RTL vs bit-exact twin: 0.0000 on every trajectory",
+     "heading": "FIG 1 · POSITION RMSE, CLOSED-LOOP · 61 STEPS / 6 S",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "0.029 float",
+       "label": "CV",
+       "value": "0.054 RTL"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "6.29",
+       "label": "CT 3G",
+       "value": "108.0"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#FFB000",
+       "detail": "12.58",
+       "label": "CT 6G",
+       "value": "214.0"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "1.33",
+       "label": "WEAVE",
+       "value": "32.8"
+      }
+     ],
+     "key": "fig-rmse",
+     "kicker": "LOG SCALE · METRES",
+     "links": []
+    },
+    {
+     "_key": "s12-next-level",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "Conditioning: wider fraction, square-root / UD covariance, or normalised innovation."
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "Expressiveness: turning models in the IMM bank for tighter tracking under manoeuvre."
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "Range: a wider fixed-point format for large covariance values."
+      }
+     ],
+     "key": "next-level",
+     "kicker": "NEXT LEVEL · IMM-UKF SWAP",
+     "links": []
+    },
+    {
+     "_key": "s13-replay",
+     "_type": "pageSection",
+     "body": "Step through nine recorded trajectories (birds, a car, three F1 laps, an airplane, a missile, a pedestrian) and compare the IMM filter's estimate and one-step prediction against ground truth, with live tracking error, mode probabilities and RF classification. A replay of recorded filter output.",
+     "heading": "· NINE RECORDED TRAJECTORIES",
+     "images": [],
+     "items": [],
+     "key": "replay",
+     "kicker": "REPLAY · RASO IMM CONSOLE",
+     "links": [
+      {
+       "_key": "l0",
+       "_type": "link",
+       "href": "https://widthmissmatch.github.io/Tracker/",
+       "label": "OPEN IN NEW TAB ▸"
+      }
+     ]
+    },
+    {
+     "_key": "s14-subsystems",
+     "_type": "pageSection",
+     "heading": "SELECT A SUBSYSTEM",
+     "images": [],
+     "items": [],
+     "key": "subsystems",
+     "kicker": "04",
+     "links": []
+    },
+    {
+     "_key": "s15-subsystem-1",
+     "_type": "pageSection",
+     "body": "Mixed, progressive targets: a Stage-1 pendulum first, then a C-UAS drone tracked on the move.",
+     "heading": "PHYSICAL PLATFORM",
+     "images": [
+      {
+       "alt": "Pixel drone",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/4da04dc9e8244fbeb596ad196b1adbafce59c36d-626x626.jpg"
+      }
+     ],
+     "items": [],
+     "key": "subsystem-1",
+     "kicker": "P1 · TARGET",
+     "links": []
+    },
+    {
+     "_key": "s16-subsystem-2",
+     "_type": "pageSection",
+     "body": "Tier A cocotb↔GHDL HIL, Tier B MATLAB/Simulink physics, Tier C ROS 2 / Gazebo. Enriched physics twin cross-validated.",
+     "heading": "3-TIER DIGITAL TWIN",
+     "images": [
+      {
+       "alt": "Pixel sky battle — the twinned world",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/c1a44f2f94e8555bee40444a399101f76748316d-320x477.jpg"
+      }
+     ],
+     "items": [],
+     "key": "subsystem-2",
+     "kicker": "P2 · WORLD",
+     "links": []
+    },
+    {
+     "_key": "s17-subsystem-3",
+     "_type": "pageSection",
+     "body": "Laser designator first, ballistic later. Aim / ROE / interlock chain.",
+     "heading": "ISOLATED EFFECTOR",
+     "images": [
+      {
+       "alt": "Pixel effector loadout",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/62cde47bbcde682ea74aa1eb9aa880990eeff84b-350x300.jpg"
+      }
+     ],
+     "items": [],
+     "key": "subsystem-3",
+     "kicker": "P3 · PAYLOAD",
+     "links": []
+    },
+    {
+     "_key": "s18-subsystem-4",
+     "_type": "pageSection",
+     "body": "Pursuit and protection agents trained in the twin, each adapting to the other's strategy before transfer to HIL.",
+     "heading": "ADVERSARIAL AGENTS",
+     "images": [
+      {
+       "alt": "Pixel agent A",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/904b7f0c4b934194cfbd8e0437270a5d9e9b719f-736x736.jpg"
+      },
+      {
+       "alt": "Pixel agent B",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/1fdf9a252d78de5a7da68a1a42619346eefcb0a4-736x736.jpg"
+      }
+     ],
+     "items": [],
+     "key": "subsystem-4",
+     "kicker": "P4 · VERSUS",
+     "links": []
+    },
+    {
+     "_key": "s19-milestones",
+     "_type": "pageSection",
+     "body": "Physical bench (M5) → rolling chassis (M6) → closed-loop autonomy on the real UGV (M7) are next. Bring-up runbook and bitstreams are ready.",
+     "heading": "LEVEL MAP · 9 MILESTONES",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "34 REQs · 22 core-MET",
+       "label": "Requirements freeze",
+       "value": "PLAY"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "Diagram + DL-002 split",
+       "label": "Physical architecture",
+       "value": "PLAY"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "16 boundaries, hazards pinned",
+       "label": "Interface control docs",
+       "value": "PLAY"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "15 guarantees · 6 proven",
+       "label": "Safety & supervision",
+       "value": "CLEAR"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "detail": "Tested on the virtual bench",
+       "label": "Bench integration",
+       "value": "LOCKED"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "detail": "Tested in the Gazebo twin",
+       "label": "Rolling chassis",
+       "value": "LOCKED"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "detail": "Full loop tested in sim",
+       "label": "Closed-loop autonomy",
+       "value": "LOCKED"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "detail": "Evidence collected",
+       "label": "System test report",
+       "value": "PLAY"
+      },
+      {
+       "_key": "r8",
+       "_type": "keyValue",
+       "detail": "In preparation",
+       "label": "Executive presentation",
+       "value": "PLAY"
+      }
+     ],
+     "key": "milestones",
+     "kicker": "05",
+     "links": []
+    },
+    {
+     "_key": "s20-rules",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "FPGA critical path + supervisory SoC."
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "The claim is bounded, scheduler-free latency."
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "Every core meets timing at 200 MHz; system integration is the next stage."
+      }
+     ],
+     "key": "rules",
+     "kicker": "HOUSE RULES · DESIGN CLAIMS",
+     "links": []
+    },
+    {
+     "_key": "s21-artefacts",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "RTL",
+       "value": "EV/05_Experiments/rtl · VHDL-2008"
+      }
+     ],
+     "key": "artefacts",
+     "kicker": "ARTEFACTS",
+     "links": []
+    }
+   ],
+   "seoDescription": "SENTINEL: a software-defined autonomous mission vehicle with FPGA-native deterministic edge compute, formal safety and a HIL digital twin.",
+   "shortSummary": "Spec in progress.",
+   "slug": "sentinel",
+   "stage": "SPEC",
+   "summary": "Software-defined autonomous mission vehicle. FPGA-native deterministic edge compute, formal safety, 3-tier HIL digital twin.",
+   "tags": "SPEC IN PROGRESS",
+   "title": "SENTINEL"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-tcpip",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "cardImage": {
+    "alt": "TCP/IP IN FPGA",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/a7dc9f28b54f2d9b621c4c90fa394710465de96b-1748x900.png"
+   },
+   "caseFile": "live",
+   "code": "PRJ_03",
+   "design": "tcpip",
+   "featured": true,
+   "listed": true,
+   "order": 3,
+   "sections": [
+    {
+     "_key": "s0-header",
+     "_type": "pageSection",
+     "body": "ZCU106 / SFP0 · NO PROCESSOR IN THE DATAPATH",
+     "heading": "PURE-RTL TCP OFFLOAD ENGINE",
+     "images": [
+      {
+       "alt": "Two dithered hands meeting through a PROJECT.EXE window under the letters TCP/IP",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/3c2e95b355124ef85ff0d014bba75e2aa072d1b7-1000x515.webp"
+      }
+     ],
+     "items": [],
+     "key": "header",
+     "kicker": "PRJ_03 // CASE FILE",
+     "links": []
+    },
+    {
+     "_key": "s1-intro",
+     "_type": "pageSection",
+     "body": "A TCP/IP stack implemented entirely in FPGA fabric. MAC, ARP, IPv4, the RFC 9293 state machine, retransmission, RTO estimation, congestion control and reassembly are all RTL.",
+     "heading": "$ cat README.md | head",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "96% of the 964.33 Mbps MSS-1460 ceiling",
+       "label": "SUSTAINED GOODPUT",
+       "value": "930.33 Mbps"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "of 2,398,934 segments, tshark",
+       "label": "RETRANSMISSIONS",
+       "value": "0"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "WNS at 125 MHz",
+       "label": "TIMING",
+       "value": "+1.823 ns"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "inbound connections, handshake 0.4 ms",
+       "label": "SERVER MODE",
+       "value": "40 / 40"
+      }
+     ],
+     "key": "intro",
+     "kicker": "toe@zcu106: ~/pl-tcp-stack",
+     "links": []
+    },
+    {
+     "_key": "s2-stack",
+     "_type": "pageSection",
+     "body": "   application (echo | counter)\n               │\n       toe_tcp_engine     RFC 9293 FSM, cwnd,\n               │          retransmit, reassembly\n       toe_ip_bridge      header + RFC 1071 csum,\n               │          double-buffered\n         eth_ip_core      IPv4 + ARP + MAC\n               │\n     gig_ethernet_pcs_pma  SGMII\n               │\n      GTH Quad 225 ch2 ──▶ SFP0 cage",
+     "heading": "THE STACK",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "The application writes into toe_send_buffer. On a flush the engine asks toe_segmenter for a segment bounded by cwnd, the peer window and free retransmission-table space. The bridge builds the header and computes the checksum while it reads, over a doubled buffer so segment N+1 is prepared while N is on the wire.",
+       "label": "TX PATH"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "The bridge parses inbound TCP, verifies the checksum and offers it to the engine. A one-deep skid buffer latches it the cycle it is offered, whatever the FSM state. Pure ACKs drain even while the FSM waits on a TX segment.",
+       "label": "RX PATH"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "value": "rtl/ 23 VHDL modules · rtl/eth/ 28 Verilog files · tb/ 49 testbenches · vectors/ 25 golden files"
+      }
+     ],
+     "key": "stack",
+     "kicker": "01 //",
+     "links": []
+    },
+    {
+     "_key": "s3-handshake",
+     "_type": "pageSection",
+     "body": "00:0a:35 is the Xilinx OUI; bc:e9:2f is the host NIC. Two distinct MACs, not loopback. Taking the host link down mid-transfer halted the stream at once, and every source in build_toe.tcl greps clean for zynq_ultra_ps_e, processing_system and PS8.\n\nPassive open now works too: 40 of 40 sequential inbound connections accepted.",
+     "heading": "TWO MACS ON THE WIRE",
+     "images": [
+      {
+       "alt": "Halftone hand shaking a wireframe hand",
+       "caption": "// SYN → SYN-ACK → ACK. Flesh meets fabric.",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/a9e1e72b309f5eca4a316aba2f938cdf7169b01d-736x907.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": ", IPv4, length 1514\n192.168.50.60.63676 > 192.168.50.10.8081:\n  Flags [P.], seq 1460:2920, length 1460",
+       "label": "00:0a:35:00:01:02",
+       "value": "bc:e9:2f:a1:8e:f6"
+      }
+     ],
+     "key": "handshake",
+     "kicker": "02 //",
+     "links": []
+    },
+    {
+     "_key": "s4-progress",
+     "_type": "pageSection",
+     "heading": "0.02 → 930 Mbps",
+     "images": [],
+     "items": [],
+     "key": "progress",
+     "kicker": "03 //",
+     "links": []
+    },
+    {
+     "_key": "s5-progress-throughput",
+     "_type": "pageSection",
+     "body": "┆ 964.33 Mbps MSS-1460 goodput ceiling · ~47,000× from first run",
+     "heading": "FIG 1 · THROUGHPUT BY STAGE",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "counter v1",
+       "value": "0.02"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "counter v2",
+       "value": "38.75"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "D20 + C11",
+       "value": "389.61"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "inline checksum",
+       "value": "486.58"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "double buf + D21",
+       "value": "930.33"
+      }
+     ],
+     "key": "progress-throughput",
+     "kicker": "Mbps, linear",
+     "links": []
+    },
+    {
+     "_key": "s6-progress-clocks",
+     "_type": "pageSection",
+     "heading": "FIG 2 · CLOCKS PER SEGMENT",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#5A5A5A",
+       "label": "baseline",
+       "value": "3701"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#8A8A8A",
+       "label": "inline csum",
+       "value": "2955"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "double buffer",
+       "value": "1479"
+      }
+     ],
+     "key": "progress-clocks",
+     "kicker": "line rate = 1480",
+     "links": []
+    },
+    {
+     "_key": "s7-progress-changes",
+     "_type": "pageSection",
+     "body": "Identify a variant by md5, never by filename. A bitstream believed to be step 2 was once step 2b; only the WNS gave it away.",
+     "heading": "THE THREE CHANGES",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "Start the checksum at accept time and feed it words as bytes arrive, overlapping the ~740-clock walk with the 1460-clock read.",
+       "label": "Inline checksum."
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "Fill and send in separate processes over twice the buffer. One clock under line rate.",
+       "label": "Double buffering."
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "Skid buffer, un-gated RX branch, in-freeze pure-ACK drain. Without it, step 2 reached 569 Mbps and killed the connection at 70–130 MB, every run.",
+       "label": "D21 RX starvation fix."
+      }
+     ],
+     "key": "progress-changes",
+     "links": []
+    },
+    {
+     "_key": "s8-integrity",
+     "_type": "pageSection",
+     "heading": "WHAT THE CAPTURE PROVES",
+     "images": [
+      {
+       "alt": "Two columns of ants, blue and red, marching in parallel",
+       "caption": "// two streams, in order, none lost. One stray is the retransmit that never happened.",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/5d0742a8ca1692e824d7e2ee0e7855dd833a884f-533x800.png"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "Sustained throughput, 3.489 GB over 30 active s",
+       "value": "930.33 Mbps"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "Retransmissions",
+       "value": "0 / 2,398,934"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "Endurance, counter_soak.py 300",
+       "value": "300 s, no stall"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "accent": "#BDBDBD",
+       "label": "Data integrity, scripted check over 8.77 B words",
+       "value": "0 errors"
+      }
+     ],
+     "key": "integrity",
+     "kicker": "04 //",
+     "links": []
+    },
+    {
+     "_key": "s9-caveats",
+     "_type": "pageSection",
+     "body": "A single-connection engine, tested on the wire against the RFC 9293 behaviour it implements and by a regression suite of 49 testbenches.",
+     "heading": "SCOPE",
+     "images": [],
+     "items": [],
+     "key": "caveats",
+     "kicker": "05 //",
+     "links": []
+    },
+    {
+     "_key": "s11-next",
+     "_type": "pageSection",
+     "body": "A 64-bit datapath on 10GBASE-R, phase 2 of 5: the 10G substrate is in progress. The 1G design closes at +0.225 ns over 237,022 endpoints at 8.000 ns; 156.25 MHz native is the next timing target.",
+     "heading": "NEXT // pl-tcp-stack-10g",
+     "images": [],
+     "items": [],
+     "key": "next",
+     "kicker": "reference model tested",
+     "links": []
+    },
+    {
+     "_key": "s12-touch",
+     "_type": "pageSection",
+     "heading": "\"Every build: TOE_COUNTER=1 TOE_ILA=1 vivado -mode batch -source build_toe.tcl\"",
+     "images": [
+      {
+       "alt": "Wireframe hand reaching out of a monitor to touch a human finger",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/88dd75f1178110091770c1add16f8fb8c6b02cc7-736x839.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "HW",
+       "value": "ZCU106 xczu7ev · SFP0 · GTH Quad 225 ch2 · Vivado 2025.1"
+      }
+     ],
+     "key": "touch",
+     "links": []
+    }
+   ],
+   "seoDescription": "TCP/IP in FPGA: MAC, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path.",
+   "shortSummary": "The whole stack in fabric, no soft core in the data path.",
+   "slug": "tcpip",
+   "stage": "RTL",
+   "summary": "The stack in fabric: MAC interface, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path. Tested at 930 Mbps sustained on a gigabit link.",
+   "tags": "RTL · GbE · NO SOFT CORE",
+   "title": "TCP/IP IN FPGA"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-systolic",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "project",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "cardImage": {
+    "alt": "SYSTOLIC ARRAY NEURAL NETWORK",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/4c53399a8e1ca898f4ec04250945cfc620d33cb4-1308x736.jpg"
+   },
+   "caseFile": "pending",
+   "code": "PRJ_04",
+   "featured": false,
+   "listed": true,
+   "order": 4,
+   "sections": null,
+   "slug": "systolic",
+   "stage": "SPEC",
+   "summary": "A weight-stationary grid of int8 MAC cells with tiled GEMM scheduling and a double-buffered activation store. The interesting engineering is the memory schedule; the multipliers are the easy part.",
+   "tags": "RTL · INT8 · GEMM",
+   "title": "SYSTOLIC ARRAY NEURAL NETWORK"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-pqc",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "cardImage": {
+    "alt": "POST-QUANTUM CRYPTO IN FPGA",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/1d71548c3057176a3b1c4d69df9e4878820fd476-640x640.jpg"
+   },
+   "caseFile": "live",
+   "code": "PRJ_05",
+   "design": "pqc",
+   "featured": true,
+   "listed": true,
+   "order": 5,
+   "sections": [
+    {
+     "_key": "s0-header",
+     "_type": "pageSection",
+     "body": "A full-stack post-quantum capability: FIPS-203-exact ML-KEM compression RTL and a 31-module ML-DSA datapath in VHDL-2008, C protocol stacks that sign and encrypt IEC 61850 GOOSE/SV frames, and a KAT backbone tying every layer to the NIST reference via liboqs.",
+     "heading": "The Post-Quantum Post Office",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "FIPS 203 · ML-KEM"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "FIPS 204 · ML-DSA"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "ZCU106 · xczu7ev"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "accent": "#E63946",
+       "label": "MATURITY · PROTOTYPE"
+      }
+     ],
+     "key": "header",
+     "kicker": "PRJ_05 · CASE FILE",
+     "links": []
+    },
+    {
+     "_key": "s1-tagline",
+     "_type": "pageSection",
+     "body": "Every key is a letter. ML-KEM seals it in an envelope, ML-DSA stamps the postmark, and somewhere a man in a long coat is keeping copies for the day he owns a quantum computer.",
+     "heading": "POST-QUANTUM CRYPTOGRAPHY & CRYPTO SUITE",
+     "images": [],
+     "items": [],
+     "key": "tagline",
+     "links": []
+    },
+    {
+     "_key": "s2-postcard",
+     "_type": "pageSection",
+     "body": "Dear Receiver — enclosed is one shared secret, wrapped in 256 noisy coefficients. Only your private key can find it. Burn after decapsulation.",
+     "heading": "— the Postmaster",
+     "images": [
+      {
+       "alt": "Postman on a bicycle",
+       "caption": "768 · KEM",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/1d71548c3057176a3b1c4d69df9e4878820fd476-640x640.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "TO: the Receiver"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "PL fabric, ZCU106"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "IEC 61850 process bus"
+      }
+     ],
+     "key": "postcard",
+     "kicker": "GREETINGS FROM Z₃₃₂₉",
+     "links": []
+    },
+    {
+     "_key": "s3-postmark",
+     "_type": "pageSection",
+     "body": "GHDL 4.1\n27 AUG 2026\nVHDL-2008",
+     "images": [],
+     "items": [],
+     "key": "postmark",
+     "links": []
+    },
+    {
+     "_key": "s4-cast",
+     "_type": "pageSection",
+     "heading": "The Cast of the Allegory",
+     "images": [],
+     "items": [],
+     "key": "cast",
+     "kicker": "who carries what, and who is watching",
+     "links": []
+    },
+    {
+     "_key": "s5-cast-postmaster",
+     "_type": "pageSection",
+     "body": "KeyGen, Encaps, Decaps over Z₃₃₂₉. NTT/INTT, Barrett and Montgomery reduction, CBD noise sampling, exact-rounding Compress/Decompress.",
+     "heading": "rtl/kyber · 31 files",
+     "images": [
+      {
+       "alt": "Running postmaster",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/ba09d0b4f9f2d996879f3b4560b4e17f7c051557-720x720.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "quote",
+       "value": "He seals the envelope. Opening it without the key is a lattice problem."
+      }
+     ],
+     "key": "cast-postmaster",
+     "kicker": "THE POSTMASTER · ML-KEM",
+     "links": []
+    },
+    {
+     "_key": "s6-cast-courier",
+     "_type": "pageSection",
+     "body": "ML-DSA datapath over Z₈₃₈₀₄₁₇ with twiddle tables. Leaf arithmetic passes its testbenches; C stack signs GOOSE/SV frames.",
+     "heading": "rtl/dilithium · 31 modules",
+     "images": [
+      {
+       "alt": "Postman on a bicycle",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/1d71548c3057176a3b1c4d69df9e4878820fd476-640x640.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "quote",
+       "value": "He stamps the postmark, so the receiver knows who really sent it."
+      }
+     ],
+     "key": "cast-courier",
+     "kicker": "THE COURIER · ML-DSA",
+     "links": []
+    },
+    {
+     "_key": "s7-cast-eve",
+     "_type": "pageSection",
+     "body": "Records ciphertext today, decrypts it once Shor's algorithm runs at scale. The lab's qubit-shor-fpga project models why this program exists.",
+     "heading": "The threat model",
+     "images": [
+      {
+       "alt": "Man in a long coat",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/d45b8d881780d88c70dd4b9e150cadf67b06712d-493x750.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "quote",
+       "value": "He does not open letters. He files them, and waits."
+      }
+     ],
+     "key": "cast-eve",
+     "kicker": "EVE · HARVEST NOW",
+     "links": []
+    },
+    {
+     "_key": "s9-sorting",
+     "_type": "pageSection",
+     "body": "Toolchain: GHDL 4.1.0 · Vivado 2025.1 · liboqs 0.15.0 · oqs-provider · PQClean · OpenSSL",
+     "heading": "The Sorting Office",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "mod_arith/",
+       "value": "Barrett reduction, Montgomery modmul."
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "ntt/",
+       "value": "NTT / INTT over Z₃₃₂₉ and Z₈₃₈₀₄₁₇."
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "poly/",
+       "value": "LVT 2W2R block-RAM polynomial storage."
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "sampling/",
+       "value": "CBD noise and rejection sampling."
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "codec/",
+       "value": "Compress / Decompress, FIPS-203 exact rounding."
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "label": "integration-sttp/",
+       "value": "Kyber↔STTP bridge, AEAD, key manager."
+      }
+     ],
+     "key": "sorting",
+     "kicker": "rtl/ layout, one room per job",
+     "links": []
+    },
+    {
+     "_key": "s10-receipts",
+     "_type": "pageSection",
+     "heading": "Delivery Receipts",
+     "images": [],
+     "items": [],
+     "key": "receipts",
+     "kicker": "verification run, 27 Aug 2026",
+     "links": []
+    },
+    {
+     "_key": "s12-fig-golden",
+     "_type": "pageSection",
+     "body": "Every Kyber-768 golden coefficient matches.",
+     "heading": "FIG 2 · KYBER-768 GOLDEN COEFFICIENTS",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#0A1F44",
+       "detail": "100",
+       "label": "KeyGen",
+       "value": "7424 / 7424 · PASS"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#00B4D8",
+       "detail": "100",
+       "label": "Encaps · matched vector set",
+       "value": "7424 / 7424"
+      }
+     ],
+     "key": "fig-golden",
+     "kicker": "of 7424",
+     "links": []
+    },
+    {
+     "_key": "s13-ledger",
+     "_type": "pageSection",
+     "heading": "TESTBENCH LEDGER",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "GHDL analyze rtl/kyber (31)",
+       "value": "CLEAN"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "GHDL analyze rtl/dilithium (31)",
+       "value": "CLEAN"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "tb_barrett_reduce",
+       "value": "PASS"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "tb_mod_mult",
+       "value": "PASS"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "tb_ntt_engine",
+       "value": "PASS"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "label": "tb_decompose",
+       "value": "PASS"
+      }
+     ],
+     "key": "ledger",
+     "links": []
+    },
+    {
+     "_key": "s14-fig-cycles",
+     "_type": "pageSection",
+     "body": "Stamping a postmark costs 3.4× more than checking one.",
+     "heading": "FIG 3 · DILITHIUM2 SOFTWARE CYCLES",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#0A1F44",
+       "detail": "100",
+       "label": "Sign",
+       "value": "534,114"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00B4D8",
+       "detail": "29.8",
+       "label": "Verify",
+       "value": "159,406"
+      }
+     ],
+     "key": "fig-cycles",
+     "kicker": "3 GHz x86 · measured",
+     "links": []
+    },
+    {
+     "_key": "s15-unverified",
+     "_type": "pageSection",
+     "body": "LUT footprint before and after the LVT 2W2R rewrite.",
+     "heading": "RESOURCE FOOTPRINT",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#5A6A86",
+       "detail": "78",
+       "value": "190k LUT"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00B4D8",
+       "detail": "20",
+       "value": "49k LUT · 52 BRAM"
+      }
+     ],
+     "key": "unverified",
+     "kicker": "poly_bram_4port after LVT 2W2R rewrite",
+     "links": []
+    },
+    {
+     "_key": "s16-unverified-stats",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "pre-fix RTL lineage, 2026-04",
+       "label": "Kyber-768 ZCU106 LUT utilisation",
+       "value": "19.9 %"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "software timing, i7-11700",
+       "label": "Per-GOOSE-message crypto overhead",
+       "value": "2.30 µs"
+      }
+     ],
+     "key": "unverified-stats",
+     "links": []
+    },
+    {
+     "_key": "s18-artefacts",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "903 entries, ~18 MB, consolidated from 19 locations.",
+       "label": "REPOSITORY",
+       "value": "Upaasak/PQC (private)"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "READ FIRST",
+       "value": "`RESULTS.md · CONSOLIDATION_LOG.md`"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "NEXT ROUTE",
+       "value": "mlkem-zcu106-accel: take rtl/kyber from Round-3 to ML-KEM."
+      }
+     ],
+     "key": "artefacts",
+     "links": []
+    }
+   ],
+   "seoDescription": "Post-quantum cryptography in FPGA: lattice arithmetic, NTT butterflies and constant-time control for the algorithms that outlive RSA.",
+   "shortSummary": "Lattice arithmetic and NTT butterflies, constant-time by construction.",
+   "slug": "pqc",
+   "stage": "SPEC",
+   "summary": "Hardware for the algorithms that outlive RSA: lattice arithmetic, NTT butterflies, constant-time control and a sampler that does not leak through timing. The threat model is a machine that does not exist yet, which makes the constant-time argument the whole project.",
+   "tags": "RTL · PQC · LATTICE",
+   "title": "POST-QUANTUM CRYPTO IN FPGA"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-power",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "cardImage": {
+    "alt": "POWER SYSTEM PROTOCOLS",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/99c91dfe6154e91d016e272888b716bad0a30cdd-736x727.jpg"
+   },
+   "caseFile": "live",
+   "code": "PRJ_06",
+   "design": "power",
+   "featured": false,
+   "listed": true,
+   "order": 6,
+   "sections": [
+    {
+     "_key": "s0-header",
+     "_type": "pageSection",
+     "body": "Two messengers for the grid. An IEEE C37.118.1 phasor measurement unit that reports six channels at 50 frames a second, and an IEEE 2664-2024 (STTP) publisher that carries the same measurements over TCP with no processor anywhere in the datapath.",
+     "heading": "Power System Protocols",
+     "images": [
+      {
+       "alt": "A pigeon messenger in a red cap carrying a satchel",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/99c91dfe6154e91d016e272888b716bad0a30cdd-736x727.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "C37.118.1-2011"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "IEEE 2664 STTP"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "ZCU106 xczu7ev"
+      }
+     ],
+     "key": "header",
+     "kicker": "prj_06 · case file",
+     "links": []
+    },
+    {
+     "_key": "s1-about",
+     "_type": "pageSection",
+     "body": "A PMU samples the grid's voltages and currents, turns each cycle into a phasor (magnitude, angle, frequency, rate of change) and stamps it with GPS time. The PMU is the pigeon: it writes the letter. The protocol is how the letter travels.\n\nC37.118 is the classic fixed-frame carrier. STTP is the newer one: it compresses the measurements with TSSC and negotiates a subscription over TCP. Both are built here on the same ZCU106 board.",
+     "heading": "About this sketchbook",
+     "images": [],
+     "items": [],
+     "key": "about",
+     "kicker": "note to self: the IpDFT front-end has its own case file →",
+     "links": [
+      {
+       "_key": "l0",
+       "_type": "link",
+       "href": "project-ipdft.html",
+       "label": "iDFT channel page"
+      }
+     ]
+    },
+    {
+     "_key": "s2-c37",
+     "_type": "pageSection",
+     "body": "A 6-channel, 3-phase PMU in VHDL on the PL fabric. Signal processing runs in hardware; C37.118 framing, config frames and UDP to the PDC run on the ARM PS.",
+     "heading": "IEEE C37.118.1 PMU",
+     "images": [
+      {
+       "alt": "A duck in a red helmet flying fast",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/d25d2c72b7c2d0ae4427ae3ac58a6047b94e2b43-735x809.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "M + P class tests",
+       "value": "96/96"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "best TVE, clean 50 Hz",
+       "value": "0.07%"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "ADC to phasor",
+       "value": "< 1 ms"
+      }
+     ],
+     "key": "c37",
+     "kicker": "folio one · the fast courier",
+     "links": []
+    },
+    {
+     "_key": "s3-c37-frame",
+     "_type": "pageSection",
+     "body": "SYNC 0xAA · FRAMESIZE 0x004C · STAT 0xC010 · CRC-CCITT over bytes 0–71",
+     "heading": "Fig 1 · the 76-byte data frame",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "header",
+       "label": "SYNC",
+       "value": "1"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "header",
+       "label": "VER",
+       "value": "1"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "header",
+       "label": "FRAMESIZE",
+       "value": "2"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "header",
+       "label": "IDCODE",
+       "value": "2"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "detail": "header",
+       "label": "SOC",
+       "value": "4"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "detail": "header",
+       "label": "FRACSEC",
+       "value": "2"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "detail": "header",
+       "label": "STAT",
+       "value": "2"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "RSV",
+       "value": "2"
+      },
+      {
+       "_key": "r8",
+       "_type": "keyValue",
+       "detail": "magnitude",
+       "label": "MAG 1",
+       "value": "4"
+      },
+      {
+       "_key": "r9",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "pad",
+       "value": "2"
+      },
+      {
+       "_key": "r10",
+       "_type": "keyValue",
+       "detail": "phase",
+       "label": "PH 1",
+       "value": "2"
+      },
+      {
+       "_key": "r11",
+       "_type": "keyValue",
+       "detail": "magnitude",
+       "label": "MAG 2",
+       "value": "4"
+      },
+      {
+       "_key": "r12",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "pad",
+       "value": "2"
+      },
+      {
+       "_key": "r13",
+       "_type": "keyValue",
+       "detail": "phase",
+       "label": "PH 2",
+       "value": "2"
+      },
+      {
+       "_key": "r14",
+       "_type": "keyValue",
+       "detail": "magnitude",
+       "label": "MAG 3",
+       "value": "4"
+      },
+      {
+       "_key": "r15",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "pad",
+       "value": "2"
+      },
+      {
+       "_key": "r16",
+       "_type": "keyValue",
+       "detail": "phase",
+       "label": "PH 3",
+       "value": "2"
+      },
+      {
+       "_key": "r17",
+       "_type": "keyValue",
+       "detail": "magnitude",
+       "label": "MAG 4",
+       "value": "4"
+      },
+      {
+       "_key": "r18",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "pad",
+       "value": "2"
+      },
+      {
+       "_key": "r19",
+       "_type": "keyValue",
+       "detail": "phase",
+       "label": "PH 4",
+       "value": "2"
+      },
+      {
+       "_key": "r20",
+       "_type": "keyValue",
+       "detail": "magnitude",
+       "label": "MAG 5",
+       "value": "4"
+      },
+      {
+       "_key": "r21",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "pad",
+       "value": "2"
+      },
+      {
+       "_key": "r22",
+       "_type": "keyValue",
+       "detail": "phase",
+       "label": "PH 5",
+       "value": "2"
+      },
+      {
+       "_key": "r23",
+       "_type": "keyValue",
+       "detail": "magnitude",
+       "label": "MAG 6",
+       "value": "4"
+      },
+      {
+       "_key": "r24",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "pad",
+       "value": "2"
+      },
+      {
+       "_key": "r25",
+       "_type": "keyValue",
+       "detail": "phase",
+       "label": "PH 6",
+       "value": "2"
+      },
+      {
+       "_key": "r26",
+       "_type": "keyValue",
+       "detail": "freq",
+       "label": "FREQ",
+       "value": "4"
+      },
+      {
+       "_key": "r27",
+       "_type": "keyValue",
+       "detail": "freq",
+       "label": "ROCOF",
+       "value": "4"
+      },
+      {
+       "_key": "r28",
+       "_type": "keyValue",
+       "detail": "crc",
+       "label": "CRC",
+       "value": "2"
+      },
+      {
+       "_key": "r29",
+       "_type": "keyValue",
+       "detail": "reserved",
+       "label": "RSV",
+       "value": "2"
+      }
+     ],
+     "key": "c37-frame",
+     "links": []
+    },
+    {
+     "_key": "s4-c37-pipeline",
+     "_type": "pageSection",
+     "body": "post-synth: 11,153 LUT (4.84%) · 57 DSP · 6 BRAM @ 100 MHz",
+     "heading": "The PL pipeline",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "512 samples per channel, 6 channels",
+       "label": "Circular buffer"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "variable ADC rate to exactly 256 samples per cycle",
+       "label": "Resampler"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "256-point, −32 dB sidelobes",
+       "label": "Hann window"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "fundamental phasor, Q16.16 accumulator",
+       "label": "256-point DFT"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "detail": "18 iterations, < 0.001° phase error",
+       "label": "CORDIC"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "detail": "frequency + ROCOF, < 0.025 Hz over 45–55 Hz",
+       "label": "Taylor estimator"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "detail": "real-time TVE, C37.118 checksum",
+       "label": "TVE + CRC-CCITT"
+      }
+     ],
+     "key": "c37-pipeline",
+     "links": []
+    },
+    {
+     "_key": "s5-c37-tve",
+     "_type": "pageSection",
+     "body": "┆ dashed = IEEE 1% TVE limit.",
+     "heading": "Fig 2 · worst TVE by test category",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#87CEEB",
+       "label": "M · clean",
+       "value": "0.15"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#87CEEB",
+       "label": "M · noisy",
+       "value": "0.58"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#87CEEB",
+       "label": "M · harmonic",
+       "value": "1.00"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "accent": "#B5DDF0",
+       "label": "P · clean",
+       "value": "0.15"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "accent": "#B5DDF0",
+       "label": "P · noisy",
+       "value": "0.78"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "accent": "#B5DDF0",
+       "label": "P · harmonic",
+       "value": "1.03"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "accent": "#B5DDF0",
+       "label": "P · transient",
+       "value": "0.55"
+      }
+     ],
+     "key": "c37-tve",
+     "links": []
+    },
+    {
+     "_key": "s6-c37-figures",
+     "_type": "pageSection",
+     "images": [
+      {
+       "alt": "Compliance results graph from the c37 repository",
+       "caption": "from the repo: results_graph.png, all 96 tests",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/b72cf2cb816d5abf55eccf391787e3efb5580dbc-2414x1443.png"
+      },
+      {
+       "alt": "Hann window analysis plots",
+       "caption": "Hann window: −32 dB sidelobes vs −13 dB rectangular",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/f759c9cd42ec24a0d4e9a1ab730582c295538b59-2400x2400.png"
+      },
+      {
+       "alt": "Frequency damping filter analysis plots",
+       "caption": "frequency damping filter, α = 0.1 / 0.3 / 0.5",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/e14a3539437eb3dd2671b9c6cc289afebe264be2-2100x3600.png"
+      },
+      {
+       "alt": "Vivado xsim waveform of one PMU measurement cycle",
+       "caption": "xsim waveform, 1-cycle measurement, 2 ms",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/8e5e96f8b25d8af18b21379fce64a46cfe0afa43-2092x887.png"
+      }
+     ],
+     "items": [],
+     "key": "c37-figures",
+     "links": []
+    },
+    {
+     "_key": "s7-sttp",
+     "_type": "pageSection",
+     "body": "A C37.118-class PMU and an STTP publisher entirely in programmable logic. No processor, no operating system, no software in the datapath: analog in one end, TCP/IP synchrophasor frames out the other. A stock, unmodified GPA cppapi subscriber decodes the stream.",
+     "heading": "IEEE 2664 · STTP",
+     "images": [
+      {
+       "alt": "A blue bird carried by a red balloon among clouds",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/aa04af6155ada679cb58ddc55b37524a1caabe7e-736x736.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "protocol compliance",
+       "value": "14/14"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "STTP handshake",
+       "value": "532 µs"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "ms median frame",
+       "value": "19.999"
+      }
+     ],
+     "key": "sttp",
+     "kicker": "folio two · the light traveller",
+     "links": []
+    },
+    {
+     "_key": "s8-sttp-fabric",
+     "_type": "pageSection",
+     "body": "PS8 = 0 in the routed report. No black boxes.",
+     "heading": "Fig 3 · inside the fabric, two clocks",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "100 MHz · SI570 → MMCM · WNS +0.201 ns",
+       "value": "ads8588_master → sample_buffer 1500 → dft_5bin + Hann → cordic ×20 → ipdft_estimator → calibration → sttp engine → *TSSC ×9*"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "125 MHz · GT-derived · WNS +0.033 ns over 229,141 endpoints",
+       "value": "sttp_tcp_adapter → toe_tcp_engine → eth_ip_core → PCS/PMA → ~TCP :8080~"
+      }
+     ],
+     "key": "sttp-fabric",
+     "kicker": "sttp_pkt_cdc_fifo · gray-coded",
+     "links": []
+    },
+    {
+     "_key": "s9-sttp-session",
+     "_type": "pageSection",
+     "body": "TCP up at 173 µs · handshake done at 532 µs · then one 0x82 DataPacket every 20 ms",
+     "heading": "Fig 4 · the session, as captured",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "TCP SYN",
+       "value": "→"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "SYN/ACK",
+       "value": "←"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "0x06 DefineOperationalModes",
+       "value": "→"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "0x80 Succeeded",
+       "value": "←"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "0x02 Subscribe",
+       "value": "→"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "label": "0x83 SignalIndexCache 350 B",
+       "value": "←"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "label": "0x80 Succeeded",
+       "value": "←"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "label": "0x86 DataStartTime",
+       "value": "←"
+      },
+      {
+       "_key": "r8",
+       "_type": "keyValue",
+       "label": "0x82 DataPacket, every 20 ms",
+       "value": "←"
+      }
+     ],
+     "key": "sttp-session",
+     "kicker": "stock subscriber | ZCU106, pure PL",
+     "links": []
+    },
+    {
+     "_key": "s10-sttp-tssc",
+     "_type": "pageSection",
+     "body": "vs a 36 B/measurement baseline. The software loopback carries near-constant data, so it compresses further.",
+     "heading": "Fig 5 · TSSC compression ratio",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#81C784",
+       "label": "FPGA, live 50 Hz signal",
+       "value": "15.9"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#81C784",
+       "label": "FPGA, reconnect capture",
+       "value": "15.8"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#D0D0D0",
+       "label": "Software loopback, near-constant data",
+       "value": "50.2"
+      }
+     ],
+     "key": "sttp-tssc",
+     "links": []
+    },
+    {
+     "_key": "s11-sttp-bench",
+     "_type": "pageSection",
+     "heading": "Measured on the bench",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "A/B vs reference C++",
+       "value": "4/5 identical"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "Endurance, 300.0 s",
+       "value": "15,064 segments, 0 RST"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "Voltage at 60 V applied",
+       "value": "60.01 / 60.01 / 59.98"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "Current at 1 A applied",
+       "value": "0.998 / 1.000 / 0.999"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "Measurements per frame",
+       "value": "14, IDs 100–113"
+      }
+     ],
+     "key": "sttp-bench",
+     "links": []
+    },
+    {
+     "_key": "s12-security",
+     "_type": "pageSection",
+     "body": "Grid telemetry drives protection decisions, so the integrity and timing of every phasor matter. The STTP design keeps the whole datapath in hardware.",
+     "heading": "Security",
+     "images": [
+      {
+       "alt": "A burglar with bolt cutters inside a red prohibition sign",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/f14fbf3f7dc39a80caba1b4d3a4fa2d4ac366631-735x863.jpg"
+      }
+     ],
+     "items": [],
+     "key": "security",
+     "kicker": "folio three · who else is reading the mail",
+     "links": []
+    },
+    {
+     "_key": "s13-security-cards",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "STTP path: PS8 = 0, no MicroBlaze, no OS, no lwIP. The attack surface of a kernel and its libraries does not exist.",
+       "label": "No software to exploit",
+       "value": "holds"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "Frames come from a fabric counter at 19.999 ms median. Nothing in the datapath can be starved or scheduled late.",
+       "label": "Deterministic timing",
+       "value": "holds"
+      }
+     ],
+     "key": "security-cards",
+     "links": []
+    },
+    {
+     "_key": "s14-security-lock",
+     "_type": "pageSection",
+     "body": "Confidentiality and authentication come from the lab's post-quantum work, which signs and encrypts IEC 61850 GOOSE/SV frames with ML-KEM and ML-DSA. See the",
+     "heading": "Where the lock comes from",
+     "images": [],
+     "items": [],
+     "key": "security-lock",
+     "links": [
+      {
+       "_key": "l0",
+       "_type": "link",
+       "href": "project-pqc.html",
+       "label": "Post-Quantum Post Office"
+      }
+     ]
+    },
+    {
+     "_key": "s15-links",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "Signal sources",
+       "value": "Omicron CMC · RTDS · live grid via VT/CT, into an ADS8588 at 15 kHz"
+      }
+     ],
+     "key": "links",
+     "links": []
+    }
+   ],
+   "seoDescription": "Power system protocols on FPGA: a six-channel interpolated-DFT front end with CORDIC and ROCOF, wrapped in substation reporting protocols.",
+   "slug": "power",
+   "stage": "IN VERIFICATION",
+   "summary": "Instrumentation for the grid: a six-channel interpolated-DFT front end with CORDIC magnitude and phase and ROCOF differentiation, wrapped in the reporting protocols a substation actually expects. No vendor IP anywhere in the chain.",
+   "tags": "VERILOG · ZCU106 · CORDIC · 6 CH",
+   "title": "POWER SYSTEM PROTOCOLS"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-secondbrain",
+   "_rev": "wi4S2bIz0dHA9v7A4XKqUz",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:57:03Z",
+   "cardImage": {
+    "alt": "SECOND BRAIN ALGORITHM",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/dee4adf169284067dccbef0f29dac0ccc9775138-726x785.jpg"
+   },
+   "caseFile": "live",
+   "code": "PRJ_07",
+   "design": "secondbrain",
+   "featured": false,
+   "listed": true,
+   "order": 7,
+   "sections": [
+    {
+     "_key": "s0-cover",
+     "_type": "pageSection",
+     "body": "Every other [cyan: sb-proj-*] repository is a code satellite: the RTL, tests and bitstreams of one project. This one holds no code. It holds the [yellow: knowledge]: every project's status, every reusable module, every hard-won bug fix, every architecture decision, each linking out to the code it describes.",
+     "heading": "THE MASTERMIND",
+     "images": [
+      {
+       "alt": "Comic cover: a chained figure whose brain is lifted out by two hands",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/6302ef4dabb74c146dab6dc4b91724d021d39aab-736x981.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "subtitle",
+       "value": "SECOND BRAIN · THE HUB OF ALL THINGS"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "bubble",
+       "value": "It is the hub. The code repos are the spokes."
+      }
+     ],
+     "key": "cover",
+     "kicker": "ISSUE #08 · PRJ_08",
+     "links": []
+    },
+    {
+     "_key": "s1-constellation",
+     "_type": "pageSection",
+     "body": "One manifest knows every repo in the org: 1 control plane, 2 index stores, 22 satellites, each with its branch, release and head SHA. Pulses travel the links it records.",
+     "heading": "PANEL 1 · THE CONSTELLATION",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "second-brain",
+       "value": "hub"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "sb-index-corpus-01",
+       "value": "store"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "sb-index-db",
+       "value": "store"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "Encryption_Algos",
+       "value": "no-ci"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "MIM_UART",
+       "value": "ci"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "label": "hft-tick-to-trade",
+       "value": "ci"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "label": "ad7606-adc-capture",
+       "value": "ci"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "label": "c1-anomaly-detector",
+       "value": "ci"
+      },
+      {
+       "_key": "r8",
+       "_type": "keyValue",
+       "label": "chaosengine-gpu",
+       "value": "ci"
+      },
+      {
+       "_key": "r9",
+       "_type": "keyValue",
+       "label": "ctu-canfd-96-node",
+       "value": "ci"
+      },
+      {
+       "_key": "r10",
+       "_type": "keyValue",
+       "label": "ethernet-mac-pl",
+       "value": "ci"
+      },
+      {
+       "_key": "r11",
+       "_type": "keyValue",
+       "label": "fd-qnn-zcu106-kit",
+       "value": "ci"
+      },
+      {
+       "_key": "r12",
+       "_type": "keyValue",
+       "label": "fpga-adas-ids",
+       "value": "ci"
+      },
+      {
+       "_key": "r13",
+       "_type": "keyValue",
+       "label": "gps-synchrophasor",
+       "value": "ci"
+      },
+      {
+       "_key": "r14",
+       "_type": "keyValue",
+       "label": "hls4ml-sweeps",
+       "value": "ci"
+      },
+      {
+       "_key": "r15",
+       "_type": "keyValue",
+       "label": "jetson-swarm",
+       "value": "ci"
+      },
+      {
+       "_key": "r16",
+       "_type": "keyValue",
+       "label": "kociemba-solver",
+       "value": "ci"
+      },
+      {
+       "_key": "r17",
+       "_type": "keyValue",
+       "label": "meghalaya-systolic-qnn",
+       "value": "ci"
+      },
+      {
+       "_key": "r18",
+       "_type": "keyValue",
+       "label": "particle-life-fpga",
+       "value": "no-ci"
+      },
+      {
+       "_key": "r19",
+       "_type": "keyValue",
+       "label": "ptp-irigb-timesync",
+       "value": "ci"
+      },
+      {
+       "_key": "r20",
+       "_type": "keyValue",
+       "label": "qrng",
+       "value": "ci"
+      },
+      {
+       "_key": "r21",
+       "_type": "keyValue",
+       "label": "rv32im-soft-core",
+       "value": "ci"
+      },
+      {
+       "_key": "r22",
+       "_type": "keyValue",
+       "label": "sttp-pmu-adc",
+       "value": "ci"
+      },
+      {
+       "_key": "r23",
+       "_type": "keyValue",
+       "label": "toe-10g-fpga",
+       "value": "ci"
+      },
+      {
+       "_key": "r24",
+       "_type": "keyValue",
+       "label": "zedboard-demos-suite",
+       "value": "ci"
+      }
+     ],
+     "key": "constellation",
+     "kicker": "repo-graph.yaml · generated 2026-07-23",
+     "links": []
+    },
+    {
+     "_key": "s2-records",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#00E5FF",
+       "detail": "Status, maturity, tools, metrics, and a link to the code satellite.",
+       "label": "PROJECTS",
+       "value": "68"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#FFE600",
+       "detail": "Reusable VHDL entities: ports, status, dependencies.",
+       "label": "MODULES",
+       "value": "111"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#FF00FF",
+       "detail": "GHDL / Vivado issue patterns: symptom, fix, diagnosis.",
+       "label": "ERRORS",
+       "value": "137"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "accent": "#39FF14",
+       "detail": "Architecture Decision Records, dated and reasoned.",
+       "label": "DECISIONS",
+       "value": "6"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "accent": "#FFFFFF",
+       "detail": "Tool docs, external references, SOPs.",
+       "label": "REFERENCES",
+       "value": "36"
+      }
+     ],
+     "key": "records",
+     "links": []
+    },
+    {
+     "_key": "s3-errors",
+     "_type": "pageSection",
+     "body": "The largest folder is [yellow: errors/]: 137 recorded GHDL and Vivado patterns, each with the symptom, the fix and how it was found. An engineering memory: a problem solved once stays solved.",
+     "heading": "PANEL 2 · IT REMEMBERS EVERY FIX",
+     "images": [
+      {
+       "alt": "Stippled drawing of a face staring up at a sky full of floating eyes above a city of blocks",
+       "caption": null,
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/21b565d7d3106088e184f2907f63e5ff5b5bf49d-736x1313.jpg"
+      }
+     ],
+     "items": [],
+     "key": "errors",
+     "links": []
+    },
+    {
+     "_key": "s4-errors-list",
+     "_type": "pageSection",
+     "body": "…and 129 more. Debugging becomes a lookup.",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "array-reset-defeats-bram-inference"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "combinational-divider-on-critical-path-collapses-fmax"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "behavioral-mem-model-uninitialized-shared-state-hangs"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "c37-118-2-2024-format-word-bits-3-1-swapped"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "c37-118-2-2024-freq-float-sends-deviation-not-actual"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "label": "c37-118-2-2024-leap-byte-wrong-value"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "label": "altera-mf-altsyncram-ghdl-substitution"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "label": "baremetal-xpar-instance-name-and-sdt-dma-lookup"
+      }
+     ],
+     "key": "errors-list",
+     "links": []
+    },
+    {
+     "_key": "s5-anatomy",
+     "_type": "pageSection",
+     "body": "[gray: ---  # frontmatter, projects/*.md]\n[magenta: satellite]:  [cyan: code repo URL]\n[magenta: commit]:     [cyan: exact SHA it was written against]\n[magenta: maturity]:   Prototype\n[magenta: status]:     paused | active\n[magenta: tools]:      [...]\n[magenta: metrics]:\n  - value: ...\n    [green: provenance]: simulated | synthesized | measured\n[gray: ---]",
+     "heading": "PANEL 3 · ANATOMY OF A PROJECT RECORD",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "note",
+       "value": "shape as described in EXPLAINER.md"
+      }
+     ],
+     "key": "anatomy",
+     "links": []
+    },
+    {
+     "_key": "s6-principles",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#FF00FF",
+       "detail": "The hub doesn't just say \"3 scenarios passing\". It says how that was established: where a number came from is a schema field.",
+       "label": "PROVENANCE > OPINION"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00E5FF",
+       "detail": "Each record names its code repo and the exact commit, so knowledge and code can be diffed instead of silently drifting apart.",
+       "label": "PINNED TO A COMMIT"
+      }
+     ],
+     "key": "principles",
+     "links": []
+    },
+    {
+     "_key": "s7-decisions",
+     "_type": "pageSection",
+     "heading": "THE DECISIONS",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "ADR-001",
+       "value": "Vault structure"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "ADR-002",
+       "value": "PS / PL crypto boundary"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "ADR-003",
+       "value": "Agents directory consolidation"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "ADR-005",
+       "value": "Cloud offload of submodule storage"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "ADR-006",
+       "value": "Full reproducible cloud mirror"
+      }
+     ],
+     "key": "decisions",
+     "links": []
+    },
+    {
+     "_key": "s8-rebuild",
+     "_type": "pageSection",
+     "body": "RESUME-ON-NEW-DEVICE.md and bootstrap.sh bring the vault, retrieval engine, tools and multi-GB corpus back on an empty computer: about 30 minutes hands-on plus an unattended download.",
+     "heading": "PANEL 4 · REBUILD FROM NOTHING",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "note",
+       "value": "ADR-006: restore data, don't regenerate it."
+      }
+     ],
+     "key": "rebuild",
+     "links": []
+    },
+    {
+     "_key": "s10-links",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "INDEX",
+       "value": "sb-index-db · sb-index-corpus-01"
+      }
+     ],
+     "key": "links",
+     "links": []
+    }
+   ],
+   "seoDescription": "The second brain algorithm: a Whistleblower Lab project case file.",
+   "slug": "secondbrain",
+   "stage": "SPEC",
+   "summary": "The lab's engineering memory: one hub that records every project's status, every reusable module, every bug fix and every architecture decision, each pinned to the exact commit of the code it describes.",
+   "tags": "SPEC IN PROGRESS",
+   "title": "SECOND BRAIN ALGORITHM"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-bitstream-llm",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "project",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "cardImage": {
+    "alt": "BITSTREAM LLM",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/c6dcfad0b25a494b701d60769d5329ade248dae2-735x986.jpg"
+   },
+   "caseFile": "pending",
+   "code": "PRJ_08",
+   "featured": false,
+   "listed": true,
+   "order": 8,
+   "sections": null,
+   "slug": "bitstream-llm",
+   "stage": "SPEC",
+   "summary": "[ Send me a paragraph on the bitstream LLM and it goes here verbatim. ]",
+   "tags": "SPEC IN PROGRESS",
+   "title": "BITSTREAM LLM"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-swarm",
+   "_rev": "wi4S2bIz0dHA9v7A4XKqUz",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:57:03Z",
+   "cardImage": {
+    "alt": "DRONE CONTROL",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/e3d5ef5be1367bd67c4731d55109be46bfa2994a-536x389.jpg"
+   },
+   "caseFile": "live",
+   "code": "PRJ_09",
+   "design": "swarm",
+   "featured": false,
+   "listed": true,
+   "order": 9,
+   "sections": [
+    {
+     "_key": "s0-header",
+     "_type": "pageSection",
+     "body": "on the flight of many machines, and how they keep from striking one another",
+     "heading": "Codex of the Swarm",
+     "images": [
+      {
+       "alt": "Leonardo's aerial screw",
+       "caption": "Fig. A — the aerial screw. One rotor lifts one machine; this codex concerns many.",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/e3d5ef5be1367bd67c4731d55109be46bfa2994a-536x389.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "mirror",
+       "value": "nessuna macchina vola sola"
+      }
+     ],
+     "key": "header",
+     "kicker": "FOLIO IX · PRJ_09",
+     "links": []
+    },
+    {
+     "_key": "s1-proem",
+     "_type": "pageSection",
+     "body": "A ROS 2 and PX4 SITL multi-drone swarm package. It spans single-drone offboard control through to decentralised formation flight, area-coverage missions, collision avoidance and leader-failure reassignment, all driven from a single YAML config and one ros2 launch invocation. It speaks to PX4 through uXRCE-DDS and px4_msgs, not MAVROS.",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "nights of fault injection",
+       "value": "98"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "launch logs re-parsed",
+       "value": "4,855"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "runs that completed",
+       "value": "2,852"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "tests pass · 6 need ROS 2",
+       "value": "68 / 74"
+      }
+     ],
+     "key": "proem",
+     "kicker": "Every result below is tested in Gazebo Harmonic 8.11.0 with PX4 SITL.",
+     "links": []
+    },
+    {
+     "_key": "s2-formation",
+     "_type": "pageSection",
+     "body": "Three machines rise in a triangle: one leader at the origin, two followers set three paces behind and three to either side. The leader walks its path fifteen metres out and back at five metres' height; the followers keep station in its frame.\n\nShould the leader fall silent, each follower names the lowest-numbered peer still speaking. Every drone reaches the same answer from its own view, and no council is needed.",
+     "heading": "Of Formation and Order",
+     "images": [],
+     "items": [],
+     "key": "formation",
+     "kicker": "LIBER I",
+     "links": []
+    },
+    {
+     "_key": "s3-formation-note",
+     "_type": "pageSection",
+     "body": "INIT → ARM_OFFBOARD → FLY → LAND → DONE. Arming waits for 25 ticks of stable OFFBOARD.",
+     "images": [],
+     "items": [],
+     "key": "formation-note",
+     "links": []
+    },
+    {
+     "_key": "s4-formation-figure",
+     "_type": "pageSection",
+     "body": "Fig. B — spawns from config/formation.yaml. Dashed rings mark MIN_DIST_SOFT, 1.5 m.",
+     "images": [],
+     "items": [],
+     "key": "formation-figure",
+     "links": []
+    },
+    {
+     "_key": "s5-missions",
+     "_type": "pageSection",
+     "body": "Right column: min_dist_seen, all with 0 violations.",
+     "heading": "Table of Missions Flown",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "Phase 7, three drones",
+       "label": "Leader / follower triangle",
+       "value": "≥ 1.50 m"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "polygon vertices around centroid",
+       "label": "Consensus rendezvous",
+       "value": "3.85 m"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "pentagon, N = 5",
+       "label": "Rendezvous, five drones",
+       "value": "2.36–2.56 m"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "20 × 20 m lawnmower sectors",
+       "label": "Area coverage",
+       "value": "2.85 m"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "detail": "orbit at 2.5 m radius",
+       "label": "Search & track",
+       "value": "4.09 m"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "detail": "leader driven through a held peer",
+       "label": "Forced collision",
+       "value": "2.13 m"
+      }
+     ],
+     "key": "missions",
+     "links": []
+    },
+    {
+     "_key": "s6-plate",
+     "_type": "pageSection",
+     "images": [
+      {
+       "alt": "Ink drawing of a swarm of craft descending over a lone figure",
+       "caption": "Plate I — many craft, one sky. The question of Liber II is what happens when their messages arrive late.",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/8bf345c4ccee1f004ade86439a67d3dfd042bded-736x958.jpg"
+      }
+     ],
+     "items": [],
+     "key": "plate",
+     "links": []
+    },
+    {
+     "_key": "s7-collisions",
+     "_type": "pageSection",
+     "body": "Three layers keep the machines apart: a clamp holding each setpoint 2.5 m from any peer, a quadratic repulsive velocity up to 4 m/s inside 1.5 m, and a full halt below 0.6 m. Across 98 nights, from 18 May to 24 August 2026, ten fault scenarios were injected and every surviving log re-parsed.",
+     "heading": "Of Near Collisions",
+     "images": [],
+     "items": [],
+     "key": "collisions",
+     "kicker": "LIBER II",
+     "links": []
+    },
+    {
+     "_key": "s8-fig-separation",
+     "_type": "pageSection",
+     "heading": "Fig. C — Minimum Separation by Scenario",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "baseline",
+       "value": "0.74"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "cpu_2",
+       "value": "1.52"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "cpu_4",
+       "value": "0.56"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "dds_delay_200",
+       "value": "1.20"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "dds_delay_50",
+       "value": "0.35"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "label": "dds_loss_15",
+       "value": "1.45"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "label": "dds_loss_5",
+       "value": "0.22"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "label": "kill_follower",
+       "value": "0.76"
+      },
+      {
+       "_key": "r8",
+       "_type": "keyValue",
+       "label": "kill_leader",
+       "value": "0.91"
+      },
+      {
+       "_key": "r9",
+       "_type": "keyValue",
+       "label": "perception_stale",
+       "value": "1.18"
+      }
+     ],
+     "key": "fig-separation",
+     "kicker": "metres · 0 to 3",
+     "links": []
+    },
+    {
+     "_key": "s11-held",
+     "_type": "pageSection",
+     "body": "Under CPU stress at two cores, 441 runs recorded 0 violations with a minimum separation of 1.52 m. Leader and follower kills recovered through decentralised reassignment.",
+     "heading": "Fault Tolerance",
+     "images": [],
+     "items": [],
+     "key": "held",
+     "links": []
+    },
+    {
+     "_key": "s12-perception",
+     "_type": "pageSection",
+     "heading": "Of Sight and Maps",
+     "images": [
+      {
+       "alt": "Leonardo's ornithopter",
+       "caption": "Fig. E — the ornithopter, a machine that had to see where it flew.",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/ace25b3241be57b92f54ed328f1fe86e00c330ef-395x275.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "Camera.",
+       "value": "x500_mono_cam → sensor_msgs/Image, 1280×960 rgb8 at ~25 fps."
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "Red marker.",
+       "value": "HSV blob detection steers the vtrack mission; peers share detections."
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "Depth.",
+       "value": "32FC1 depth alarms when an obstacle is closer than 3 m."
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "Frontiers.",
+       "value": "Greedy auction assigns each drone its nearest unclaimed frontier."
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "RTAB-Map SLAM.",
+       "value": "SLAM pipeline built and tested in simulation."
+      }
+     ],
+     "key": "perception",
+     "kicker": "LIBER III",
+     "links": []
+    },
+    {
+     "_key": "s13-colophon",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "Instruments",
+       "value": "Ubuntu 24.04 · ROS 2 Jazzy · Gazebo Harmonic 8.11.0 · PX4 main · uXRCE-DDS 3.0.1"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "The Manuscript",
+       "value": "PROJECT_EVIDENCE/ holds the raw logs and the claims matrix."
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "Next",
+       "value": "Real-hardware flight on the lab boards."
+      }
+     ],
+     "key": "colophon",
+     "links": []
+    }
+   ],
+   "seoDescription": "Drone control in fabric: IMU fusion, a fixed-point rate loop and PWM generation with deterministic latency from sample to actuator.",
+   "slug": "swarm",
+   "stage": "SPEC",
+   "summary": "Attitude control in fabric instead of firmware: IMU fusion, a fixed-point rate loop and PWM generation with deterministic latency from sample to actuator. The argument for hardware here is jitter, not throughput.",
+   "tags": "RTL · CONTROL · SENSOR FUSION",
+   "title": "DRONE CONTROL"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-hft",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "cardImage": {
+    "alt": "HFT FPGA ALGORITHMS",
+    "caption": null,
+    "url": "https://cdn.sanity.io/images/7h6avsoz/production/7b87f92ee8f735e4b1733ae15a5b45e6337a5e05-736x736.jpg"
+   },
+   "caseFile": "live",
+   "code": "PRJ_10",
+   "design": "hft",
+   "featured": false,
+   "listed": true,
+   "order": 10,
+   "sections": [
+    {
+     "_key": "s0-ticker",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "ITCH",
+       "value": "ADD BUY @100000"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#FF1744",
+       "label": "ITCH",
+       "value": "ADD SELL @100010"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "label": "BBO",
+       "value": "SPREAD 10"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "STRAT",
+       "value": "BUY 100 @100001"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "RISK",
+       "value": "PASS"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "accent": "#FFFFFF",
+       "label": "OUCH",
+       "value": "4F 42 00 01 86 A1 00 00 00 64 00 00 00 01 0D 0A"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "label": "LAT",
+       "value": "78 CYC"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "PARSE",
+       "value": "6 CYC · 12×"
+      },
+      {
+       "_key": "r8",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "label": "WNS",
+       "value": "+1.828 ns"
+      },
+      {
+       "_key": "r10",
+       "_type": "keyValue",
+       "accent": "#FFFFFF",
+       "label": "AAPL",
+       "value": "400 PKTS · 0 GAPS"
+      },
+      {
+       "_key": "r11",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "FILL",
+       "value": "NET POS +100"
+      }
+     ],
+     "key": "ticker",
+     "links": []
+    },
+    {
+     "_key": "s1-header",
+     "_type": "pageSection",
+     "body": "When an exchange sends a price update, whoever answers first gets the trade. This pipeline makes the whole decision in an FPGA: an ITCH market message comes in one side and a finished OUCH order leaves the other, a fixed handful of clock cycles later. PS is control-plane only.",
+     "heading": "TICK → TRADE",
+     "images": [
+      {
+       "alt": "Monopoly's Rich Uncle Pennybags holding an EAT THE RICH sign",
+       "caption": "// the market maker earns the spread. The fastest one eats first.",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/b6c77be96b62540e5bfd23993773ba381bdf6801-736x413.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "CYC TICK-TO-TRADE",
+       "value": "78"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "CYC OF COMPUTE",
+       "value": "≈6"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "label": "DEMOS MEET TIMING",
+       "value": "12/13"
+      }
+     ],
+     "key": "header",
+     "kicker": "PRJ_10 · CASE FILE · ZCU106",
+     "links": []
+    },
+    {
+     "_key": "s2-tagline",
+     "_type": "pageSection",
+     "heading": "A 100%-FABRIC HFT PIPELINE",
+     "images": [],
+     "items": [],
+     "key": "tagline",
+     "links": []
+    },
+    {
+     "_key": "s3-pipeline",
+     "_type": "pageSection",
+     "body": "every block bit-exact vs a Python golden model, then mutation-tested so a broken design is proven to fail · GHDL 4.1.0 + Vivado xsim 2025.1",
+     "heading": "THE PIPELINE",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "fields out of raw ITCH",
+       "label": "itch_parser",
+       "value": "GHDL + xsim · bit-exact"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "clean internal events",
+       "label": "event_normalizer",
+       "value": "218 records"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "best bid and offer",
+       "label": "bbo_book",
+       "value": "413 records"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "market-maker quote",
+       "label": "strategy_mm",
+       "value": "18 records"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "accent": "#FF1744",
+       "detail": "hardware limit interlock",
+       "label": "risk_gate",
+       "value": "42 cycles"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "detail": "OUCH byte frame",
+       "label": "ouch_encoder",
+       "value": "8 frames"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "detail": "in-fabric stopwatch",
+       "label": "latency_ts",
+       "value": "9 fires"
+      }
+     ],
+     "key": "pipeline",
+     "kicker": "01",
+     "links": []
+    },
+    {
+     "_key": "s4-latency",
+     "_type": "pageSection",
+     "body": "The parallel parser takes 8 bytes a cycle, the width of a 10G AXIS bus, and decodes every field of every message type in one cycle by speculating. Smaller, faster, and 12× lower latency. It assumes a 64-bit ingress from a 10G or 25G MAC.",
+     "heading": "WHERE THE CYCLES GO",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "value": "Timed replay with LOBSTER-derived gaps: wire-to-trade median 13 / p99 96 cyc, ≈43 / 320 ns at 300 MHz."
+      }
+     ],
+     "key": "latency",
+     "kicker": "02",
+     "links": []
+    },
+    {
+     "_key": "s5-latency-split",
+     "_type": "pageSection",
+     "heading": "FIG 1 · 78-CYCLE DECOMPOSITION",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "~72 · 36 BYTES × 2 CYC INGEST",
+       "value": "72"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "compute ≈6 ▸",
+       "value": "6"
+      }
+     ],
+     "key": "latency-split",
+     "kicker": "serial ingest",
+     "links": []
+    },
+    {
+     "_key": "s6-latency-parse",
+     "_type": "pageSection",
+     "heading": "FIG 2 · PARSE LATENCY",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "72",
+       "label": "itch_parser",
+       "value": "72"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "detail": "6 · 12×",
+       "label": "itch_parser_par",
+       "value": "6"
+      }
+     ],
+     "key": "latency-parse",
+     "kicker": "serial vs parallel · cycles",
+     "links": []
+    },
+    {
+     "_key": "s7-latency-table",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "serial",
+       "value": "1 B / 2 cyc | 72 cyc | ~572 MHz | 179 | 536"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "parallel",
+       "value": "8 B / cyc | 6 cyc | ~1168 MHz | 17 | 167"
+      }
+     ],
+     "key": "latency-table",
+     "kicker": "PARSER | INGEST | LATENCY | FMAX (SYN) | LUT | FF",
+     "links": []
+    },
+    {
+     "_key": "s8-timing",
+     "_type": "pageSection",
+     "heading": "TIMING CLOSURE",
+     "images": [],
+     "items": [],
+     "key": "timing",
+     "kicker": "03",
+     "links": []
+    },
+    {
+     "_key": "s9-timing-wns",
+     "_type": "pageSection",
+     "heading": "FIG 3 · WNS PER DEMO · xczu7ev-ffvc1156-2-e · VIVADO 2025.1",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "bbo_book",
+       "value": "1.972"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "bbo_book_impl_2p0",
+       "value": "0.05"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "event_normalizer",
+       "value": "1.725"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "hft_tick_to_trade_top",
+       "value": "1.828"
+      },
+      {
+       "_key": "r5",
+       "_type": "keyValue",
+       "label": "hft_tick_to_trade_top_impl_3p0",
+       "value": "0.315"
+      },
+      {
+       "_key": "r6",
+       "_type": "keyValue",
+       "label": "itch_parser",
+       "value": "2.251"
+      },
+      {
+       "_key": "r7",
+       "_type": "keyValue",
+       "label": "itch_parser_impl_2p0",
+       "value": "0.302"
+      },
+      {
+       "_key": "r8",
+       "_type": "keyValue",
+       "label": "latency_ts",
+       "value": "3.28"
+      },
+      {
+       "_key": "r9",
+       "_type": "keyValue",
+       "label": "ouch_encoder",
+       "value": "3.287"
+      },
+      {
+       "_key": "r10",
+       "_type": "keyValue",
+       "label": "risk_gate",
+       "value": "2.065"
+      },
+      {
+       "_key": "r11",
+       "_type": "keyValue",
+       "label": "selftest",
+       "value": "0.597"
+      },
+      {
+       "_key": "r12",
+       "_type": "keyValue",
+       "label": "strategy_mm",
+       "value": "1.725"
+      }
+     ],
+     "key": "timing-wns",
+     "kicker": "ns · −0.5 to 3.5",
+     "links": []
+    },
+    {
+     "_key": "s10-timing-cards",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "detail": "Routed. WNS +0.315 ns, TNS 0. 751 LUT, 688 FF, 0 BRAM, 0 DSP.",
+       "label": "TOP_IMPL_3P0",
+       "value": "● MET"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "detail": "WNS +1.828 ns post-synthesis. 688 FF, no BRAM or DSP.",
+       "label": "HFT_TICK_TO_TRADE_TOP",
+       "value": "● BASE"
+      }
+     ],
+     "key": "timing-cards",
+     "links": []
+    },
+    {
+     "_key": "s11-trade",
+     "_type": "pageSection",
+     "heading": "ONE TRADE, END TO END",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "label": "BOOK · BID",
+       "value": "100000"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#FF1744",
+       "label": "BOOK · OFFER",
+       "value": "100010"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "label": "SPREAD",
+       "value": "10"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "INTENT",
+       "value": "BUY 100 @ 100001"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "detail": "highlight",
+       "label": "RISK",
+       "value": "PASS"
+      }
+     ],
+     "key": "trade",
+     "kicker": "04",
+     "links": []
+    },
+    {
+     "_key": "s12-trade-frame",
+     "_type": "pageSection",
+     "heading": "OUCH-LITE FRAME · 16 BYTES · BIT-EXACT",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "detail": "'O' 'B'",
+       "label": "4F 42"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "detail": "price 100001",
+       "label": "00 01 86 A1"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#FFFFFF",
+       "detail": "qty 100",
+       "label": "00 00 00 64"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "accent": "#A0A0A0",
+       "label": "00 00 00 01"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "accent": "#FF1744",
+       "detail": "CR LF",
+       "label": "0D 0A"
+      }
+     ],
+     "key": "trade-frame",
+     "links": []
+    },
+    {
+     "_key": "s13-trade-cards",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "detail": "400 real AAPL packets, 0 gaps, 199 OUCH out, BBO bit-exact vs golden. GHDL and xsim.",
+       "label": "MOLDUDP64 INGRESS"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "accent": "#00BFFF",
+       "detail": "SYN / SYN-ACK / ACK, then the order leaves as a TCP data segment, seq 1001, PSH|ACK. Payload bit-exact.",
+       "label": "SOUPBINTCP OVER TOE"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "accent": "#00FF7F",
+       "detail": "The exchange sends a fill back over the same session; fill_rx decodes it. net_position = +100.",
+       "label": "CLOSED LOOP"
+      }
+     ],
+     "key": "trade-cards",
+     "links": []
+    },
+    {
+     "_key": "s14-payoff",
+     "_type": "pageSection",
+     "body": "Order out, fill in, inventory updated, all over one established TCP session. The loop is tested end to end in simulation: market data, decision, SoupBinTCP egress through the TOE, execution report back through fill_rx.",
+     "heading": "THE PAYOFF",
+     "images": [
+      {
+       "alt": "Cartoon man in sunglasses hugging stacks of cash",
+       "caption": "// net_position = +100",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/7b87f92ee8f735e4b1733ae15a5b45e6337a5e05-736x736.jpg"
+      }
+     ],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "value": "Tested end to end in simulation."
+      }
+     ],
+     "key": "payoff",
+     "links": []
+    },
+    {
+     "_key": "s15-risk",
+     "_type": "pageSection",
+     "body": "risk_gate is a hardware interlock. An order that breaks position or size limits is blocked in the circuit, not logged by software downstream.",
+     "heading": "05 RISK CONTROL",
+     "images": [
+      {
+       "alt": "Monopoly man with empty hands above the word BROKE?",
+       "caption": "// what the risk gate exists to prevent",
+       "url": "https://cdn.sanity.io/images/7h6avsoz/production/1af4def9701d9e917aea804662b7efb401fb0573-250x250.jpg"
+      }
+     ],
+     "key": "risk",
+     "links": []
+    },
+    {
+     "_key": "s16-artefacts",
+     "_type": "pageSection",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "· feat/parallel-top · private",
+       "label": "REPO ▸ ",
+       "value": "Upaasak/hft-tick-to-trade"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "value": "source commit ba48246b"
+      }
+     ],
+     "key": "artefacts",
+     "links": []
+    }
+   ],
+   "seoDescription": "Tick-to-trade in FPGA fabric: market-data feed parsing on the wire, an in-fabric order book and a decision path measured in nanoseconds.",
+   "slug": "hft",
+   "stage": "SPEC",
+   "summary": "Tick-to-trade in hardware: market-data feed parsing on the wire, an order book maintained in fabric and a decision path measured in nanoseconds. Every stage has to justify the cycle it costs.",
+   "tags": "RTL · LOW LATENCY · FEED PARSING",
+   "title": "HFT FPGA ALGORITHMS"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "project-ipdft",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "project",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "cardImage": null,
+   "caseFile": "live",
+   "code": "PRJ_11",
+   "design": "ipdft",
+   "featured": false,
+   "listed": false,
+   "order": 11,
+   "sections": [
+    {
+     "_key": "s0-header",
+     "_type": "pageSection",
+     "body": "A six-channel interpolated-DFT front end for grid instrumentation. Each channel windows its input, runs a sliding DFT bin, extracts magnitude and phase with a CORDIC, and differentiates frequency to get ROCOF. One clock domain, fixed point throughout, no vendor IP.\n\nIt brings a PMU-grade front end into the lab's own fabric, with a fixed-point error budget designed and checked end to end.",
+     "heading": "POWER SYSTEM PROTOCOLS",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "TOP MODULE",
+       "value": "ipdft_channel_top"
+      }
+     ],
+     "key": "header",
+     "kicker": "▚▚ PRJ_06 · CASE FILE ▞▞",
+     "links": []
+    },
+    {
+     "_key": "s1-build-status",
+     "_type": "pageSection",
+     "body": "IN VERIFICATION",
+     "heading": "BUILD.STATUS",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "TARGET",
+       "value": "XCZU7EV · ZCU106"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "LANGUAGE",
+       "value": "VERILOG-2005"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "CHANNELS",
+       "value": "6"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "label": "FMAX",
+       "value": "148 MHz"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "label": "WNS",
+       "value": "+0.62 ns"
+      }
+     ],
+     "key": "build-status",
+     "links": []
+    },
+    {
+     "_key": "s2-schematic",
+     "_type": "pageSection",
+     "heading": "FIG 1 ── ipdft_channel_top · RTL ELABORATED",
+     "images": [],
+     "items": [],
+     "key": "schematic",
+     "kicker": "6 CHANNELS · CORDIC MAG/PHASE · ROCOF",
+     "links": []
+    },
+    {
+     "_key": "s3-datapath",
+     "_type": "pageSection",
+     "heading": "DATAPATH",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "Hann coefficients in a single BRAM, shared across channels by time multiplexing. Q1.15 in, Q2.30 out, truncation error bounded at 2⁻¹⁴.",
+       "label": "STAGE 1",
+       "value": "WINDOW"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "Recursive bin update with leakage damping, five bins per channel. Guard bits sized from the worst-case input rather than from optimism.",
+       "label": "STAGE 2",
+       "value": "SLIDING DFT BIN"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "16-iteration vectoring CORDIC, one shared engine, arctan table in ROM. Gain compensated at the output, not per iteration.",
+       "label": "STAGE 3",
+       "value": "CORDIC MAG / PHASE"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "Three-point interpolation over neighbouring bins to recover off-bin frequency, then a differentiator for ROCOF with a configurable window.",
+       "label": "STAGE 4",
+       "value": "IPDFT CORRECTION"
+      }
+     ],
+     "key": "datapath",
+     "kicker": "01",
+     "links": []
+    },
+    {
+     "_key": "s4-verification",
+     "_type": "pageSection",
+     "heading": "VERIFICATION",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "detail": "PASS",
+       "label": "Directed sine sweep, 45–65 Hz",
+       "value": "cocotb"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "detail": "PASS",
+       "label": "Off-bin frequency, 0.01 Hz steps",
+       "value": "cocotb"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "detail": "PASS",
+       "label": "Harmonic + noise, constrained random",
+       "value": "SV / UVM"
+      },
+      {
+       "_key": "r3",
+       "_type": "keyValue",
+       "detail": "PASS",
+       "label": "Saturation and overflow assertions",
+       "value": "SVA"
+      },
+      {
+       "_key": "r4",
+       "_type": "keyValue",
+       "detail": "TESTED",
+       "label": "ROCOF step response vs. golden model",
+       "value": "python"
+      }
+     ],
+     "key": "verification",
+     "kicker": "02",
+     "links": []
+    },
+    {
+     "_key": "s5-coverage",
+     "_type": "pageSection",
+     "heading": "COVERAGE",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "STATEMENT",
+       "value": "99.1 %"
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "BRANCH",
+       "value": "97.4 %"
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "FUNCTIONAL",
+       "value": "96.4 %"
+      }
+     ],
+     "key": "coverage",
+     "links": []
+    },
+    {
+     "_key": "s7-remaining",
+     "_type": "pageSection",
+     "heading": "NEXT STEPS",
+     "images": [],
+     "items": [
+      {
+       "_key": "r0",
+       "_type": "keyValue",
+       "label": "Tune the ROCOF differentiator window and re-run the suite."
+      },
+      {
+       "_key": "r1",
+       "_type": "keyValue",
+       "label": "Add a channel-to-channel isolation testbench."
+      },
+      {
+       "_key": "r2",
+       "_type": "keyValue",
+       "label": "Bench capture against a signal generator."
+      }
+     ],
+     "key": "remaining",
+     "links": []
+    },
+    {
+     "_key": "s8-artefacts",
+     "_type": "pageSection",
+     "body": "Reports, seeds and constraint files ship with the repository. Ask if you want the raw waveforms.",
+     "heading": "ARTEFACTS",
+     "images": [],
+     "items": [],
+     "key": "artefacts",
+     "links": []
+    }
+   ],
+   "seoDescription": "ipdft_channel_top: an interpolated-DFT channel with CORDIC magnitude and phase, verified and timing-closed at 148 MHz.",
+   "slug": "ipdft",
+   "stage": "IN VERIFICATION",
+   "summary": "Interpolated-DFT channel with CORDIC magnitude and phase. Closes timing at 148 MHz.",
+   "tags": "RTL · DSP · ZCU106",
+   "title": "ipdft_channel_top"
+  }
+ ],
+ "publications": [
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "pub-1",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "publication",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "category": "report",
+   "date": "2026-08-01",
+   "kind": "TECH REPORT · PDF",
+   "pdfUrl": null,
+   "title": "ipdft_channel_top — verification report, revision C",
+   "url": "project-ipdft.html"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "pub-2",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "publication",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "category": "report",
+   "date": "2026-07-01",
+   "kind": "NOTE · PDF",
+   "pdfUrl": null,
+   "title": "Fixed-point error budget for a sliding-DFT front end",
+   "url": "project-ipdft.html"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "pub-3",
+   "_rev": "RxcxigbY2pUeqtVOprN1RO",
+   "_type": "publication",
+   "_updatedAt": "2026-11-14T22:34:43Z",
+   "category": "report",
+   "date": "2026-06-01",
+   "kind": "CURRICULUM",
+   "pdfUrl": null,
+   "title": "Intake curriculum: zero to signed-off block in one term"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "pub-4",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "publication",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "category": "report",
+   "date": "2026-05-01",
+   "kind": "CHECKLIST",
+   "pdfUrl": null,
+   "title": "Review checklist for RTL and testbench signoff, v2",
+   "url": "research.html"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "pub-5",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "publication",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "category": "paper",
+   "date": "2026-01-01",
+   "kind": "PAPER · RESEARCHGATE",
+   "pdfUrl": null,
+   "title": "Sub-Microsecond Deterministic Neural Network Acceleration for Real-Time Power System Protection Using FPGA Systolic Arrays",
+   "url": "https://www.researchgate.net/publication/413866718_Sub-Microsecond_Deterministic_Neural_Network_Acceleration_for_Real-Time_Power_System_Protection_Using_FPGA_Systolic_Arrays"
+  }
+ ],
+ "queue": [
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "queue-1",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "queueItem",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "description": "Register block generator plus a UVM agent that proves the generated map matches the spec.",
+   "order": 1,
+   "tag": "DV · 1 OWNER",
+   "title": "AXI4-LITE CSR"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "queue-2",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "queueItem",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "description": "Configurable-rate CIC with compensation FIR. Fixed-point error budget written before the RTL.",
+   "order": 2,
+   "tag": "RTL · 1 OWNER",
+   "title": "CIC DECIMATOR"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "queue-3",
+   "_rev": "vz4OSeTs5H7G2lpwEgrmUj",
+   "_type": "queueItem",
+   "_updatedAt": "2026-11-14T22:56:17Z",
+   "description": "Assertions and a lint pass that check every clock-domain crossing automatically.",
+   "order": 3,
+   "tag": "DV · 2 OWNERS",
+   "title": "CDC AUDIT KIT"
+  },
+  {
+   "_createdAt": "2026-10-12T18:10:06Z",
+   "_id": "queue-4",
+   "_rev": "IG4Z2d4uQTGJQB5lvrRW8w",
+   "_type": "queueItem",
+   "_updatedAt": "2026-10-12T18:10:06Z",
+   "description": "Small macro pushed through OpenLane to GDS, with the timing and DRC reports published as-is.",
+   "order": 4,
+   "tag": "PD · 1 OWNER",
+   "title": "SKY130 SRAM TILE"
+  }
+ ],
+ "settings": {
+  "_createdAt": "2026-10-12T18:10:06Z",
+  "_id": "siteSettings",
+  "_rev": "wi4S2bIz0dHA9v7A4XMFMT",
+  "_type": "siteSettings",
+  "_updatedAt": "2026-11-14T23:27:29Z",
+  "email": "whistleblowerlabs@gmail.com",
+  "footerBlurb": "Student-run ASIC / FPGA hardware verification lab.",
+  "hours": "Wed 18:00 — open bench",
+  "intakeOpen": false,
+  "labName": "WHISTLEBLOWER",
+  "location": "[ BUILDING · ROOM ]",
+  "statusNote": "ASIC / FPGA verification, from spec to signoff.",
+  "statusPanel": [
+   {
+    "_key": "k0",
+    "label": "FOUNDED",
+    "value": "2026"
+   },
+   {
+    "_key": "k1",
+    "label": "MEMBERS",
+    "value": "5 ACTIVE"
+   },
+   {
+    "_key": "k2",
+    "label": "TARGETS",
+    "value": "ZCU106 · ZEDBOARD · CUSTOM 17EV"
+   },
+   {
+    "_key": "k3",
+    "label": "LANGUAGES",
+    "value": "SV · VHDL · PYTHON"
+   },
+   {
+    "_key": "k4",
+    "label": "BENCHES",
+    "value": "2 · SHARED"
+   }
+  ],
+  "tagline": "ASIC · FPGA · DV",
+  "tracks": [
+   {
+    "_key": "k0",
+    "detail": "Testbenches, coverage closure, assertions. UVM where it earns its keep, cocotb where it doesn't. Every block ships with a signed-off report.",
+    "label": "TRACK A",
+    "value": "VERIFY"
+   },
+   {
+    "_key": "k1",
+    "detail": "RTL for instrumentation and DSP — filters, transforms, CORDIC, control. Synthesised, placed, timed on hardware we can actually put a probe on.",
+    "label": "TRACK B",
+    "value": "BUILD"
+   },
+   {
+    "_key": "k2",
+    "detail": "Licences, boards and flows are expensive. Ours are pooled, documented and open to any member — plus the notes that make them usable.",
+    "label": "TRACK C",
+    "value": "SHARE"
+   }
+  ]
+ }
+}

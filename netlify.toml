@@ -1,11 +1,11 @@
 # Netlify deploy settings (read automatically when the repo is connected).
-# Only the website files are copied into _site/ and published; studio/, dev/, docs/ and
+# Only website/ is copied into _site/ and published; studio/, incoming/, tools/, dev/, docs/ and
 # README stay private in the repo. No install step and no secrets are needed.
 
 [build]
   base    = ""
   publish = "_site"
-  command = "rm -rf _site && mkdir _site && cp -r *.html cms.js support.js assets content _site/"
+  command = "rm -rf _site && cp -r website _site"
 
 [[headers]]
   for = "/*"

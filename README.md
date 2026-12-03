@@ -15,25 +15,24 @@ For editors: see [docs/EDITING.md](docs/EDITING.md). History of changes: [docs/C
 
 ## Repository layout
 
-```
-/                    the website (Netlify copies these files to _site/ and publishes that)
-├─ *.html            one file per page (home = index.html, case files = project-*.html)
-├─ cms.js            loads content from Sanity (falls back to content/snapshot.json)
-├─ support.js        design runtime that renders the pages (generated; do not edit)
-├─ assets/           brand marks, project card images, case-file images
-├─ content/          snapshot.json: offline copy of all CMS content
-├─ studio/           Sanity Studio (dashboard) source            ┐
-├─ docs/             EDITING.md (for editors), CHANGELOG.md       │ not published
-├─ dev/              screenshots, audits, review pages, scripts   │ (not copied by
-└─ README.md                                                      ┘  the build)
-netlify.toml         Netlify build + headers settings
-```
+| Folder | What it holds | Published? |
+|---|---|---|
+| `website/` | The live site: pages, `cms.js`, `support.js`, `assets/`, `content/snapshot.json` | **Yes, only this** |
+| `incoming/` | New design exports and updates waiting to be merged, one dated folder each | No |
+| `studio/` | Sanity Studio source, scripts and seed data | No |
+| `tools/` | Import, check and verification scripts | No |
+| `docs/` | EDITING, WORKFLOW, CHANGELOG | No |
+| `dev/` | History: screenshots, audits, old captures | No |
+
+`netlify.toml` copies `website/` to `_site/` (Netlify). `wrangler.jsonc` points the old Cloudflare host at `website/`.
+
+**New updates go in `incoming/` first.** See [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Branches and versions
 
 - **`main`** is the live site: every push deploys on Netlify in about a minute.
 - **`preview`** holds work that is backed up on GitHub but not live yet. Going live = merge it into `main`.
-- **Tags** (`v0-original`, `v1-cms`, `v2-polish`, …) mark each finished round; see the changelog.
+- **Tags** are `vMAJOR.MINOR.PATCH` (see docs/WORKFLOW.md); older tags such as `v1-cms` keep their names.
 
 ### Rolling back
 
@@ -53,7 +52,7 @@ git push origin main
                  ▼
             Sanity content lake ──(public, read-only CDN API)──┐
                                                                ▼
- GitHub main ──► Netlify (static files, _site/) ────► browser: page + cms.js ──► renders content
+ GitHub main ──► Netlify (website/ → _site/) ────► browser: page + cms.js ──► renders content
                                                                ▲
                                     content/snapshot.json ─────┘ (fallback if Sanity is unreachable)
 ```
@@ -62,10 +61,10 @@ git push origin main
   edit). Each page's layout and styling live in its HTML; the text, lists and images come from the CMS
   through `{{ }}`, `<sc-for>` and `<sc-if>` bindings filled by the page's `DCLogic` script.
 - **`cms.js`** runs one GROQ query for all published content, caches it for the browser session
-  (60 s), and falls back to `content/snapshot.json` if Sanity doesn't answer within 6 s. Pages show an
+  (60 s), and falls back to `website/content/snapshot.json` if Sanity doesn't answer within 6 s. Pages show an
   on-brand loading line, and an error line with a retry link if both sources fail.
 - **`studio/`** is the Sanity Studio (dashboard) source: schemas, sidebar structure, and scripts.
-  `.assetsignore` keeps it (and these docs) off the public website.
+  Only `website/` is published.
 
 ## Security
 
@@ -104,18 +103,18 @@ npx sanity login       # first time on a machine
 |---|---|
 | Run the dashboard locally | `npm run dev` → http://localhost:3333 |
 | Deploy dashboard changes (schemas, sidebar) | `npm run deploy` |
-| Refresh the fallback snapshot | `npm run snapshot`, then commit and push `content/snapshot.json` |
+| Refresh the fallback snapshot | `npm run snapshot`, then commit and push `website/content/snapshot.json` |
 | Re-run the original import (only creates missing documents) | `npm run migrate` |
-| Load a project page's content from `content/projects/<slug>.json` (skips pages already filled) | `npm run seed-projects` (`-- --force <slug>` to overwrite) |
+| Load a project page's content from `studio/seed/projects/<slug>.json` (skips pages already filled) | `npm run seed-projects` (`-- --force <slug>` to overwrite) |
 | Allow a new site address (e.g. custom domain) | `npx sanity cors add https://example.org --no-credentials` |
 | Invite an editor | sanity.io/manage → project → Members → Invite (role: Editor) |
 
-Preview the site locally: from the repo root run `npx http-server . -p 5500 -c-1` and open
+Preview the site locally: from the repo root run `npx http-server website -p 5500 -c-1` and open
 http://localhost:5500 (port 5500 is allowed in CORS).
 
 ### Deploying the website
 
-Push to `main`. Netlify runs the build in `netlify.toml` (it only copies the website files into
+Push to `main`. Netlify runs the build in `netlify.toml` (it only copies `website/` into
 `_site/`; no install, no secrets) and publishes in about a minute. Content changes in Sanity need
 **no** deploy; only code and design changes do.
 

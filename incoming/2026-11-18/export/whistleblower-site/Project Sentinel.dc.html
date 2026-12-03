@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Whistleblower Lab — SENTINEL</title>
+<link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #05070A; overflow-x: clip; }
+  * { box-sizing: border-box; }
+  a { color: #00D9FF; text-decoration: none; }
+  a:hover { color: #05070A; background: #00D9FF; }
+  ::selection { background: #FFB000; color: #05070A; }
+  @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  img { max-width: 100%; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+</style>
+</helmet>
+<div style="background: #0B1E36; color: #F2E6C4; font-family: 'IBM Plex Mono', ui-monospace, monospace; min-height: 100vh; overflow-x: hidden; position: relative;">
+
+  <div style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-size: 12px; letter-spacing: 0.12em;">
+    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
+      <a href="Home.dc.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
+      <span style="color: #77838E;">│</span>
+      <span>ASIC · FPGA · DV</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap;">
+      <a href="Home.dc.html" style="color: #7AAE91;">HOME</a>
+      <a href="Research.dc.html" style="color: #7AAE91;">RESEARCH</a>
+      <a href="Projects.dc.html" style="color: #D7E0E6;">PROJECTS</a>
+      <a href="People.dc.html" style="color: #7AAE91;">PEOPLE</a>
+      <a href="Publications.dc.html" style="color: #7AAE91;">PUBS</a>
+      <a href="News.dc.html" style="color: #7AAE91;">NEWS</a>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px 20px; flex-wrap: wrap; padding: 9px 28px; background: #10294A; border-bottom: 2px solid #2A5A8E; font-family: 'Silkscreen', monospace; font-size: 11px; letter-spacing: 0.08em;">
+    <div style="display: flex; gap: 10px 28px; flex-wrap: wrap;">
+      <span><span style="color: #FF5454;">1UP</span>&nbsp; DEFENCE</span>
+      <span><span style="color: #00D9FF;">2UP</span>&nbsp; ATTACK</span>
+      <span><span style="color: #FFB000;">STAGE</span>&nbsp; 02 / 05</span>
+    </div>
+    <span>STATUS <span style="color: #FFB000;">WORK IN PROGRESS</span></span>
+  </div>
+
+  <section data-screen-label="01 Title" style="max-width: 1520px; margin: 0 auto; padding: 36px 28px 0;">
+    <a href="Projects.dc.html" style="font-size: 12px; letter-spacing: 0.14em; color: #9FB6CF;">◂ ALL PROJECTS</a>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 44px; align-items: center; margin-top: 22px;">
+      <div style="display: grid; gap: 20px; align-content: start;">
+        <div style="font-family: 'Silkscreen', monospace; font-size: 12px; letter-spacing: 0.2em; color: #FFB000;">PRJ_02 · CASE FILE</div>
+        <h1 style="margin: 0; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: clamp(44px, 7vw, 96px); line-height: 0.95; letter-spacing: 0.02em; text-shadow: 4px 4px 0 #BB3426, 8px 8px 0 #05070A;">SENTINEL</h1>
+        <div style="font-size: 14px; letter-spacing: 0.14em; color: #9FB6CF; font-weight: 600;">AN AI-VERSUS-AI ARENA ON A HARDWARE DIGITAL TWIN</div>
+        <p style="margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.9; color: #D5DCE4;">SENTINEL is a game played by AIs. Several defence units and several attack units move through a digital twin of the real world. Each unit is driven by its own reinforcement-learning policy, so two people can each build an AI and find out whether theirs gets past the other's.</p>
+        <p style="margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.9; color: #9FB6CF;">To make the game honest, the twin has to be exact and fast. Prediction runs in FPGA hardware with fixed latency, and the simulation is spread across several FPGAs and GPUs.</p>
+        <div style="border: 2px solid #FF5454; background: #05070A; padding: 14px 16px; display: grid; gap: 6px; max-width: 62ch;">
+          <div style="font-family: 'Silkscreen', monospace; font-size: 11px; letter-spacing: 0.12em; color: #FF5454;">RULE 00 · ABSOLUTE</div>
+          <div style="font-size: 13.5px; line-height: 1.75;">The arena is a simulation. Any real-world effector stays human-on-the-loop: navigation can be autonomous; fire authority never is.</div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: center;">
+        <div style="border: 4px solid #F2E6C4; box-shadow: 8px 8px 0 #05070A; background: #2D68A3; width: 100%; max-width: 400px;">
+          <div style="display: flex; justify-content: space-between; padding: 6px 10px; background: #05070A; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.1em;"><span>WAVE 02</span><span style="color: #FFB000;">READY</span></div>
+          <img src="https://cdn.sanity.io/images/7h6avsoz/production/7063bb0c43b80d86d7a7de6ad3ebb3800de1a719-320x477.jpg?w=640&amp;auto=format" width="320" height="477" alt="SENTINEL, pixel interceptor clearing a wave" style="display: block; width: 100%; height: auto; image-rendering: pixelated;" />
+          <div style="padding: 8px 10px; background: #05070A; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.1em; text-align: center;"><span style="animation: blink 1s step-end infinite;">PRESS START</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="02 How it works" style="max-width: 1520px; margin: 0 auto; padding: 64px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <span style="color: #05070A; background: #FFB000; padding: 6px 9px; font-size: 9px; font-family: 'Silkscreen', monospace;">01</span>
+      <span style="font-size: 18px; font-weight: 600; letter-spacing: 0.18em;">FOUR LAYERS, BOTTOM UP</span>
+      <span style="flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #2A5A8E 0 8px, transparent 8px 14px);"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px;">
+      <div style="background: #10294A; border: 2px solid #FFB000; padding: 18px 16px; display: grid; gap: 10px; align-content: start;">
+        <div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em;"><span style="color: #FFB000;">L1 · PREDICT</span><span style="color: #39FF88;">CLEAR</span></div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">UKF + IMM cores</div>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">Unscented Kalman filters in FPGA fabric estimate where each unit is and predict where it will be next. An IMM bank switches between cruise and manoeuvre models.</p>
+      </div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 18px 16px; display: grid; gap: 10px; align-content: start;">
+        <div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em;"><span style="color: #FFB000;">L2 · LEARN</span><span style="color: #F2E6C4;">IN PROGRESS</span></div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">Diffusion transformer</div>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">A learned model that predicts many possible future trajectories, not just one, for targets that do not follow a physics model.</p>
+      </div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 18px 16px; display: grid; gap: 10px; align-content: start;">
+        <div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em;"><span style="color: #FFB000;">L3 · WORLD</span><span style="color: #F2E6C4;">IN PROGRESS</span></div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">Multi-FPGA + GPU digital twin</div>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">A full simulation of the arena split across several FPGAs and GPUs, so every unit is an exact twin of its real counterpart.</p>
+      </div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 18px 16px; display: grid; gap: 10px; align-content: start;">
+        <div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em;"><span style="color: #FFB000;">L4 · PLAY</span><span style="color: #F2E6C4;">IN PROGRESS</span></div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">RL arena</div>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">Multiple defence and attack units, each controlled by its own RL policy. Two players train opposing AIs and try to bypass each other.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="03 Prediction cores" style="max-width: 1520px; margin: 0 auto; padding: 64px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <span style="color: #05070A; background: #FFB000; padding: 6px 9px; font-size: 9px; font-family: 'Silkscreen', monospace;">02</span>
+      <span style="font-size: 18px; font-weight: 600; letter-spacing: 0.18em;">BUILT · UKF + IMM IN HARDWARE</span>
+      <span style="flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #2A5A8E 0 8px, transparent 8px 14px);"></span>
+    </div>
+    <p style="margin: 0 0 18px; max-width: 78ch; font-size: 13px; line-height: 1.85; color: #9FB6CF;">The prediction layer runs on dedicated hardware rather than behind an operating-system scheduler, so every prediction arrives on time, every time.</p>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; letter-spacing: 0.1em; color: #9FB6CF;">
+      <span style="font-family: 'Silkscreen', monospace; font-size: 10px; color: #FF5454; min-width: 120px;">CONVENTIONAL</span>
+      <span style="border: 1px dashed #627B9D; padding: 7px 10px;">CPU</span><span>▸</span><span style="border: 1px dashed #627B9D; padding: 7px 10px;">GPU</span><span>▸</span><span style="border: 1px dashed #627B9D; padding: 7px 10px;">AI</span><span>▸</span><span style="border: 1px dashed #627B9D; padding: 7px 10px;">DECISION</span><span style="color: #FF5454;">· variable latency</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; font-size: 12px; letter-spacing: 0.1em;">
+      <span style="font-family: 'Silkscreen', monospace; font-size: 10px; color: #FFB000; min-width: 120px;">SENTINEL</span>
+      <span style="background: #2D68A3; border: 2px solid #F2E6C4; padding: 7px 10px;">SENSORS</span><span style="color: #FFB000;">▶</span><span style="background: #2D68A3; border: 2px solid #F2E6C4; padding: 7px 10px;">HW FUSION</span><span style="color: #FFB000;">▶</span><span style="background: #BB3426; border: 2px solid #F2E6C4; padding: 7px 10px;">IMM-UKF</span><span style="color: #FFB000;">▶</span><span style="background: #2D68A3; border: 2px solid #F2E6C4; padding: 7px 10px;">PLAN</span><span style="color: #FFB000;">▶</span><span style="background: #2D68A3; border: 2px solid #F2E6C4; padding: 7px 10px;">CONTROL</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px;">
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 20px 18px; display: grid; gap: 12px; align-content: start;">
+        <div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em;"><span style="color: #FFB000;">sentinel_ukf</span><span style="color: #9FB6CF;">UKF CORE</span></div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.8; color: #D5DCE4;">Full UKF predict and update in one entity. Constant-acceleration model, state [p, v, a], Q16.16 fixed point, one shared matrix multiplier time-multiplexed.</p>
+        <div style="font-size: 11.5px; color: #9FB6CF;">xczu7ev · OOC · dt = 0.1 s · R = 0.01·I</div>
+      </div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 20px 18px; display: grid; gap: 12px; align-content: start;">
+        <div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em;"><span style="color: #FFB000;">sentinel_imm_tracker</span><span style="color: #9FB6CF;">IMM · 2 MODELS</span></div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.8; color: #D5DCE4;">Cruise (CV) and manoeuvre (CA) filters run on the same stream. The bank picks the model with the smaller smoothed innovation, with hysteresis.</p>
+        <div style="font-size: 11.5px; color: #9FB6CF;">Markov mixing and soft blending are the next increment.</div>
+      </div>
+    </div>
+    <div style="margin-top: 16px; background: #05070A; border: 2px solid #FFB000;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 14px; border-bottom: 1px solid #2A5A8E; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.1em;">
+        <span style="color: #FFB000;">REPLAY · RASO IMM CONSOLE <span style="color: #9FB6CF;">· NINE RECORDED TRAJECTORIES</span></span>
+        <a href="https://widthmissmatch.github.io/Tracker/" target="_blank" rel="noopener" style="color: #F2E6C4;">OPEN IN NEW TAB ▸</a>
+      </div>
+      <iframe src="https://widthmissmatch.github.io/Tracker/?embed=1&amp;seg=3" title="RASO IMM Console: replay of a recorded IMM tracker run" loading="lazy" sandbox="allow-scripts allow-same-origin" style="display: block; width: 100%; height: max(560px, min(820px, 80vh)); border: 0; background: #06080D;"></iframe>
+      <div style="padding: 8px 14px; border-top: 1px solid #2A5A8E; font-size: 11px; letter-spacing: 0.06em; color: #9FB6CF;">Birds, a car, three F1 laps, an airplane, a missile and a pedestrian: the filter's estimate and one-step prediction against ground truth.</div>
+    </div>
+  </section>
+
+  <section data-screen-label="04 In progress" style="max-width: 1520px; margin: 0 auto; padding: 64px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <span style="color: #05070A; background: #FFB000; padding: 6px 9px; font-size: 9px; font-family: 'Silkscreen', monospace;">03</span>
+      <span style="font-size: 18px; font-weight: 600; letter-spacing: 0.18em;">WORK IN PROGRESS</span>
+      <span style="flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #2A5A8E 0 8px, transparent 8px 14px);"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px;">
+      <div style="background: #10294A; border: 2px solid #2A5A8E; display: flex; flex-direction: column;">
+        <div style="aspect-ratio: 1 / 1; background: #2D68A3; overflow: hidden;"><img src="https://cdn.sanity.io/images/7h6avsoz/production/c1a44f2f94e8555bee40444a399101f76748316d-320x477.jpg?w=640&amp;auto=format" width="320" height="477" loading="lazy" alt="Pixel sky battle, the twinned world" style="display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;" /></div>
+        <div style="padding: 16px; display: grid; gap: 8px;">
+          <div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">P1 · WORLD</div>
+          <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">Digital twin, many boards</div>
+          <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">Physics and sensors simulated across multiple FPGAs and GPUs. Today a 3-tier twin exists: cocotb↔GHDL hardware-in-the-loop, MATLAB/Simulink physics and ROS 2 / Gazebo.</p>
+        </div>
+      </div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; display: flex; flex-direction: column;">
+        <div style="aspect-ratio: 1 / 1; background: #FFFFFF; overflow: hidden;"><img src="https://cdn.sanity.io/images/7h6avsoz/production/4da04dc9e8244fbeb596ad196b1adbafce59c36d-626x626.jpg?w=640&amp;auto=format" width="626" height="626" loading="lazy" alt="Pixel drone" style="display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;" /></div>
+        <div style="padding: 16px; display: grid; gap: 8px;">
+          <div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">P2 · PREDICT</div>
+          <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">Diffusion transformer</div>
+          <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">Samples a spread of likely futures for each unit. The UKF gives the fast, bounded estimate; the transformer covers behaviour a physics model cannot.</p>
+        </div>
+      </div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; display: flex; flex-direction: column;">
+        <div style="aspect-ratio: 1 / 1; background: #6B6F7C; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;"><img src="https://cdn.sanity.io/images/7h6avsoz/production/904b7f0c4b934194cfbd8e0437270a5d9e9b719f-736x736.jpg?w=400&amp;auto=format" width="736" height="736" loading="lazy" alt="Pixel agent A" style="display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;" /><img src="https://cdn.sanity.io/images/7h6avsoz/production/1fdf9a252d78de5a7da68a1a42619346eefcb0a4-736x736.jpg?w=400&amp;auto=format" width="736" height="736" loading="lazy" alt="Pixel agent B" style="display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated;" /></div>
+        <div style="padding: 16px; display: grid; gap: 8px;">
+          <div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">P3 · VERSUS</div>
+          <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">Defence vs attack units</div>
+          <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">Several units per side, each one an exact twin and each driven by its own RL policy. Both sides adapt to the other's strategy.</p>
+        </div>
+      </div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; display: flex; flex-direction: column;">
+        <div style="aspect-ratio: 1 / 1; background: #6B6F7C; overflow: hidden; display: flex; align-items: center;"><img src="https://cdn.sanity.io/images/7h6avsoz/production/62cde47bbcde682ea74aa1eb9aa880990eeff84b-350x300.jpg?w=640&amp;auto=format" width="350" height="300" loading="lazy" alt="Pixel loadout" style="display: block; width: 100%; height: auto; image-rendering: pixelated;" /></div>
+        <div style="padding: 16px; display: grid; gap: 8px;">
+          <div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">P4 · PLAYERS</div>
+          <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em;">Bring your own AI</div>
+          <p style="margin: 0; font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">Two people develop different AI mechanisms, one per side, and the arena scores whether one can bypass the other.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="05 Level map" style="max-width: 1520px; margin: 0 auto; padding: 64px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <span style="color: #05070A; background: #FFB000; padding: 6px 9px; font-size: 9px; font-family: 'Silkscreen', monospace;">04</span>
+      <span style="font-size: 18px; font-weight: 600; letter-spacing: 0.18em;">LEVEL MAP</span>
+      <span style="flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #2A5A8E 0 8px, transparent 8px 14px);"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px;">
+      <div style="background: #10294A; border: 2px solid #FFB000; padding: 14px 12px; display: grid; gap: 8px; align-content: start; min-height: 110px;"><div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px; color: #FFB000;"><span>L1</span><span>CLEAR</span></div><div style="font-size: 12.5px; font-weight: 700; line-height: 1.4;">UKF + IMM prediction cores</div><div style="font-size: 11.5px; line-height: 1.6; color: #9FB6CF;">built, verified, timing met</div></div>
+      <div style="background: #10294A; border: 2px solid #FFB000; padding: 14px 12px; display: grid; gap: 8px; align-content: start; min-height: 110px;"><div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px; color: #FFB000;"><span>L2</span><span>CLEAR</span></div><div style="font-size: 12.5px; font-weight: 700; line-height: 1.4;">Safety interlock proof</div><div style="font-size: 11.5px; line-height: 1.6; color: #9FB6CF;">unbounded k-induction</div></div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 14px 12px; display: grid; gap: 8px; align-content: start; min-height: 110px;"><div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px;"><span>L3</span><span>PLAY</span></div><div style="font-size: 12.5px; font-weight: 700; line-height: 1.4;">Diffusion transformer</div><div style="font-size: 11.5px; line-height: 1.6; color: #9FB6CF;">in progress</div></div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 14px 12px; display: grid; gap: 8px; align-content: start; min-height: 110px;"><div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px;"><span>L4</span><span>PLAY</span></div><div style="font-size: 12.5px; font-weight: 700; line-height: 1.4;">Multi-FPGA + GPU twin</div><div style="font-size: 11.5px; line-height: 1.6; color: #9FB6CF;">in progress</div></div>
+      <div style="background: #081627; border: 2px solid #FF5454; padding: 14px 12px; display: grid; gap: 8px; align-content: start; min-height: 110px;"><div style="display: flex; justify-content: space-between; font-family: 'Silkscreen', monospace; font-size: 11px; color: #FF5454;"><span>L5</span><span>LOCKED</span></div><div style="font-size: 12.5px; font-weight: 700; line-height: 1.4;">RL arena, two players</div><div style="font-size: 11.5px; line-height: 1.6; color: #9FB6CF;">after the twin</div></div>
+    </div>
+  </section>
+
+  <section data-screen-label="06 Scoreboard" style="max-width: 1520px; margin: 0 auto; padding: 64px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <span style="color: #05070A; background: #FFB000; padding: 6px 9px; font-size: 9px; font-family: 'Silkscreen', monospace;">05</span>
+      <span style="font-size: 18px; font-weight: 600; letter-spacing: 0.18em;">SCOREBOARD · WHAT IS MEASURED SO FAR</span>
+      <span style="flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #2A5A8E 0 8px, transparent 8px 14px);"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px;">
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 18px 16px; display: grid; gap: 10px; align-content: start;"><div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">RTL</div><div style="font-family: 'Silkscreen', monospace; font-size: 30px;">~53</div><div style="font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">cores meeting timing at 200 MHz; 9/9 board bitstreams built</div></div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 18px 16px; display: grid; gap: 10px; align-content: start;"><div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">SAFETY</div><div style="font-family: 'Silkscreen', monospace; font-size: 30px;">∞</div><div style="font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">fire interlock proven unbounded (k-induction, sby + z3)</div></div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 18px 16px; display: grid; gap: 10px; align-content: start;"><div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">V&amp;V</div><div style="font-family: 'Silkscreen', monospace; font-size: 30px;">10/10</div><div style="font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">automated gates green, each with a proven fail-path</div></div>
+      <div style="background: #10294A; border: 2px solid #2A5A8E; padding: 18px 16px; display: grid; gap: 10px; align-content: start;"><div style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.12em; color: #FFB000;">TIME SYNC</div><div style="font-family: 'Silkscreen', monospace; font-size: 30px;">1.441 ns</div><div style="font-size: 12.5px; line-height: 1.75; color: #C3CFDB;">PTP / IRIG-B, measured on the board</div></div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; margin-top: 16px;">
+      <div style="background: #05070A; border: 2px solid #F2E6C4;">
+        <div style="padding: 8px 14px; border-bottom: 1px solid #2A5A8E; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.1em;">UKF CORE · sentinel_ukf</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #2A5A8E; font-size: 12px;">
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">WNS @ 200 MHz</span><span style="font-weight: 700;">+0.396 ns</span></div>
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">LATENCY / STEP</span><span style="font-weight: 700;">843 cycles</span></div>
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">GHDL vs TWIN</span><span style="font-weight: 700;">20/20 bit-exact</span></div>
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">ADVERSARIAL</span><span style="font-weight: 700;">8/8 xsim + GHDL</span></div>
+        </div>
+      </div>
+      <div style="background: #05070A; border: 2px solid #F2E6C4;">
+        <div style="padding: 8px 14px; border-bottom: 1px solid #2A5A8E; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.1em;">IMM BANK · sentinel_imm_tracker</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #2A5A8E; font-size: 12px;">
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">xsim + GHDL</span><span style="font-weight: 700;">300/300 match</span></div>
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">GOLDEN TB</span><span style="font-weight: 700;">222 cyc · 0 miss</span></div>
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">CA PICKED IN MANOEUVRE</span><span style="font-weight: 700;">100 %</span></div>
+          <div style="background: #0B1E36; padding: 10px; display: grid; gap: 3px;"><span style="color: #9FB6CF; font-size: 10.5px; letter-spacing: 0.1em;">FUNCTIONAL FINDINGS</span><span style="font-weight: 700;">none</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 16px; background: #05070A; border: 2px solid #F2E6C4;">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 8px 14px; border-bottom: 1px solid #2A5A8E; font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.1em;"><span>FIG 1 · POSITION RMSE, CLOSED LOOP · 61 STEPS / 6 S</span><span style="color: #9FB6CF;">LOG SCALE · METRES</span></div>
+      <div style="padding: 18px 14px 12px; display: grid; gap: 16px;">
+        <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: center;"><span style="font-family: 'Silkscreen', monospace; font-size: 11px;">CV</span><div style="display: grid; gap: 4px;"><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 14.6%; height: 14px; background: #BB3426;"></div><span style="font-size: 11.5px;">0.054 RTL</span></div><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 9.2%; height: 14px; background: #4A90C8;"></div><span style="font-size: 11.5px; color: #9FB6CF;">0.029 float</span></div></div></div>
+        <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: center;"><span style="font-family: 'Silkscreen', monospace; font-size: 11px;">CT 3G</span><div style="display: grid; gap: 4px;"><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 80.7%; height: 14px; background: #BB3426;"></div><span style="font-size: 11.5px;">108.0</span></div><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 56%; height: 14px; background: #4A90C8;"></div><span style="font-size: 11.5px; color: #9FB6CF;">6.29</span></div></div></div>
+        <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: center;"><span style="font-family: 'Silkscreen', monospace; font-size: 11px; color: #FFB000;">CT 6G</span><div style="display: grid; gap: 4px;"><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 86.7%; height: 14px; background: #BB3426;"></div><span style="font-size: 11.5px;">214.0</span></div><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 62%; height: 14px; background: #4A90C8;"></div><span style="font-size: 11.5px; color: #9FB6CF;">12.58</span></div></div></div>
+        <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: center;"><span style="font-family: 'Silkscreen', monospace; font-size: 11px;">WEAVE</span><div style="display: grid; gap: 4px;"><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 70.3%; height: 14px; background: #BB3426;"></div><span style="font-size: 11.5px;">32.8</span></div><div style="display: flex; align-items: center; gap: 8px;"><div style="width: 42.5%; height: 14px; background: #4A90C8;"></div><span style="font-size: 11.5px; color: #9FB6CF;">1.33</span></div></div></div>
+      </div>
+      <div style="display: flex; gap: 10px 22px; flex-wrap: wrap; padding: 8px 14px; border-top: 1px solid #2A5A8E; font-size: 11px; letter-spacing: 0.08em; color: #9FB6CF;"><span><span style="color: #BB3426;">■</span> interim RTL UKF (Q16.16)</span><span><span style="color: #4A90C8;">■</span> float64 reference UKF</span><span>RTL vs bit-exact twin: 0.0000 on every trajectory</span></div>
+    </div>
+    <div style="margin-top: 16px; border: 2px solid #FF5454; background: #05070A; padding: 20px 18px; display: grid; gap: 10px;">
+      <div style="font-family: 'Silkscreen', monospace; font-size: 11px; letter-spacing: 0.12em; color: #FFB000;">NEXT LEVEL · PREDICTION CORES</div>
+      <div style="display: grid; gap: 8px; font-size: 12.5px; line-height: 1.75; color: #D5DCE4;">
+        <div><span style="color: #FFB000;">▸ </span>Turning models in the IMM bank, to close the gap on CT 3G / 6G manoeuvres.</div>
+        <div><span style="color: #FFB000;">▸ </span>A wider fixed-point format or square-root covariance for large covariance values.</div>
+        <div><span style="color: #FFB000;">▸ </span>Hand the UKF prediction to the diffusion transformer and the twin.</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width: 1520px; margin: 64px auto 0; padding: 0 28px;">
+    <div style="border-top: 2px solid #2A5A8E; padding: 18px 0 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-family: 'Silkscreen', monospace; font-size: 11px; letter-spacing: 0.1em; color: #9FB6CF;">
+      <a href="Projects.dc.html" style="color: #FFB000;">CONTINUE? ▸ ALL PROJECTS</a>
+      <span>WHISTLEBLOWER LAB · MMXXVI</span>
+    </div>
+  </div>
+
+  <sc-if value="{{ scanlines }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; pointer-events: none; z-index: 60; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px);"></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;scanlines&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Arcade&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return { scanlines: this.props.scanlines ?? false }; }
+}
+</script>
+</body>
+</html>

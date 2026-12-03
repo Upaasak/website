@@ -6,4 +6,4 @@ studio/.sanity/
 !.env.example
 _site/
 .netlify/
-dev/incoming/
+.playwright-mcp/

@@ -8,7 +8,7 @@ import {getCliClient} from 'sanity/cli'
 import * as seed from './seed'
 
 const client = getCliClient({apiVersion: '2025-02-19'})
-const SITE_ROOT = resolve(process.cwd(), '..')
+const SITE_ROOT = resolve(process.cwd(), '..', 'website')
 
 const key = (i: number) => `k${i}`
 const withKeys = <T extends object>(arr: T[] = []) => arr.map((item, i) => ({_key: key(i), ...item}))

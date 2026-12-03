@@ -1,5 +1,5 @@
 // Loads each project's case-file page content into Sanity.
-// Source: content/projects/<slug>.json (the text and images the page was designed with).
+// Source: studio/seed/projects/<slug>.json (the text and images the page was designed with).
 //
 // Run from studio/:
 //   npm run seed-projects                 fill only projects whose page content is still empty
@@ -13,8 +13,8 @@ import {basename, resolve} from 'node:path'
 import {getCliClient} from 'sanity/cli'
 
 const client = getCliClient({apiVersion: '2025-02-19'}).withConfig({perspective: 'raw', useCdn: false})
-const SITE_ROOT = resolve(process.cwd(), '..')
-const DIR = resolve(SITE_ROOT, 'content', 'projects')
+const SITE_ROOT = resolve(process.cwd(), '..', 'website')
+const DIR = resolve(process.cwd(), 'seed', 'projects')
 
 // --force a b   overwrite projects a and b;  --only a   process just project a
 const args = process.argv.slice(2)

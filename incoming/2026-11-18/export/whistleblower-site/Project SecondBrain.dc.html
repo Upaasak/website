@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./cms.js"></script>
+<script src="./support.js?v=2"></script>
+<meta name="description" content="The second brain algorithm: a Whistleblower Lab project case file.">
+<link rel="preconnect" href="https://7h6avsoz.apicdn.sanity.io" crossorigin="">
+<link rel="preconnect" href="https://cdn.sanity.io">
+<title>Whistleblower Lab — The Mastermind</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Whistleblower Lab — The Mastermind</title>
+<link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto+Condensed:wght@400;500;700&family=Permanent+Marker&family=Silkscreen&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0D0D0D; }
+  * { box-sizing: border-box; }
+  a { color: #00E5FF; text-decoration: none; }
+  a:hover { color: #0D0D0D; background: #39FF14; }
+  ::selection { background: #FF00FF; color: #FFFFFF; }
+  /* Nav: wrap instead of overflowing on narrow screens */
+  .wb-nav, .wb-nav-links { flex-wrap: wrap; }
+  .wb-nav span, .wb-nav a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .wb-nav { padding: 10px 16px !important; row-gap: 10px !important; }
+    .wb-nav-links { gap: 6px 14px !important; }
+  }
+  /* Round 2: shared layout, legibility and interaction fixes */
+  html, body { overflow-x: clip; }
+  body { overflow-wrap: break-word; }
+  img { max-width: 100%; }
+  img[width][height] { height: auto; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  :where(a, button, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    a, [class^="scp"], [class*=" scp"] { transition: color .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+  }
+  @media (max-width: 760px) {
+    p { font-size: 16px !important; }
+  }
+  @media (pointer: coarse) {
+    .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
+  }
+  @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  .cms-cursor { animation: blink 1s steps(1) infinite; }
+</style>
+</helmet>
+<div style="position: relative; background: #0D0D0D; color: #E8E8E8; font-family: 'Roboto Condensed', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
+  <sc-if value="{{ halftone }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(rgba(255,255,255,0.07) 1.1px, transparent 1.4px); background-size: 7px 7px;"></div>
+  </sc-if>
+
+  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
+      <a href="Home.dc.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
+      <span style="color: #77838E;">│</span>
+      <span>ASIC · FPGA · DV</span>
+    </div>
+    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <a href="Home.dc.html" style="color: #7AAE91;">HOME</a>
+      <a href="Research.dc.html" style="color: #7AAE91;">RESEARCH</a>
+      <a href="Projects.dc.html" style="color: #D7E0E6;">PROJECTS</a>
+      <a href="People.dc.html" style="color: #7AAE91;">PEOPLE</a>
+      <a href="Publications.dc.html" style="color: #7AAE91;">PUBS</a>
+      <a href="News.dc.html" style="color: #7AAE91;">NEWS</a>
+    </div>
+  </div>
+
+  <main style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 28px 24px 0; display: grid; gap: 22px;">
+    <a href="Projects.dc.html" style="font-family: 'Permanent Marker', cursive; font-size: 17px; justify-self: start;">← back to the issue index</a>
+
+    <sc-if value="{{ loading }}">
+      <div data-screen-label="Loading" style="min-height: 100vh; font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.06em; color: #FFE600;">PRINTING THE NEXT ISSUE <span class="cms-cursor" style="color: #39FF14;">▌</span></div>
+    </sc-if>
+    <sc-if value="{{ failed }}">
+      <div data-screen-label="Error" style="min-height: 100vh; font-family: 'Permanent Marker', cursive; font-size: 20px; color: #FF00FF;">This issue didn't make it off the press. <a href="Project%20SecondBrain.dc.html">Try again ▸</a></div>
+    </sc-if>
+
+    <sc-if value="{{ ready }}">
+    <sc-if value="{{ cover.has }}">
+    <section data-screen-label="Cover" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px;">
+      <div style="border: 5px solid #FFFFFF; border-radius: 3px 10px 4px 8px; background: #1A1A40; padding: 28px 26px; display: grid; gap: 18px; align-content: center; transform: rotate(-0.6deg);">
+        <div style="font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 0.08em; color: #FFE600;">{{ cover.kicker }}</div>
+        <h1 style="margin: 0; font-family: 'Bangers', cursive; font-weight: 400; font-size: clamp(58px, 8vw, 112px); line-height: 0.88; letter-spacing: 0.02em; color: #FFFFFF; text-shadow: 5px 5px 0 #FF00FF, 10px 10px 0 #000000;">{{ cover.heading }}</h1>
+        <sc-if value="{{ cover.subtitle }}"><div style="font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.05em; color: #39FF14;">{{ cover.subtitle }}</div></sc-if>
+        <sc-for list="{{ cover.rich }}" as="p">
+          <p style="margin: 0; max-width: 52ch; font-size: 17.5px; line-height: 1.65; color: #E8E8E8;"><sc-for list="{{ p }}" as="t"><span style="color: {{ t.color }};">{{ t.text }}</span></sc-for></p>
+        </sc-for>
+        <sc-if value="{{ cover.bubble }}">
+        <div style="position: relative; justify-self: start; background: #FFFFFF; color: #0D0D0D; border: 3px solid #000000; border-radius: 26px; padding: 14px 20px; font-family: 'Permanent Marker', cursive; font-size: 20px; line-height: 1.3; max-width: 30ch;">
+          {{ cover.bubble }}
+          <div style="position: absolute; left: 34px; bottom: -18px; width: 0; height: 0; border-left: 14px solid transparent; border-right: 6px solid transparent; border-top: 18px solid #000000;"></div>
+          <div style="position: absolute; left: 37px; bottom: -12px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 4px solid transparent; border-top: 13px solid #FFFFFF;"></div>
+        </div>
+        </sc-if>
+      </div>
+      <sc-if value="{{ cover.hasImg }}">
+      <div style="border: 5px solid #FFFFFF; border-radius: 8px 3px 10px 4px; overflow: hidden; background: #000000; transform: rotate(0.5deg);">
+        <img sc-camel-src="{{ cover.img.src }}" sc-camel-src-set="{{ cover.img.srcset }}" sizes="(max-width: 900px) 100vw, 610px" width="{{ cover.img.w }}" height="{{ cover.img.h }}" fetchpriority="high" alt="{{ cover.img.alt }}" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+      </sc-if>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ net.has }}">
+    <section data-screen-label="Constellation" style="border: 5px solid #FFFFFF; border-radius: 4px 9px 3px 11px; background: #0A0A1E; overflow: hidden;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 18px; border-bottom: 4px solid #FFFFFF; background: #FFE600; color: #0D0D0D;">
+        <span style="font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.04em;">{{ net.heading }}</span>
+        <span style="font-family: 'Permanent Marker', cursive; font-size: 16px;">{{ net.kicker }}</span>
+      </div>
+      <div style="position: relative;">
+        <canvas ref="{{ netRef }}" style="display: block; width: 100%; height: 520px;"></canvas>
+        <div style="position: absolute; left: 16px; bottom: 14px; display: flex; gap: 14px; flex-wrap: wrap; font-family: 'Permanent Marker', cursive; font-size: 14px;">
+          <span style="color: #FF00FF;">● control plane</span>
+          <span style="color: #FFE600;">● index stores</span>
+          <span style="color: #39FF14;">● CI green</span>
+          <span style="color: #9A9AB0;">● no CI runs</span>
+        </div>
+      </div>
+      <sc-for list="{{ net.paras }}" as="p">
+        <div style="padding: 14px 18px; border-top: 4px solid #FFFFFF; font-size: 16px; line-height: 1.6;">{{ p }}</div>
+      </sc-for>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ records.has }}">
+    <section data-screen-label="Records" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
+      <sc-for list="{{ records.cards }}" as="r" hint-placeholder-count="5">
+        <div style="border: 5px solid #FFFFFF; border-radius: {{ r.radius }}; background: #1A1A40; padding: 18px 16px; display: grid; gap: 8px; align-content: start; transform: rotate({{ r.rot }});" style-hover="box-shadow: 0 0 0 3px #39FF14, 0 0 24px #39FF14;">
+          <div style="font-family: 'Bangers', cursive; font-size: 58px; line-height: 0.9; color: {{ r.color }}; text-shadow: 3px 3px 0 #000000;">{{ r.n }}</div>
+          <div style="font-family: 'Bangers', cursive; font-size: 24px; letter-spacing: 0.04em; color: #FFFFFF;">{{ r.name }}</div>
+          <div style="font-size: 15px; line-height: 1.5; color: #D0D0D8;">{{ r.body }}</div>
+        </div>
+      </sc-for>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ errors.has }}">
+    <section data-screen-label="Errors" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 22px;">
+      <sc-if value="{{ errors.hasImg }}">
+      <div style="border: 5px solid #FFFFFF; border-radius: 10px 4px 8px 3px; overflow: hidden; background: #000000; min-height: 420px;">
+        <img sc-camel-src="{{ errors.img.src }}" sc-camel-src-set="{{ errors.img.srcset }}" sizes="(max-width: 900px) 100vw, 610px" width="{{ errors.img.w }}" height="{{ errors.img.h }}" loading="lazy" decoding="async" alt="{{ errors.img.alt }}" style="display: block; width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+      </sc-if>
+      <div style="border: 5px solid #FFFFFF; border-radius: 3px 8px 4px 10px; background: #1A1A40; padding: 24px 22px; display: grid; gap: 16px; align-content: start;">
+        <div style="font-family: 'Bangers', cursive; font-size: 40px; line-height: 1; color: #FF00FF; text-shadow: 3px 3px 0 #000;">{{ errors.heading }}</div>
+        <sc-for list="{{ errors.rich }}" as="p">
+          <p style="margin: 0; font-size: 17px; line-height: 1.65;"><sc-for list="{{ p }}" as="t"><span style="color: {{ t.color }};">{{ t.text }}</span></sc-for></p>
+        </sc-for>
+        <sc-if value="{{ errlist.has }}">
+        <div style="display: grid; gap: 6px;">
+          <sc-for list="{{ errlist.items }}" as="e" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: baseline; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #CFCFE0; padding: 5px 0; border-bottom: 1px dashed #3A3A70;"><span style="color: #39FF14;">◉</span><span style="word-break: break-word;">{{ e.label }}</span></div>
+          </sc-for>
+        </div>
+        <div style="font-family: 'Permanent Marker', cursive; font-size: 16px; color: #00E5FF;">{{ errlist.body }}</div>
+        </sc-if>
+      </div>
+    </section>
+    </sc-if>
+
+    <section data-screen-label="Record anatomy" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px;">
+      <sc-if value="{{ anatomy.has }}">
+      <div style="border: 5px solid #FFFFFF; border-radius: 4px 10px 3px 8px; background: #0A0A1E; padding: 22px; display: grid; gap: 14px; align-content: start;">
+        <div style="font-family: 'Bangers', cursive; font-size: 34px; color: #00E5FF; text-shadow: 3px 3px 0 #000;">{{ anatomy.heading }}</div>
+        <pre style="margin: 0; padding: 16px; background: #000000; border: 3px solid #39FF14; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; line-height: 1.65; color: #E8E8E8; overflow-x: auto; white-space: pre;"><sc-for list="{{ anatomy.code }}" as="t"><span style="color: {{ t.color }};">{{ t.text }}</span></sc-for></pre>
+        <div style="font-family: 'Permanent Marker', cursive; font-size: 15px; color: #9A9AB0;">{{ anatomy.note }}</div>
+      </div>
+      </sc-if>
+      <div style="display: grid; gap: 18px; align-content: start;">
+        <sc-for list="{{ bubbles }}" as="b">
+        <div style="position: relative; background: #FFFFFF; color: #0D0D0D; border: 4px solid #000000; border-radius: 30px; padding: 20px 22px; box-shadow: 6px 6px 0 {{ b.shadow }};">
+          <div style="font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 0.03em;">{{ b.label }}</div>
+          <sc-for list="{{ b.paras }}" as="p">
+            <p style="margin: 6px 0 0; font-size: 16px; line-height: 1.6;">{{ p }}</p>
+          </sc-for>
+        </div>
+        </sc-for>
+        <sc-if value="{{ adrs.has }}">
+        <div style="border: 5px solid #FFFFFF; border-radius: 8px 3px 10px 4px; background: #1A1A40; padding: 18px; display: grid; gap: 8px;">
+          <div style="font-family: 'Bangers', cursive; font-size: 26px; color: #FFE600;">{{ adrs.heading }}</div>
+          <sc-for list="{{ adrs.items }}" as="a" hint-placeholder-count="5">
+            <div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; font-size: 15px;"><span style="font-family: 'Bangers', cursive; font-size: 19px; color: #FF00FF;">{{ a.label }}</span><span>{{ a.value }}</span></div>
+          </sc-for>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+
+    <sc-if value="{{ resShow }}">
+    <section data-screen-label="Resurrection" style="border: 5px solid #FFFFFF; border-radius: 3px 11px 4px 9px; background: #1A1A40; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));">
+      <sc-if value="{{ rebuild.has }}">
+      <div style="padding: 24px 22px; border-right: 4px solid #FFFFFF; display: grid; gap: 12px; align-content: start;">
+        <div style="font-family: 'Bangers', cursive; font-size: 36px; color: #39FF14; text-shadow: 3px 3px 0 #000;">{{ rebuild.heading }}</div>
+        <sc-for list="{{ rebuild.paras }}" as="p">
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.65;">{{ p }}</p>
+        </sc-for>
+        <div style="font-family: 'Permanent Marker', cursive; font-size: 18px; color: #FFE600;">{{ rebuild.note }}</div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ limits.has }}">
+      <div style="padding: 24px 22px; display: grid; gap: 10px; align-content: start;">
+        <div style="font-family: 'Bangers', cursive; font-size: 30px; color: #FF00FF;">{{ limits.heading }}</div>
+        <div style="display: grid; gap: 8px; font-size: 15.5px; line-height: 1.55;">
+          <sc-for list="{{ limits.items }}" as="x">
+            <div><span style="color: #FF00FF;">✕ </span>{{ x.label }}</div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ links.show }}">
+    <section data-screen-label="Links" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 8px 4px 0; font-size: 15px;">
+      <sc-for list="{{ links.items }}" as="r">
+        <span><span style="font-family: 'Bangers', cursive; font-size: 20px; color: #FFE600;">{{ r.label }} ▸ </span><span>{{ r.value }}</span> <span style="color: #9A9AB0;">{{ r.detail }}</span></span>
+      </sc-for>
+      <sc-for list="{{ links.links }}" as="l">
+        <span><span style="font-family: 'Bangers', cursive; font-size: 20px; color: #FFE600;">LINK ▸ </span><a href="{{ l.href }}" target="{{ l.target }}" rel="noopener">{{ l.label }}</a></span>
+      </sc-for>
+    </section>
+    </sc-if>
+    </sc-if>
+  </main>
+
+  <footer style="position: relative; z-index: 1; max-width: 1240px; margin: 40px auto 0; padding: 16px 24px 30px; border-top: 4px solid #FFFFFF; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 0.04em;">
+    <a href="Projects.dc.html">TO BE CONTINUED ▸ ALL PROJECTS</a>
+    <span style="color: #9A9AB0;">WHISTLEBLOWER LAB · MMXXVI</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;pulseSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.2,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Constellation&quot;},&quot;halftone&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Print&quot;}}">
+// Every word and picture on this page comes from Sanity: Projects → "SECOND BRAIN" →
+// Case file page → Page content. Each section's slot name (cover, constellation, records, …)
+// decides where it appears; this code only decides how it looks.
+// In body text, [cyan: words] / [yellow: …] / [magenta: …] / [green: …] / [gray: …] colours a phrase.
+// Rows labelled "subtitle", "bubble" or "note" fill those small extras of a section.
+class Component extends DCLogic {
+  netRef = React.createRef();
+  state = { data: null, failed: false };
+  sats = [];
+  stores = [];
+  hub = 'second-brain';
+
+  componentDidMount() {
+    this.pulses = [];
+    this.onResize = () => this.size();
+    window.addEventListener('resize', this.onResize);
+    const go = () => { this.size(); this.loop(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go).catch(go); else go();
+    WB.load().then(
+      (data) => { this.setState({ data }); WB.setDescription(WB.project(data, 'secondbrain').seo); },
+      () => this.setState({ failed: true })
+    );
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); }
+
+  size() {
+    const cv = this.netRef.current; if (!cv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.w = cv.clientWidth; this.h = cv.clientHeight;
+    cv.width = this.w * dpr; cv.height = this.h * dpr;
+    cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  loop() {
+    const tick = (now) => { this.draw(now / 1000); this.raf = requestAnimationFrame(tick); };
+    cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame(tick);
+  }
+
+  draw(t) {
+    const cv = this.netRef.current; if (!cv) return;
+    // The canvas only exists once content has loaded, so size it on first sight.
+    if (cv.clientWidth !== this.w || cv.clientHeight !== this.h) this.size();
+    const ctx = cv.getContext('2d'), w = this.w, h = this.h, cx = w / 2, cy = h / 2;
+    const spd = this.props.pulseSpeed ?? 1;
+    ctx.clearRect(0, 0, w, h);
+    const R = Math.min(w * 0.42, h * 0.40), n = this.sats.length;
+    const pts = this.sats.map((s, i) => {
+      const a = (i / n) * Math.PI * 2 + t * 0.04 * spd;
+      const r = R * (0.82 + 0.18 * Math.sin(i * 1.7));
+      return { x: cx + Math.cos(a) * r * 1.35, y: cy + Math.sin(a) * r, name: s[0], green: s[1] };
+    });
+    const ns = this.stores.length;
+    const stores = this.stores.map((name, k) => ({ x: cx + (ns === 1 ? 0 : (k / (ns - 1)) * 2 - 1) * R * 0.45, y: cy + R * 0.42, name }));
+
+    ctx.lineWidth = 1;
+    pts.concat(stores).forEach(p => {
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.stroke();
+    });
+
+    const all = pts.concat(stores);
+    if (all.length && Math.random() < 0.18 * spd) {
+      const k = Math.floor(Math.random() * all.length);
+      this.pulses.push({ k, t0: t, out: Math.random() < 0.5 });
+    }
+    this.pulses = this.pulses.filter(p => t - p.t0 < 1.4 / spd);
+    this.pulses.forEach(p => {
+      const e = all[p.k]; if (!e) return;
+      let f = (t - p.t0) * spd / 1.4; if (!p.out) f = 1 - f;
+      const x = cx + (e.x - cx) * f, y = cy + (e.y - cy) * f;
+      ctx.fillStyle = p.out ? '#39FF14' : '#FF00FF';
+      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    ctx.font = '13px "Roboto Condensed", sans-serif';
+    ctx.textAlign = 'center';
+    pts.forEach(p => {
+      ctx.fillStyle = p.green ? '#39FF14' : '#9A9AB0';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#E8E8E8';
+      ctx.fillText(p.name, p.x, p.y - 10);
+    });
+    stores.forEach(p => {
+      ctx.fillStyle = '#FFE600';
+      ctx.fillRect(p.x - 6, p.y - 6, 12, 12);
+      ctx.fillStyle = '#FFE600';
+      ctx.fillText(p.name, p.x, p.y + 22);
+    });
+
+    const pulse = 1 + 0.06 * Math.sin(t * 3 * spd);
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, 70 * pulse);
+    g.addColorStop(0, 'rgba(255,0,255,0.85)'); g.addColorStop(0.5, 'rgba(255,0,255,0.25)'); g.addColorStop(1, 'rgba(255,0,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 70 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#000000'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, 30 * pulse, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0D0D0D'; ctx.font = '20px Bangers, cursive';
+    ctx.fillText('HUB', cx, cy + 7);
+    ctx.fillStyle = '#FF00FF'; ctx.font = '15px Bangers, cursive';
+    ctx.fillText(this.hub, cx, cy + 52 * pulse);
+  }
+
+  renderVals() {
+    const halftone = this.props.halftone ?? true;
+    const d = this.state.data;
+    if (!d) return { netRef: this.netRef, loading: !this.state.failed, failed: this.state.failed, ready: false, halftone };
+
+    const S = WB.project(d, 'secondbrain').slot;
+    const COLORS = { cyan: '#00E5FF', yellow: '#FFE600', magenta: '#FF00FF', green: '#39FF14', gray: '#9A9AB0', grey: '#9A9AB0', white: '#FFFFFF' };
+    // "text [cyan: phrase] more" → [{text, color}] runs; unknown colours stay plain.
+    const runs = (text) => {
+      const out = [], re = /\[(\w+):\s?([^\]]*)\]/g;
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        const c = COLORS[m[1].toLowerCase()];
+        if (!c) continue;
+        if (m.index > last) out.push({ text: text.slice(last, m.index), color: 'inherit' });
+        out.push({ text: m[2], color: c });
+        last = re.lastIndex;
+      }
+      if (last < text.length) out.push({ text: text.slice(last), color: 'inherit' });
+      return out;
+    };
+    const row = (s, label) => (s.items.find((r) => r.label.toLowerCase() === label) || {}).value || '';
+    const withImg = (s) => Object.assign(s, { hasImg: Boolean(s.img.src) });
+
+    const cover = withImg(S('cover'));
+    cover.subtitle = row(cover, 'subtitle');
+    cover.bubble = row(cover, 'bubble');
+    cover.rich = cover.paras.map(runs);
+
+    // Constellation rows: value "hub", "store", "ci" (green dot) or "no-ci" (grey dot).
+    const net = S('constellation');
+    const kind = (r) => String(r.value).trim().toLowerCase();
+    const hubRow = net.items.find((r) => kind(r) === 'hub');
+    this.hub = hubRow ? hubRow.label : '';
+    this.stores = net.items.filter((r) => kind(r) === 'store').map((r) => r.label);
+    this.sats = net.items.filter((r) => !['hub', 'store'].includes(kind(r))).map((r) => [r.label, /^(no|0|false)/.test(kind(r)) ? 0 : 1]);
+
+    const radii = ['4px 10px 3px 8px', '9px 3px 11px 4px', '3px 8px 5px 10px', '10px 4px 8px 3px', '5px 11px 4px 7px'];
+    const rots = ['-0.8deg', '0.6deg', '-0.4deg', '0.9deg', '-0.6deg'];
+    const records = S('records');
+    records.cards = records.items.map((r, i) => ({ n: r.value, name: r.label, body: r.detail, color: r.accent || '#FFFFFF', radius: radii[i % 5], rot: rots[i % 5] }));
+
+    const errors = withImg(S('errors'));
+    errors.rich = errors.paras.map(runs);
+    const errlist = S('errors-list');
+
+    const anatomy = S('anatomy');
+    anatomy.code = runs(anatomy.body);
+    anatomy.note = row(anatomy, 'note');
+
+    const shadows = ['#FF00FF', '#00E5FF', '#39FF14', '#FFE600'];
+    const bubbles = S('principles').items.map((r, i) => ({ label: r.label, paras: r.paras, shadow: r.accent || shadows[i % 4] }));
+
+    const rebuild = S('rebuild');
+    rebuild.note = row(rebuild, 'note');
+    const limits = S('limits');
+
+    const links = S('links');
+    links.show = links.has && (links.items.length + links.links.length) > 0;
+
+    return {
+      netRef: this.netRef, loading: false, failed: false, ready: true, halftone,
+      cover, net, records, errors, errlist, anatomy, bubbles, adrs: S('decisions'),
+      rebuild, limits, resShow: rebuild.has || limits.has, links,
+    };
+  }
+}
+</script>
+</body>
+</html>

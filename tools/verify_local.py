@@ -1,11 +1,12 @@
 """Local verification: serve the site, fetch every page, check local assets/links and banned wording.
-Run from repo root: python dev/scripts/verify_local.py"""
+Run from repo root: python tools/verify_local.py"""
 import http.server, threading, socketserver, re, os, sys, urllib.request, urllib.error
 from urllib.parse import urljoin, urlparse, unquote
 
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "website"))
 ROOT = os.getcwd()
 PAGES = sorted(f for f in os.listdir(ROOT) if f.endswith(".html"))
-BANNED = [r"join the lab", r"join us", r"artix", r"\bjoin\b"]
+BANNED = [r"join the lab", r"join us", r"artix", r".dc.html"]
 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

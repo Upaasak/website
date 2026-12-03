@@ -19,6 +19,14 @@ To see a version: `git checkout <tag>`. To roll the live site back: see "Rolling
 | `v4.2-member-icons` | 2026-11-15 | People: each member card shows a portrait icon (Senex, Protagonist, Jester, Usurper, Scapegoat artwork) beside the rank and name, in full colour. Images in `assets/people/`, uploaded as each person's photo in Sanity by `studio/scripts/roster-photos.ts`; replace one in the dashboard (People → photo). Empty role/bio/area lines no longer leave gaps. |
 | `v4.3-member-hover` | 2026-11-15 | People cards now work like the Projects cards: the full portrait shows uncropped, and the name is always shown at the bottom and the rank appears at the top on hover (tap or keyboard focus on phones). The Senex member is renamed nboruv. |
 
+## v5.0.0 (2026-12-03)
+
+First release numbered `MAJOR.MINOR.PATCH` (see WORKFLOW.md). Older tags keep their original names.
+
+- Merged the 2026-11-18 export. Rewritten Power, SENTINEL and TCP/IP case files (content
+  in the page), pinned SENTINEL post on News.
+- Site moved to `website/`; added `incoming/`, `tools/`, a pre-push check and `docs/WORKFLOW.md`.
+
 ## Next (planned)
 
 - Open Graph / link-preview tags.
