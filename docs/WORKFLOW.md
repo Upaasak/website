@@ -3,9 +3,9 @@
 1. **Drop it in.** Put a new export or set of changes in `incoming/YYYY-MM-DD/`. Commit it.
 2. **Compare.** `python tools/import_export.py incoming/YYYY-MM-DD` shows what differs from `website/`.
 3. **Merge.** Apply the wanted changes to `website/` (`--apply page.html` replaces a whole page).
-4. **Preview.** `cd tools && npm run build && npm run preview` and open http://localhost:5500.
+4. **Preview.** `npx http-server website -p 5500 -c-1` and open http://localhost:5500.
    Push to the `preview` branch for an online preview.
-5. **Check.** `python tools/verify_local.py` and `cd tools && npm test`
+5. **Check.** `python tools/verify_local.py`
 6. **Record.** `python tools/check_incoming.py --mark YYYY-MM-DD integrated` (or `rejected`).
 7. **Publish.** Commit, tag, and push to `main` after the owner approves.
 

@@ -1,0 +1,6 @@
+// Old Cloudflare host (website.vipul-km.workers.dev): publish website/ only.
+{
+  "name": "website",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./website" }
+}

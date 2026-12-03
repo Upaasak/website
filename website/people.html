@@ -51,38 +51,30 @@
     .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
   }
   .wb-member:hover .wb-member-ov, .wb-member:focus-within .wb-member-ov, .wb-member:focus .wb-member-ov { opacity: 1 !important; }
-  .wb-skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
-  .wb-skip:focus { position: fixed; left: 8px; top: 8px; padding: 10px 14px; background: #05070A; color: #39FF88; border: 2px solid #39FF88; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace; }
-  .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  #main { scroll-margin-top: 60px; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </helmet>
-<a class="wb-skip" href="#main">Skip to content</a>
 <div style="background: #05070A; color: #39FF88; font-family: 'IBM Plex Mono', ui-monospace, monospace; min-height: 100vh; overflow-x: hidden;">
 
-  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-size: 12px; letter-spacing: 0.12em;">
+  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-size: 12px; letter-spacing: 0.12em;">
     <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
       <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-weight: 400; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
-      <span aria-hidden="true" style="color: #77838E;">│</span>
+      <span style="color: #77838E;">│</span>
       <span>ASIC · FPGA · DV</span>
     </div>
     <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px;">
       <a href="index.html" style="color: #7AAE91;">HOME</a>
       <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
       <a href="projects.html" style="color: #7AAE91;">PROJECTS</a>
-      <span aria-current="page" style="color: #D7E0E6;">PEOPLE</span>
+      <span style="color: #D7E0E6;">PEOPLE</span>
       <a href="publications.html" style="color: #7AAE91;">PUBS</a>
       <a href="news.html" style="color: #7AAE91;">NEWS</a>
     </div>
-  </nav>
-
-  <main id="main">
+  </div>
 
   <sc-if value="{{ loading }}">
     <section data-screen-label="Loading" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0; min-height: 100vh; font-size: 12px; letter-spacing: 0.2em; color: #7AAE91;">
-      <div><span aria-hidden="true">▚▚</span> 04 / PEOPLE <span aria-hidden="true">▞▞</span></div>
-      <div style="margin-top: 22px;">&gt; FETCHING ROSTER <span aria-hidden="true" class="cms-cursor" style="color: #39FF88;">▌</span></div>
+      <div>▚▚ 04 / PEOPLE ▞▞</div>
+      <div style="margin-top: 22px;">&gt; FETCHING ROSTER <span class="cms-cursor" style="color: #39FF88;">▌</span></div>
     </section>
   </sc-if>
 
@@ -115,7 +107,7 @@
           <img sc-camel-src="{{ m.photo }}" sc-camel-src-set="{{ m.srcset }}" sizes="(max-width: 700px) 100vw, 25vw" alt="{{ m.photoAlt }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 15%;" />
         </sc-if>
         <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(to top, rgba(5,7,10,0.95) 0%, rgba(5,7,10,0.6) 55%, rgba(5,7,10,0) 100%);">
-          <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</h2>
+          <div style="font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #D7E0E6;">{{ m.name }}</div>
         </div>
         <div class="wb-member-ov" style="position: absolute; left: 0; right: 0; top: 0; display: grid; gap: 8px; padding: 18px 18px 48px; background: linear-gradient(to bottom, rgba(5,7,10,0.95) 0%, rgba(5,7,10,0.6) 60%, rgba(5,7,10,0) 100%); opacity: 0; transition: opacity 200ms;">
           <div style="font-size: 13px; letter-spacing: 0.22em; color: #39FF88;">{{ m.tag }}</div>
@@ -140,13 +132,13 @@
         <sc-for list="{{ advisors }}" as="a">
         <div>
           <div style="font-size: 11px; letter-spacing: 0.18em; color: #77838E; margin-bottom: 12px;">{{ a.role }}</div>
-          <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; color: #D7E0E6; letter-spacing: 0.06em; margin-bottom: 10px;">{{ a.name }}</h2>
+          <div style="font-size: 17px; font-weight: 700; color: #D7E0E6; letter-spacing: 0.06em; margin-bottom: 10px;">{{ a.name }}</div>
           <p style="margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD; max-width: 52ch;">{{ a.bio }}</p>
         </div>
         </sc-for>
       </div>
       <div style="padding: 24px 22px; display: grid; gap: 10px; align-content: start; font-size: 12.5px;">
-        <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 11px; letter-spacing: 0.18em; color: #77838E;">{{ alumniHeading }}</h2>
+        <div style="font-size: 11px; letter-spacing: 0.18em; color: #77838E;">{{ alumniHeading }}</div>
         <sc-for list="{{ alumni }}" as="x">
           <div style="color: #D7E0E6;">{{ x }}</div>
         </sc-for>
@@ -158,9 +150,7 @@
   </sc-if>
 
 
-</main>
-
-  <footer style="max-width: 1520px; margin: 74px auto 0; padding: 0 28px;">
+  <div style="max-width: 1520px; margin: 74px auto 0; padding: 0 28px;">
     <div style="border-top: 1px solid #163D2A; padding: 26px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; font-size: 12.5px;">
       <div style="display: grid; gap: 8px; align-content: start;">
         <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">WHISTLEBLOWER</div>
@@ -172,20 +162,20 @@
       </div>
       <div style="display: grid; gap: 8px; align-content: start;">
         <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">INDEX</div>
-        <nav aria-label="Footer" class="wb-foot-links" style="display: flex; flex-wrap: wrap; gap: 6px 14px;">
+        <div class="wb-foot-links" style="display: flex; flex-wrap: wrap; gap: 6px 14px;">
           <a href="index.html" style="color: #7AAE91;">HOME</a>
           <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
           <a href="projects.html" style="color: #7AAE91;">PROJECTS</a>
           <a href="publications.html" style="color: #7AAE91;">PUBS</a>
           <a href="news.html" style="color: #7AAE91;">NEWS</a>
-        </nav>
+        </div>
       </div>
     </div>
     <div style="border-top: 1px solid #182027; padding: 14px 0 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 11px; letter-spacing: 0.14em; color: #77838E;">
-      <span><span aria-hidden="true">▓▒░</span> END OF FILE <span aria-hidden="true">░▒▓</span></span>
+      <span>▓▒░ END OF FILE ░▒▓</span>
       <span>WHISTLEBLOWER LAB · MMXXVI</span>
     </div>
-  </footer>
+  </div>
 
 </div>
 </x-dc>
