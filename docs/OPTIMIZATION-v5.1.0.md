@@ -11,7 +11,7 @@ run JavaScript received the template itself: `{{ }}` placeholders, plus the load
 | Served HTML | Template | Finished content, rendered at build time (`tools/build.mjs`, jsdom) |
 | Without JavaScript | Placeholders | Full text and links |
 | With JavaScript | Render from template | Static page first; live runtime boots hidden and swaps in (`tools/enhance.js`) |
-| Template | Inside each page | `/_dc/<page>.html`, marked noindex |
+| Template | Inside each page | `/_dc/<page>.txt`, marked noindex |
 | React | unpkg CDN | Self-hosted `/vendor/` |
 | Sanity down | Browser fell back to snapshot | Build falls back to `content/snapshot.json`; a failed render or check stops the deploy |
 

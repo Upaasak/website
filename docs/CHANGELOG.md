@@ -19,6 +19,15 @@ To see a version: `git checkout <tag>`. To roll the live site back: see "Rolling
 | `v4.2-member-icons` | 2026-11-15 | People: each member card shows a portrait icon (Senex, Protagonist, Jester, Usurper, Scapegoat artwork) beside the rank and name, in full colour. Images in `assets/people/`, uploaded as each person's photo in Sanity by `studio/scripts/roster-photos.ts`; replace one in the dashboard (People → photo). Empty role/bio/area lines no longer leave gaps. |
 | `v4.3-member-hover` | 2026-11-15 | People cards now work like the Projects cards: the full portrait shows uncropped, and the name is always shown at the bottom and the rank appears at the top on hover (tap or keyboard focus on phones). The Senex member is renamed nboruv. |
 
+## v5.1.4 (preview)
+
+Fixes menu links hanging on FETCHING: Netlify rewrote the links inside the `/_dc/*.html` templates. They are
+now `.txt`, and the local preview rewrites links the way Netlify does.
+
+## v5.1.3 (2026-12-03)
+
+Live site rolled back to v5.0.0.
+
 ## v5.1.2 (2026-12-03)
 
 Old Cloudflare host switched off and its config removed; Netlify build hook and Sanity webhook are in place.

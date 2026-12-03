@@ -189,7 +189,8 @@ for (const file of files) {
   const page = await render(file, data)
   const needsCms = /src="\.\/cms\.js/.test(page.html)
   const meta = headTags({file, title: page.title, description: page.description, data, siteUrl: SITE_URL})
-  writeFileSync(join(OUT, '_dc', file), template(page.html))
+  // .txt, not .html: Netlify rewrites links inside .html files, which broke the menu (v5.1.0-5.1.2).
+  writeFileSync(join(OUT, '_dc', file.replace('.html', '.txt')), template(page.html))
   writeFileSync(join(OUT, file), `<!DOCTYPE html>
 <html lang="en" data-wb-page="${file.slice(0, -5)}">
 <head>

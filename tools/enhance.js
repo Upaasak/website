@@ -36,7 +36,7 @@
     else window.addEventListener('load', loaded);
   })
     .then(function () { return needsCms ? script('/cms.js') : null; })
-    .then(function () { return realFetch('/_dc/' + page + '.html'); })
+    .then(function () { return realFetch('/_dc/' + page + '.txt'); })
     .then(function (r) { if (!r.ok) throw new Error('template ' + r.status); return r.text(); })
     .then(function (text) { source = text; return script('/vendor/react.js'); })
     .then(function () { return script('/vendor/react-dom.js'); })

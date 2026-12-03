@@ -16,7 +16,12 @@ createServer(async (req, res) => {
     else if (!extname(path)) path += '.html'
     const file = normalize(join(ROOT, path))
     if (!file.startsWith(ROOT + sep)) throw new Error('outside root')
-    const body = await readFile(file)
+    let body = await readFile(file)
+    // Netlify's "pretty URLs" rewrites relative page links inside every .html file it serves; do the same.
+    if (extname(file) === '.html') {
+      body = Buffer.from(body.toString().replace(/href=(["'])(?![a-z]+:|\/|#)([^"'{}]+?)\.html\1/gi, (m, q, name) =>
+        `href=${q}${new URL(name === 'index' ? './' : name, 'http://x' + path).pathname}${q}`))
+    }
     const type = TYPES[extname(file)] || 'application/octet-stream'
     const zip = /text|json|javascript|xml/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')
     res.writeHead(200, {'content-type': type, ...(zip && {'content-encoding': 'gzip'})}).end(zip ? gzipSync(body) : body)

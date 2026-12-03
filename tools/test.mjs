@@ -1,5 +1,5 @@
 // Regression checks on the built _site/ (run after `npm run build`).
-import {existsSync, readFileSync} from 'node:fs'
+import {existsSync, readdirSync, readFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {JSDOM} from 'jsdom'
@@ -38,7 +38,12 @@ for (const file of Object.keys(PAGES)) {
     const path = decodeURIComponent(ref.split(/[?#]/)[0]).replace(/^\.?\//, '') || 'index.html'
     if (!existsSync(join(OUT, path))) bad(`broken link ${ref}`)
   }
-  if (!existsSync(join(OUT, '_dc', file))) bad('live template missing')
+  if (!existsSync(join(OUT, '_dc', file.replace('.html', '.txt')))) bad('live template missing')
+}
+
+// Netlify rewrites relative links in .html files, so none may live in a subfolder.
+for (const f of readdirSync(OUT, {recursive: true})) {
+  if (/[\/].*\.html$|^.+[\/].+\.html$/.test(f)) problems.push(`${f}: .html in a subfolder gets its links rewritten by Netlify`)
 }
 
 for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'index.json', '404.html', 'assets/brand/og.jpg']) {
