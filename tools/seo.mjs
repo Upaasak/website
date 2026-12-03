@@ -106,19 +106,16 @@ function textOf(body) {
   return main.textContent.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n')
 }
 
-// Training crawlers stay blocked until the owner decides otherwise. Search and
-// user-requested fetches are allowed by the wildcard group.
-const TRAINING = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot']
+// The owner allows every crawler, AI training included (2026-12-03). Named for clarity.
+const AGENTS = ['*', 'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User',
+  'ClaudeBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot']
 
 export function discoveryFiles({rendered, data, siteUrl}) {
   const files = Object.keys(PAGES).filter((f) => rendered[f])
   const info = (f) => ({url: urlOf(siteUrl, f), title: rendered[f].title, description: describe(f, rendered[f].description, data)})
   const robots = `# robots.txt is guidance for crawlers, not access control.
-User-agent: *
+${AGENTS.map((a) => `User-agent: ${a}`).join('\n')}
 Allow: /
-
-${TRAINING.map((a) => `User-agent: ${a}`).join('\n')}
-Disallow: /
 
 Sitemap: ${siteUrl}/sitemap.xml
 `

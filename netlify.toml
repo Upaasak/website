@@ -24,6 +24,11 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
+[[headers]]
+  for = "/assets/fonts/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # The live templates are fetched by the page script; they are not pages of their own.
 [[headers]]
   for = "/_dc/*"

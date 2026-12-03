@@ -18,11 +18,22 @@
   var needsCms = document.currentScript.hasAttribute('data-cms');
   var realFetch = window.fetch.bind(window);
   var source;
-  // Wait until the static page has loaded and the browser is idle, so enhancement never delays it.
+  // Pages with canvas drawings start once loaded and idle. The others already look complete, so they
+  // start on the first interaction (or after 10 s), leaving the first paint alone.
+  var eager = document.currentScript.hasAttribute('data-eager');
   new Promise(function (resolve) {
-    function idle() { (window.requestIdleCallback || setTimeout)(resolve, {timeout: 1500}); }
-    if (document.readyState === 'complete') idle();
-    else window.addEventListener('load', idle);
+    var events = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      events.forEach(function (e) { window.removeEventListener(e, start); });
+      (window.requestIdleCallback || setTimeout)(resolve, {timeout: 500});
+    }
+    if (!eager) events.forEach(function (e) { window.addEventListener(e, start, {passive: true}); });
+    function loaded() { if (eager) start(); else setTimeout(start, 10000); }
+    if (document.readyState === 'complete') loaded();
+    else window.addEventListener('load', loaded);
   })
     .then(function () { return needsCms ? script('/cms.js') : null; })
     .then(function () { return realFetch('/_dc/' + page + '.html'); })

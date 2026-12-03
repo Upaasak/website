@@ -30,10 +30,8 @@ Visible changes: a few text colours darkened for contrast on `project-power` and
 larger navigation tap areas on some case files.
 
 ## Crawlers
-Search and user-requested fetches are allowed. Training agents are blocked: `GPTBot`, `ClaudeBot`,
-`Google-Extended`, `Applebot-Extended`, `CCBot`. The first three were checked against vendor documentation;
-Apple and Common Crawl were not. `Google-Extended` also controls Gemini grounding, not Google Search.
-To change this, edit `TRAINING` in `tools/seo.mjs`.
+Every crawler is allowed, AI training agents included (owner decision, 2026-12-03). The list is `AGENTS` in
+`tools/seo.mjs`.
 
 ## Verification
 
@@ -54,13 +52,18 @@ deployed build, real-device INP.
 comparable. Six pages have a "before". Full reports are in `dev/lighthouse/v5.1.0/`; the table is in
 `summary.md` there. Runs vary by several points.
 
-- Accessibility 95-100 and SEO 100 on all 14 pages: target met. Best practices 96-100.
-- **Performance 55-85 (projects reached 98 in one run): the 90 target is not met.** LCP is mostly 3-5 s
-  (target 2.5 s). Home and People scored lower than before.
-- **Layout shift:** `project-sentinel` measures 0.239 on some runs (target 0.1) when web fonts load.
+- Accessibility 95-100, SEO 100, best practices 96-100 on all 14 pages.
+- Performance 91-100 on 13 pages. `project-secondbrain` is 84 (target 90).
+- Layout shift is at most 0.042 on every page (target 0.1).
+- Largest paint is within 2.5 s on 7 pages; the others are 2.8-4.5 s in simulated mobile conditions.
 
-Next steps for performance: self-host and preload fonts (also fixes the shift), preload the largest image per
-page, delay the second-brain canvas.
+## How performance was reached
+- Fonts are served by the site (`website/assets/fonts/`, refreshed with `node tools/fonts.mjs`), inlined and
+  preloaded. Google Fonts is no longer contacted.
+- The first two images of a page load eagerly.
+- Pages with canvas drawings (home, IPDFT, second brain) start the live runtime once loaded. The other
+  pages start it on the first pointer, touch, key or scroll, or after 10 s. Until then the static page shows
+  the content as of the last build, and click-only extras (SENTINEL fullscreen button) are not yet active.
 
 ## Files
 | File | Why |
@@ -77,7 +80,11 @@ page, delay the second-brain canvas.
 - Preview: `cd tools && npm ci && npm run build && npm test && npm run preview`, then http://localhost:5500.
 - New page: add it to `PAGES` in `tools/seo.mjs` (the build fails otherwise).
 - Custom domain: set `SITE_URL` in Netlify and add the domain to Sanity CORS.
-- **Owner action:** create a Netlify build hook and a Sanity webhook that calls it on publish, so crawlers get
-  CMS changes.
-- Old Cloudflare host (`wrangler.jsonc`) still serves `website/` unrendered. Recommended: switch it off.
+- **Owner action (once), so crawlers get CMS changes:**
+  1. Netlify > the site > Project configuration > Build & deploy > Build hooks > Add build hook,
+     branch `main`. Copy the URL (keep it private).
+  2. sanity.io/manage > project `7h6avsoz` > API > Webhooks > Create. Paste the URL, dataset `production`,
+     trigger on create, update and delete, filter `!(_id in path("drafts.**"))`, method POST.
+- **Old Cloudflare host:** Cloudflare dashboard > Workers & Pages > `website` > Settings: disconnect the Git
+  repository, then disable the `workers.dev` route (or delete the Worker). Afterwards remove `wrangler.jsonc`.
 - `tools/import_export.py --apply` replaces whole pages and would undo these accessibility edits; merge by hand.

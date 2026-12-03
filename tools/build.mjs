@@ -2,12 +2,13 @@
 //   cd tools && npm ci && npm run build
 // SITE_URL (env) sets canonical URLs; change it when a custom domain arrives.
 // WB_OFFLINE=1 skips Sanity and uses website/content/snapshot.json.
-import {cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {runInNewContext} from 'node:vm'
 import {JSDOM, VirtualConsole} from 'jsdom'
+import {fontSheet} from './fontname.mjs'
 import {headTags, discoveryFiles, notFoundPage, PAGES} from './seo.mjs'
 
 const require = createRequire(import.meta.url)
@@ -66,6 +67,31 @@ const noopContext = () => new Proxy({}, {
   set: (t, k, v) => ((t[k] = v), true),
 })
 
+const GOOGLE_CSS = /https:\/\/fonts\.googleapis\.com\/css2?\?[^"']+/g
+
+function localSheet(url) {
+  const path = join(SRC, 'assets', 'fonts', fontSheet(url))
+  if (!existsSync(path)) throw new Error(`font not downloaded (run: node tools/fonts.mjs): ${url}`)
+  return read(path)
+}
+
+// Inline the font rules and preload the Latin file of each family, so text does not reflow late.
+function selfHostFonts(head) {
+  const preload = new Map()
+  let out = head.replace(/<link\b[^>]*href="(https:\/\/fonts\.googleapis\.com\/css[^"]+)"[^>]*>/g, (tag, url) => {
+    const css = localSheet(url)
+    for (const [, face] of css.matchAll(/@font-face\s*{([^}]+)}/g)) {
+      if (!/unicode-range:\s*U\+0000-00FF/.test(face)) continue
+      const family = /font-family:\s*'([^']+)'/.exec(face)[1]
+      if (!preload.has(family)) preload.set(family, /url\(([^)]+)\)/.exec(face)[1])
+    }
+    return `<style>${css}</style>`
+  })
+  out = out.replace(/<link\b[^>]*href="https:\/\/fonts\.(googleapis|gstatic)\.com\/?"[^>]*>/g, '')
+  const links = [...preload.values()].map((href) => `<link rel="preload" as="font" type="font/woff2" href="${href}" crossorigin>`)
+  return links.join('\n') + '\n' + out
+}
+
 async function render(file, data) {
   const html = read(join(SRC, file))
   const errors = []
@@ -108,6 +134,11 @@ async function render(file, data) {
     if (!style.textContent.trim() && style.sheet) style.textContent = [...style.sheet.cssRules].map((r) => r.cssText).join('\n')
   }
   root.querySelectorAll('[data-dc-tpl]').forEach((el) => el.removeAttribute('data-dc-tpl'))
+  // The first images are usually the largest paint: fetch them straight away.
+  ;[...root.querySelectorAll('img')].slice(0, 2).forEach((img, i) => {
+    img.removeAttribute('loading')
+    if (i === 0) img.setAttribute('fetchpriority', 'high')
+  })
   const body = root.innerHTML
   const rawTitle = /<title>([^<]*)<\/title>/.exec(html)?.[1] || 'Whistleblower Lab'
   const title = new JSDOM(`<p>${rawTitle}</p>`).window.document.querySelector('p').textContent
@@ -122,12 +153,7 @@ async function render(file, data) {
     // The runtime adds its own copy of every style on boot, so these go at swap time.
     if (el.tagName === 'STYLE') el.setAttribute('data-wb-static', '')
   })
-  // Font stylesheets must not block the first paint (display=swap shows text meanwhile).
-  let head = doc.head.innerHTML.trim()
-  head = head.replace(/\sdata-dc-tpl="\d+"/g, '').replace(/<link\b[^>]*>/g, (tag) => {
-    if (!tag.includes('fonts.googleapis.com/css')) return tag
-    return tag.replace(/\s*\/?>$/, ` media="print" onload="this.media='all'">`) + `<noscript>${tag}</noscript>`
-  })
+  const head = selfHostFonts(doc.head.innerHTML.trim().replace(/\sdata-dc-tpl="\d+"/g, ''))
   w.close()
   return {html, head, body, title, description}
 }
@@ -138,7 +164,11 @@ function template(html) {
   const end = html.lastIndexOf('</x-dc>') + '</x-dc>'.length
   const logic = /<script type="text\/x-dc"[\s\S]*?<\/script>/.exec(html.slice(end))
   if (start < 0 || !logic) throw new Error('template or logic script missing')
-  return html.slice(start, end) + '\n' + logic[0] + '\n'
+  // The live page uses the same local font files; Google is never contacted.
+  const local = html.slice(start, end)
+    .replace(GOOGLE_CSS, (url) => (localSheet(url), `/assets/fonts/${fontSheet(url)}`))
+    .replace(/<link[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com\/?"[^>]*>\n?/g, '')
+  return local + '\n' + logic[0] + '\n'
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -173,7 +203,7 @@ ${page.head}
 </head>
 <body>
 <div id="wb-static">${page.body}</div>
-<script src="/enhance.js"${needsCms ? ' data-cms' : ''} defer></script>
+<script src="/enhance.js"${needsCms ? ' data-cms' : ''}${/<canvas/.test(page.html) ? ' data-eager' : ''} defer></script>
 </body>
 </html>
 `)
