@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,28 +23,36 @@
   img { max-width: 100%; }
   h1, h2, h3 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
+  .wb-skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
+  .wb-skip:focus { position: fixed; left: 8px; top: 8px; padding: 10px 14px; background: #05070A; color: #39FF88; border: 2px solid #39FF88; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace; }
+  .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #main { scroll-margin-top: 60px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </helmet>
+<a class="wb-skip" href="#main">Skip to content</a>
 <div style="position: relative; background: #1A1A1A; color: #FFFFFF; font-family: 'Roboto', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
   <sc-if value="{{ grid }}" hint-placeholder-val="{{ true }}">
     <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(0,255,127,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,127,0.05) 1px, transparent 1px); background-size: 32px 32px, 32px 32px;"></div>
   </sc-if>
 
-  <div style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+  <nav aria-label="Primary" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
     <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
       <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
-      <span style="color: #77838E;">│</span>
+      <span aria-hidden="true" style="color: #77838E;">│</span>
       <span>ASIC · FPGA · DV</span>
     </div>
     <div style="display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap;">
-      <a href="index.html" style="color: #7AAE91;">HOME</a>
-      <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
-      <a href="projects.html" style="color: #D7E0E6;">PROJECTS</a>
-      <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
-      <a href="publications.html" style="color: #7AAE91;">PUBS</a>
-      <a href="news.html" style="color: #7AAE91;">NEWS</a>
+      <a href="index.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px;">HOME</a>
+      <a href="research.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px;">RESEARCH</a>
+      <a aria-current="true" href="projects.html" style="color: #D7E0E6; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px;">PROJECTS</a>
+      <a href="people.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px;">PEOPLE</a>
+      <a href="publications.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px;">PUBS</a>
+      <a href="news.html" style="color: #7AAE91; display: inline-block; padding-block: 6px; min-height: 24px; min-width: 40px; margin-block: -5px;">NEWS</a>
     </div>
-  </div>
+  </nav>
+
+  <main id="main">
 
   <header data-screen-label="Banner" style="position: relative; z-index: 1; background: #000000; border-bottom: 1px solid #00FF7F;">
     <img src="https://cdn.sanity.io/images/7h6avsoz/production/3c2e95b355124ef85ff0d014bba75e2aa072d1b7-1000x515.webp?w=1400&amp;auto=format" width="1000" height="515" alt="Two dithered hands meeting through a PROJECT.EXE window under the letters TCP/IP" style="display: block; width: 100%; max-width: 1400px; margin: 0 auto; height: auto;" />
@@ -57,7 +65,7 @@
     </div>
   </header>
 
-  <main style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 28px;">
+  <div style="position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 28px;">
     <div style="padding-top: 26px;"><a href="projects.html" style="font-family: 'VT323', monospace; font-size: 20px;">&lt; cd ../projects</a></div>
 
     <section data-screen-label="01 What it is" style="padding-top: 22px;">
@@ -122,10 +130,10 @@
           <figcaption style="display: flex; gap: 14px; flex-wrap: wrap; padding-top: 14px; font-family: 'VT323', monospace; font-size: 17px; color: #9E9E9E;"><span><span style="color: #00FF7F;">■</span> project VHDL</span><span><span style="color: #00BFFF;">■</span> line side + transceiver</span><span>no processor on any path</span></figcaption>
         </figure>
         <div style="display: grid; gap: 18px;">
-          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">TWO MACHINES, NOT ONE</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">A table-driven state machine holds the connection state, CLOSED through TIME_WAIT, and knows only states and events. A sequencer around it runs every sequence-number test first, so no unchecked segment can reach the table.</p></div>
-          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">TX PATH</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The application writes into a send buffer. A segment is cut to the smaller of the congestion window and the peer's window, and to 1460 bytes less every option byte that may ride on it. The bridge builds the header and checksum while it reads.</p></div>
-          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">RX PATH</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The window test, PAWS and the RFC 5961 rules decide in one clock state whether a segment may change anything. Out-of-order bytes wait in a reassembly window of 4 KiB or 64 KiB.</p></div>
-          <div style="display: grid; gap: 8px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">MANY CONNECTIONS</div><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">More connections come from replication: N complete engines behind one bridge, and on 10G, N lanes behind a steering block. The demux holds no TCP state, so a routing bug cannot corrupt a connection.</p></div>
+          <div style="display: grid; gap: 8px;"><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">TWO MACHINES, NOT ONE</h3><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">A table-driven state machine holds the connection state, CLOSED through TIME_WAIT, and knows only states and events. A sequencer around it runs every sequence-number test first, so no unchecked segment can reach the table.</p></div>
+          <div style="display: grid; gap: 8px;"><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">TX PATH</h3><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The application writes into a send buffer. A segment is cut to the smaller of the congestion window and the peer's window, and to 1460 bytes less every option byte that may ride on it. The bridge builds the header and checksum while it reads.</p></div>
+          <div style="display: grid; gap: 8px;"><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">RX PATH</h3><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">The window test, PAWS and the RFC 5961 rules decide in one clock state whether a segment may change anything. Out-of-order bytes wait in a reassembly window of 4 KiB or 64 KiB.</p></div>
+          <div style="display: grid; gap: 8px;"><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 16px; color: #00BFFF;">MANY CONNECTIONS</h3><p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">More connections come from replication: N complete engines behind one bridge, and on 10G, N lanes behind a steering block. The demux holds no TCP state, so a routing bug cannot corrupt a connection.</p></div>
         </div>
       </div>
     </section>
@@ -133,7 +141,7 @@
     <section data-screen-label="03 Two builds" style="padding-top: 72px; display: grid; gap: 22px;">
       <h2 style="margin: 0; font-family: 'Share Tech Mono', monospace; font-weight: 400; font-size: 26px;"><span style="color: #00FF7F;">02 //</span> ONE DESIGN, TWO BUILDS</h2>
       <p style="margin: 0; max-width: 78ch; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">Compliance is a property of the bitstream, not the source. One switch, <span style="font-family: 'Share Tech Mono', monospace; color: #00BFFF;">BT_COMPLIANT</span>, fans out into about twenty engine generics. Profile <b>f</b> turns on every RFC knob.</p>
-      <div style="overflow-x: auto; border: 1px solid #333333; background: #0A0A0A;">
+      <div tabindex="0" style="overflow-x: auto; border: 1px solid #333333; background: #0A0A0A;">
         <div style="min-width: 640px; display: grid; grid-template-columns: 180px repeat(3, minmax(0, 1fr)); font-size: 14.5px;">
           <div style="padding: 12px 16px; border-bottom: 1px solid #333333; font-family: 'VT323', monospace; font-size: 18px; color: #9E9E9E;"></div>
           <div style="padding: 12px 16px; border-bottom: 1px solid #333333; font-family: 'Share Tech Mono', monospace; color: #FFFFFF;">FAIL-FAST · a, ll</div>
@@ -171,7 +179,7 @@
           <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #E6E6E6;">In this run the harness drops the engine's twelfth data segment. Three duplicate ACKs with growing SACK blocks trigger fast recovery, one retransmit repairs the hole, and the connection closes cleanly. The byte counts close exactly: 20,042 bytes each way.</p>
           <div style="font-family: 'VT323', monospace; font-size: 19px; color: #9E9E9E;">run kp20k_drop12b · echoed=20000/20000 · bad_csum=0 · VERDICT PASS</div>
         </div>
-        <pre style="margin: 0; padding: 18px; background: #000000; border: 1px solid #333333; font-family: 'VT323', monospace; font-size: 18px; line-height: 1.35; color: #BDBDBD; overflow-x: auto; white-space: pre;"><span style="color: #9E9E9E;">  µs   dir  segment</span>
+        <pre tabindex="0" style="margin: 0; padding: 18px; background: #000000; border: 1px solid #333333; font-family: 'VT323', monospace; font-size: 18px; line-height: 1.35; color: #BDBDBD; overflow-x: auto; white-space: pre;"><span style="color: #9E9E9E;">  µs   dir  segment</span>
   0.42 <span style="color: #00BFFF;">K→E</span>  SYN  mss 1460 sackOK TS ws 10
   1.69 <span style="color: #00FF7F;">E→K</span>  SYN,ACK  win 4096
   2.23      ESTABLISHED
@@ -273,7 +281,7 @@
 
     <section data-screen-label="08 Open items" style="padding-top: 72px;">
       <div style="border: 1px solid #00BFFF; padding: 18px; display: grid; gap: 12px;">
-        <div style="font-family: 'Share Tech Mono', monospace; font-size: 15px; color: #00BFFF;">OPEN ITEMS</div>
+        <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 15px; color: #00BFFF;">OPEN ITEMS</h3>
         <div style="display: grid; gap: 8px; font-size: 15px; line-height: 1.65; color: #E6E6E6;">
           <div>The images that passed on silicon predate the red-team fixes; those are verified in simulation only.</div>
           <div>Profile f has one silicon run. It found a defect (the give-up RST went to the wrong port), now fixed in simulation.</div>
@@ -292,7 +300,9 @@
         </div>
       </div>
     </section>
-  </main>
+  </div>
+
+</main>
 
   <footer style="position: relative; z-index: 1; max-width: 1240px; margin: 64px auto 0; padding: 18px 28px 32px; border-top: 1px solid #00FF7F; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'VT323', monospace; font-size: 20px; color: #9E9E9E;">
     <span><span style="color: #00FF7F;">lab@whistleblower:~$</span> <a href="projects.html">cd ../projects</a></span>

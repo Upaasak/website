@@ -53,37 +53,45 @@
   @media (pointer: coarse) {
     .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
   }
+  .wb-skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
+  .wb-skip:focus { position: fixed; left: 8px; top: 8px; padding: 10px 14px; background: #05070A; color: #39FF88; border: 2px solid #39FF88; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace; }
+  .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #main { scroll-margin-top: 60px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </helmet>
+<a class="wb-skip" href="#main">Skip to content</a>
 <div style="position: relative; background: linear-gradient(180deg, #0D0D0D 0%, #111814 55%, #0D0D0D 100%); color: #FFFFFF; font-family: 'Roboto', system-ui, sans-serif; min-height: 100vh; overflow-x: hidden;">
   <sc-if value="{{ circuit }}" hint-placeholder-val="{{ true }}">
     <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(0,255,127,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,191,255,0.045) 1px, transparent 1px), linear-gradient(rgba(0,255,127,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,127,0.02) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;"></div>
   </sc-if>
 
-  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
+  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
     <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
       <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
-      <span style="color: #77838E;">│</span>
+      <span aria-hidden="true" style="color: #77838E;">│</span>
       <span>ASIC · FPGA · DV</span>
     </div>
     <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
       <a href="index.html" style="color: #7AAE91;">HOME</a>
       <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
-      <a href="projects.html" style="color: #D7E0E6;">PROJECTS</a>
+      <a aria-current="true" href="projects.html" style="color: #D7E0E6;">PROJECTS</a>
       <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
       <a href="publications.html" style="color: #7AAE91;">PUBS</a>
       <a href="news.html" style="color: #7AAE91;">NEWS</a>
     </div>
-  </div>
+  </nav>
+
+  <main id="main">
 
   
   <div style="position: relative; z-index: 2; background: #000000; border-bottom: 1px solid #00FF7F; overflow: hidden; height: 34px; display: flex; align-items: center;">{{ ticker }}</div>
 
-  <main style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px;">
+  <div style="position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px;">
     <div style="padding-top: 24px;"><a href="projects.html" style="font-family: 'Share Tech Mono', monospace; font-size: 14px;">&lt; ALL PROJECTS</a></div>
 
     <sc-if value="{{ loading }}">
-      <div data-screen-label="Loading" style="min-height: 100vh; padding-top: 28px; font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 0.2em; color: #00FF7F;">&gt; CONNECTING TO FEED <span class="cms-cursor">▌</span></div>
+      <div data-screen-label="Loading" style="min-height: 100vh; padding-top: 28px; font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 0.2em; color: #00FF7F;">&gt; CONNECTING TO FEED <span aria-hidden="true" class="cms-cursor">▌</span></div>
     </sc-if>
     <sc-if value="{{ failed }}">
       <div data-screen-label="Error" style="min-height: 100vh; padding-top: 28px; font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 0.1em; color: #FF1744;">▲ FEED DOWN — the content service did not answer. <a href="project-hft.html">[ RECONNECT ]</a></div>
@@ -123,7 +131,7 @@
         <sc-for list="{{ pipeline.stages }}" as="s" hint-placeholder-count="7">
           <div style="background: #141414; border: 1px solid {{ s.border }}; padding: 14px 12px; display: grid; gap: 8px; align-content: start;" style-hover="box-shadow: 0 0 0 1px #00FF7F, 0 0 22px rgba(0,255,127,0.35);">
             <div style="display: flex; justify-content: space-between; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #A0A0A0;"><span>{{ s.n }}</span><span style="color: #00FF7F;">PASS</span></div>
-            <div style="font-family: 'Share Tech Mono', monospace; font-size: 14.5px; color: {{ s.color }};">{{ s.name }}</div>
+            <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Share Tech Mono', monospace; font-size: 14.5px; color: {{ s.color }};">{{ s.name }}</h3>
             <div style="font-size: 13px; line-height: 1.5; color: #CFCFCF;">{{ s.role }}</div>
             <div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #00BFFF;">{{ s.cov }}</div>
           </div>
@@ -161,7 +169,7 @@
         </div>
         <div style="display: grid; gap: 16px;">
           <sc-if value="{{ table.has }}">
-          <div style="overflow-x: auto;">
+          <div tabindex="0" style="overflow-x: auto;">
             <div style="min-width: 440px; display: grid; font-size: 14px;">
               <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 0.7fr 0.7fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid #00FF7F; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #A0A0A0;"><sc-for list="{{ table.head }}" as="h"><span>{{ h }}</span></sc-for></div>
               <sc-for list="{{ table.rows }}" as="r">
@@ -204,7 +212,7 @@
       </sc-if>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px;">
         <sc-for list="{{ tcards }}" as="c">
-          <div style="background: #111111; border: 1px solid {{ c.accent }}; padding: 16px; display: grid; gap: 6px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{ c.accent }}; animation: {{ c.anim }};">{{ c.value }}</div><div style="font-family: 'Bebas Neue', sans-serif; font-size: 26px;">{{ c.label }}</div><div style="font-size: 14px; color: #CFCFCF;">{{ c.detail }}</div></div>
+          <div style="background: #111111; border: 1px solid {{ c.accent }}; padding: 16px; display: grid; gap: 6px;"><div style="font-family: 'Share Tech Mono', monospace; font-size: 12px; color: {{ c.accent }}; animation: {{ c.anim }};">{{ c.value }}</div><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bebas Neue', sans-serif; font-size: 26px;">{{ c.label }}</h3><div style="font-size: 14px; color: #CFCFCF;">{{ c.detail }}</div></div>
         </sc-for>
       </div>
     </section>
@@ -237,7 +245,7 @@
       </sc-if>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px;">
         <sc-for list="{{ ecards }}" as="c">
-          <div style="background: #111111; border: 1px solid #2A2A2A; padding: 16px; display: grid; gap: 6px;"><div style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: {{ c.color }};">{{ c.label }}</div><div style="font-size: 14px; line-height: 1.6; color: #CFCFCF;">{{ c.detail }}</div></div>
+          <div style="background: #111111; border: 1px solid #2A2A2A; padding: 16px; display: grid; gap: 6px;"><h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: {{ c.color }};">{{ c.label }}</h3><div style="font-size: 14px; line-height: 1.6; color: #CFCFCF;">{{ c.detail }}</div></div>
         </sc-for>
       </div>
     </section>
@@ -299,7 +307,9 @@
     </section>
     </sc-if>
     </sc-if>
-  </main>
+  </div>
+
+</main>
 
   <footer style="position: relative; z-index: 1; max-width: 1280px; margin: 40px auto 0; padding: 16px 28px 30px; border-top: 1px solid #00FF7F; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: 'Share Tech Mono', monospace; font-size: 14px; color: #A0A0A0;">
     <a href="projects.html">&lt; BACK TO ALL PROJECTS</a>

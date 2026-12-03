@@ -50,30 +50,39 @@
   @media (pointer: coarse) {
     .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
   }
+  .wb-skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
+  .wb-skip:focus { position: fixed; left: 8px; top: 8px; padding: 10px 14px; background: #05070A; color: #39FF88; border: 2px solid #39FF88; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace; }
+  .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #main { scroll-margin-top: 60px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .wb-card:focus .wb-card-ov, .wb-card:focus-within .wb-card-ov { opacity: 1 !important; }
 </style>
 </helmet>
+<a class="wb-skip" href="#main">Skip to content</a>
 <div style="background: #05070A; color: #39FF88; font-family: 'IBM Plex Mono', ui-monospace, monospace; min-height: 100vh; overflow-x: hidden;">
 
-  <div class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-size: 12px; letter-spacing: 0.12em;">
+  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-size: 12px; letter-spacing: 0.12em;">
     <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
       <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-weight: 400; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
-      <span style="color: #77838E;">│</span>
+      <span aria-hidden="true" style="color: #77838E;">│</span>
       <span>ASIC · FPGA · DV</span>
     </div>
     <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px;">
       <a href="index.html" style="color: #7AAE91;">HOME</a>
       <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
-      <span style="color: #D7E0E6;">PROJECTS</span>
+      <span aria-current="page" style="color: #D7E0E6;">PROJECTS</span>
       <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
       <a href="publications.html" style="color: #7AAE91;">PUBS</a>
       <a href="news.html" style="color: #7AAE91;">NEWS</a>
     </div>
-  </div>
+  </nav>
+
+  <main id="main">
 
   <sc-if value="{{ loading }}">
     <section data-screen-label="Loading" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0; min-height: 100vh; font-size: 12px; letter-spacing: 0.2em; color: #7AAE91;">
-      <div>▚▚ 03 / PROJECTS ▞▞</div>
-      <div style="margin-top: 22px;">&gt; FETCHING PROJECTS <span class="cms-cursor" style="color: #39FF88;">▌</span></div>
+      <div><span aria-hidden="true">▚▚</span> 03 / PROJECTS <span aria-hidden="true">▞▞</span></div>
+      <div style="margin-top: 22px;">&gt; FETCHING PROJECTS <span aria-hidden="true" class="cms-cursor" style="color: #39FF88;">▌</span></div>
     </section>
   </sc-if>
 
@@ -95,21 +104,21 @@
   <section data-screen-label="Active" style="max-width: 1520px; margin: 0 auto; padding: 46px 28px 0;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
       <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 9px; font-weight: 400; letter-spacing: 0.04em; font-family: 'Silkscreen', monospace;">A</span>
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; color: #D7E0E6;">PROJECTS</span>
-      <span style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
+      <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; color: #D7E0E6;">PROJECTS</h2>
+      <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
       <span style="font-size: 12px; color: #77838E;">{{ countLabel }}</span>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;">
 
       <sc-for list="{{ projects }}" as="p">
-      <div style="border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+      <div class="wb-card" tabindex="{{ p.tabIndex }}" style="border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>{{ p.code }}</span><span style="color: {{ p.stageColor }};">{{ p.stage }}</span></div>
         <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
           <sc-if value="{{ p.image }}">
             <img sc-camel-src="{{ p.image }}" sc-camel-src-set="{{ p.srcset }}" sizes="(max-width: 700px) 100vw, 33vw" alt="{{ p.imageAlt }}" loading="{{ p.loading }}" fetchpriority="{{ p.priority }}" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
           </sc-if>
-          <div style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
-            <div style="font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">{{ p.title }}</div>
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">{{ p.title }}</h3>
             <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">{{ p.tags }}</div>
             <p style="margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">{{ p.summary }}</p>
             <sc-if value="{{ p.caseFileHref }}">
@@ -129,8 +138,8 @@
   <section data-screen-label="Queue" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
       <span style="color: #05070A; background: #7AAE91; padding: 6px 9px; font-size: 9px; font-weight: 400; letter-spacing: 0.04em; font-family: 'Silkscreen', monospace;">B</span>
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; color: #D7E0E6;">{{ queueSlot.heading }}</span>
-      <span style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
+      <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; color: #D7E0E6;">{{ queueSlot.heading }}</h2>
+      <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
       <span style="font-size: 12px; color: #77838E;">{{ queueSlot.kicker }}</span>
     </div>
     <sc-for list="{{ queueSlot.paras }}" as="x">
@@ -150,7 +159,7 @@
   <sc-if value="{{ cta.heading }}">
   <section data-screen-label="CTA" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
     <div style="border: 1px solid #39FF88; padding: 26px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;">
-      <div style="font-size: 15px; color: #D7E0E6; letter-spacing: 0.06em;">{{ cta.heading }}</div>
+      <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 15px; color: #D7E0E6; letter-spacing: 0.06em;">{{ cta.heading }}</h2>
       <sc-for list="{{ cta.links }}" as="l">
         <a href="{{ l.href }}" style="border: 1px solid #39FF88; padding: 11px 20px; font-size: 13px; letter-spacing: 0.16em; font-weight: 700;">{{ l.label }}</a>
       </sc-for>
@@ -159,7 +168,9 @@
   </sc-if>
   </sc-if>
 
-  <div style="max-width: 1520px; margin: 74px auto 0; padding: 0 28px;">
+</main>
+
+  <footer style="max-width: 1520px; margin: 74px auto 0; padding: 0 28px;">
     <div style="border-top: 1px solid #163D2A; padding: 26px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; font-size: 12.5px;">
       <div style="display: grid; gap: 8px; align-content: start;">
         <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">WHISTLEBLOWER</div>
@@ -171,20 +182,20 @@
       </div>
       <div style="display: grid; gap: 8px; align-content: start;">
         <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">INDEX</div>
-        <div class="wb-foot-links" style="display: flex; flex-wrap: wrap; gap: 6px 14px;">
+        <nav aria-label="Footer" class="wb-foot-links" style="display: flex; flex-wrap: wrap; gap: 6px 14px;">
           <a href="index.html" style="color: #7AAE91;">HOME</a>
           <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
           <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
           <a href="publications.html" style="color: #7AAE91;">PUBS</a>
           <a href="news.html" style="color: #7AAE91;">NEWS</a>
-        </div>
+        </nav>
       </div>
     </div>
     <div style="border-top: 1px solid #182027; padding: 14px 0 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 11px; letter-spacing: 0.14em; color: #77838E;">
-      <span>▓▒░ END OF FILE ░▒▓</span>
+      <span><span aria-hidden="true">▓▒░</span> END OF FILE <span aria-hidden="true">░▒▓</span></span>
       <span>WHISTLEBLOWER LAB · MMXXVI</span>
     </div>
-  </div>
+  </footer>
 
 </div>
 </x-dc>
@@ -220,6 +231,8 @@ class Component extends DCLogic {
       imageAlt: (p.cardImage && p.cardImage.alt) || p.title,
       title: p.title, tags: p.tags, summary: p.summary,
       caseFileHref: p.caseFile === 'live' && DESIGNS.indexOf(p.design) !== -1 ? 'project-' + p.design + '.html' : undefined,
+      // Cards without a link still take focus so their text can be revealed from the keyboard.
+      tabIndex: p.caseFile === 'live' && DESIGNS.indexOf(p.design) !== -1 ? undefined : '0',
     }));
     const q = page.slot.queue || {};
     const queueSlot = { heading: q.heading || 'QUEUE', kicker: q.kicker, paras: q.paras || [] };
