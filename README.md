@@ -6,7 +6,7 @@ in the dashboard and appear on the site within about a minute, with no code chan
 
 | What | Where |
 |---|---|
-| Live site | https://whistle-blower-labs.netlify.app (Netlify); old host: https://website.vipul-km.workers.dev |
+| Live site | https://whistle-blower-labs.netlify.app (Netlify) |
 | Editor dashboard | https://whistleblower-lab.sanity.studio |
 | Code | https://github.com/Upaasak/website (Netlify deploys the production branch automatically) |
 | Sanity project | ID `7h6avsoz`, dataset `production`, organization "Whistleblower Lab" |
@@ -24,7 +24,7 @@ For editors: see [docs/EDITING.md](docs/EDITING.md). History of changes: [docs/C
 | `docs/` | EDITING, WORKFLOW, CHANGELOG | No |
 | `dev/` | History: screenshots, audits, old captures | No |
 
-Netlify runs `tools/build.mjs`, which pre-renders `website/` into `_site/` (see docs/OPTIMIZATION-v5.1.0.md). `wrangler.jsonc` points the old Cloudflare host at `website/`.
+Netlify runs `tools/build.mjs`, which pre-renders `website/` into `_site/` (see docs/OPTIMIZATION-v5.1.0.md).
 
 **New updates go in `incoming/` first.** See [docs/WORKFLOW.md](docs/WORKFLOW.md).
 

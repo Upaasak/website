@@ -80,11 +80,7 @@ comparable. Six pages have a "before". Full reports are in `dev/lighthouse/v5.1.
 - Preview: `cd tools && npm ci && npm run build && npm test && npm run preview`, then http://localhost:5500.
 - New page: add it to `PAGES` in `tools/seo.mjs` (the build fails otherwise).
 - Custom domain: set `SITE_URL` in Netlify and add the domain to Sanity CORS.
-- **Owner action (once), so crawlers get CMS changes:**
-  1. Netlify > the site > Project configuration > Build & deploy > Build hooks > Add build hook,
-     branch `main`. Copy the URL (keep it private).
-  2. sanity.io/manage > project `7h6avsoz` > API > Webhooks > Create. Paste the URL, dataset `production`,
-     trigger on create, update and delete, filter `!(_id in path("drafts.**"))`, method POST.
-- **Old Cloudflare host:** Cloudflare dashboard > Workers & Pages > `website` > Settings: disconnect the Git
-  repository, then disable the `workers.dev` route (or delete the Worker). Afterwards remove `wrangler.jsonc`.
+- **Rebuild on publish:** the Sanity webhook `sanity` (dataset `production`, drafts excluded) calls the Netlify
+  build hook `sanity` on `main`. Set up and checked by the owner on 2026-12-03.
+- The old Cloudflare Worker is disconnected from the repository and its `workers.dev` addresses are off.
 - `tools/import_export.py --apply` replaces whole pages and would undo these accessibility edits; merge by hand.
