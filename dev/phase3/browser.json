@@ -1,0 +1,223 @@
+{
+ "base": "http://localhost:5511",
+ "at": "2026-12-03T20:08:38.187Z",
+ "pages": {
+  "/ desktop": {
+   "words": 552,
+   "lcpMs": 140,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/research desktop": {
+   "words": 355,
+   "lcpMs": 84,
+   "cls": 0.001,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/projects desktop": {
+   "words": 637,
+   "lcpMs": 120,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/people desktop": {
+   "words": 82,
+   "lcpMs": 124,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/publications desktop": {
+   "words": 163,
+   "lcpMs": 104,
+   "cls": 0.001,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/news desktop": {
+   "words": 292,
+   "lcpMs": 104,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-hft desktop": {
+   "words": 754,
+   "lcpMs": 156,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-ipdft desktop": {
+   "words": 358,
+   "lcpMs": 112,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-power desktop": {
+   "words": 1468,
+   "lcpMs": 180,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-pqc desktop": {
+   "words": 507,
+   "lcpMs": 160,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-secondbrain desktop": {
+   "words": 428,
+   "lcpMs": 156,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-sentinel desktop": {
+   "words": 812,
+   "lcpMs": 152,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-swarm desktop": {
+   "words": 602,
+   "lcpMs": 208,
+   "cls": 0.007,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-tcpip desktop": {
+   "words": 1347,
+   "lcpMs": 212,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/ mobile": {
+   "words": 552,
+   "lcpMs": 168,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/research mobile": {
+   "words": 355,
+   "lcpMs": 116,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/projects mobile": {
+   "words": 637,
+   "lcpMs": 160,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/people mobile": {
+   "words": 82,
+   "lcpMs": 144,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/publications mobile": {
+   "words": 163,
+   "lcpMs": 116,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/news mobile": {
+   "words": 292,
+   "lcpMs": 116,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-hft mobile": {
+   "words": 754,
+   "lcpMs": 204,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-ipdft mobile": {
+   "words": 358,
+   "lcpMs": 136,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-power mobile": {
+   "words": 1468,
+   "lcpMs": 216,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-pqc mobile": {
+   "words": 507,
+   "lcpMs": 184,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-secondbrain mobile": {
+   "words": 428,
+   "lcpMs": 180,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-sentinel mobile": {
+   "words": 812,
+   "lcpMs": 136,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-swarm mobile": {
+   "words": 602,
+   "lcpMs": 224,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-tcpip mobile": {
+   "words": 1347,
+   "lcpMs": 204,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  }
+ },
+ "walkWithoutJs": [
+  "/research",
+  "/projects",
+  "/people",
+  "/publications",
+  "/news",
+  "/",
+  "/projects",
+  "/project-sentinel"
+ ],
+ "walkWithJs": [
+  "/research.html",
+  "/projects.html",
+  "/people.html",
+  "/publications.html",
+  "/news.html",
+  "/index.html",
+  "/projects.html",
+  "/project-sentinel.html"
+ ],
+ "problems": []
+}

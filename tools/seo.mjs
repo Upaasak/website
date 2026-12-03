@@ -20,11 +20,18 @@ export const PAGES = {
   'project-tcpip.html': {type: 'TechArticle', slug: 'tcpip'},
 }
 
-const urlOf = (siteUrl, file) => `${siteUrl}/${file === 'index.html' ? '' : file}`
+// Canonical addresses are extensionless, matching the links Netlify serves. `.html` still resolves.
+export const pathOf = (file) => (file === 'index.html' ? '/' : '/' + file.replace(/\.html$/, ''))
+const urlOf = (siteUrl, file) => siteUrl + pathOf(file)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)))
 const project = (data, slug) => data.projects.find((p) => p.slug === slug) || {}
-const absolute = (siteUrl, href) => (href ? new URL(href, siteUrl + '/').href : undefined)
+const absolute = (siteUrl, href) => {
+  if (!href) return undefined
+  const url = new URL(href, siteUrl + '/')
+  if (url.origin === new URL(siteUrl).origin) url.pathname = url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '')
+  return url.href
+}
 
 function describe(file, fallback, data) {
   const page = PAGES[file]
@@ -54,7 +61,7 @@ function graph({file, title, description, data, siteUrl}) {
   if (file === 'projects.html') {
     node.mainEntity = list(data.projects.filter((p) => p.listed !== false).map((p) => clean({
       '@type': 'CreativeWork', name: p.title, description: p.summary,
-      url: p.caseFile === 'live' && PAGES[`project-${p.design}.html`] ? `${siteUrl}/project-${p.design}.html` : undefined,
+      url: p.caseFile === 'live' && PAGES[`project-${p.design}.html`] ? `${siteUrl}/project-${p.design}` : undefined,
     })))
   }
   if (file === 'publications.html') {
@@ -66,7 +73,7 @@ function graph({file, title, description, data, siteUrl}) {
   }
   if (page.slug) {
     out.push({'@type': 'BreadcrumbList', itemListElement: [
-      ['Home', `${siteUrl}/`], ['Projects', `${siteUrl}/projects.html`], [project(data, page.slug).title || title, url],
+      ['Home', `${siteUrl}/`], ['Projects', `${siteUrl}/projects`], [project(data, page.slug).title || title, url],
     ].map(([name, item], i) => ({'@type': 'ListItem', position: i + 1, name, item}))})
   }
   return {'@context': 'https://schema.org', '@graph': out}
@@ -82,6 +89,8 @@ export function headTags(args) {
     meta('name', 'description', description),
     meta('name', 'robots', 'index, follow, max-image-preview:large'),
     meta('name', 'theme-color', '#05070A'),
+    ...(file === 'index.html' ? [['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION], ['msvalidate.01', process.env.BING_SITE_VERIFICATION]]
+      .filter(([, v]) => v).map(([k, v]) => meta('name', k, v)) : []),
     `<link rel="canonical" href="${url}">`,
     meta('property', 'og:type', PAGES[file].slug ? 'article' : 'website'),
     meta('property', 'og:site_name', LAB),
@@ -147,23 +156,26 @@ ${contact.filter(Boolean).join('\n')}
 Full text of every page: ${siteUrl}/llms-full.txt
 `
   const full = files.map((f) => `# ${info(f).title}\n${info(f).url}\n\n${textOf(rendered[f].body)}\n`).join('\n---\n\n')
+  const updated = Object.values(data).flat().map((d) => d?._updatedAt).filter(Boolean).sort().at(-1)
   // Only fields the pages themselves publish.
   const index = {
-    name: LAB, url: `${siteUrl}/`, pages: files.map(info),
+    name: LAB, url: `${siteUrl}/`, contentUpdatedAt: updated, contact: clean({email: data.settings.email, github: data.settings.github}), pages: files.map(info),
     researchAreas: data.areas.map((a) => clean({code: a.code, title: a.title, status: a.status, description: a.description})),
     projects: data.projects.filter((p) => p.listed !== false).map((p) => clean({
       title: p.title, code: p.code, stage: p.stage, tags: p.tags, summary: p.summary,
-      url: p.caseFile === 'live' && rendered[`project-${p.design}.html`] ? `${siteUrl}/project-${p.design}.html` : undefined,
+      url: p.caseFile === 'live' && rendered[`project-${p.design}.html`] ? `${siteUrl}/project-${p.design}` : undefined,
+      id: p.slug,
     })),
-    people: data.people.map((p) => clean({name: p.name, role: p.role, tag: p.tag, status: p.status})),
+    people: data.people.map((p) => clean({name: p.name, role: p.role, tag: p.tag, status: p.status, researchAreas: (p.areas || []).filter(Boolean)})),
     publications: data.publications.map((p) => clean({title: p.title, date: p.date, category: p.category, kind: p.kind, authors: p.authors, venue: p.venue, url: pubUrl(p)})),
     news: data.posts.map((p) => clean({title: p.title, date: p.date, type: p.type, body: p.body})),
   }
-  return {'robots.txt': robots, 'sitemap.xml': sitemap, 'llms.txt': llms, 'llms-full.txt': full, 'index.json': JSON.stringify(index, null, 1) + '\n'}
+  const json = JSON.stringify(index, null, 1) + '\n'
+  return {'content-index.json': json, 'robots.txt': robots, 'sitemap.xml': sitemap, 'llms.txt': llms, 'llms-full.txt': full, 'index.json': json}
 }
 
 export function notFoundPage() {
-  const links = [['/', 'HOME'], ['/research.html', 'RESEARCH'], ['/projects.html', 'PROJECTS'], ['/people.html', 'PEOPLE'], ['/publications.html', 'PUBS'], ['/news.html', 'NEWS']]
+  const links = [['/', 'HOME'], ['/research', 'RESEARCH'], ['/projects', 'PROJECTS'], ['/people', 'PEOPLE'], ['/publications', 'PUBS'], ['/news', 'NEWS']]
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

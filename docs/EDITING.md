@@ -27,6 +27,12 @@ touch code, and changes appear on the site about a minute after you publish.
 - **Seeing your change:** reload the page. If you visited it in the last minute, open it in a new
   private window (the site caches content for 60 seconds per visit).
 
+## Review before publishing
+Have a second member read a draft before **Publish**. Never publish results or news that have not happened.
+Once a month: check publications open the right document, News is current, project stages are right, and
+people have agreed to the links shown. Publishing triggers a rebuild; if it fails (for example a published
+case file with no content), the previous site stays up: check Netlify -> Deploys. There is no patent type yet.
+
 ## Where things are
 
 | In the sidebar | Changes on the site |

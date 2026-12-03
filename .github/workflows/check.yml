@@ -14,3 +14,5 @@ jobs:
         if: github.ref == 'refs/heads/main'
       - run: npm ci && npm run build && npm test
         working-directory: tools
+      - run: npx playwright install --with-deps chromium && node browser-test.mjs
+        working-directory: tools

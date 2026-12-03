@@ -35,6 +35,18 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# Deployment identity must always be revalidated.
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# The browser's fallback content copy is not a page to index.
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # The Join page was removed; old links land on the home page.
 [[redirects]]
   from = "/join.html"

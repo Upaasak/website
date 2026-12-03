@@ -2,6 +2,7 @@
 //   cd tools && npm ci && npm run build
 // SITE_URL (env) sets canonical URLs; change it when a custom domain arrives.
 // WB_OFFLINE=1 skips Sanity and uses website/content/snapshot.json.
+import {createHash} from 'node:crypto'
 import {cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {dirname, join} from 'node:path'
@@ -22,30 +23,51 @@ const sandbox = {window: {}}
 runInNewContext(read(join(SRC, 'cms.js')), sandbox)
 const {query, config} = sandbox.window.WB
 
-function valid(d) {
-  return Boolean(d && d.settings && ['pages', 'projects', 'people', 'posts', 'publications', 'areas']
-    .every((k) => Array.isArray(d[k])) && d.pages.length && d.projects.length && d.people.length)
+// On Netlify a failed or incomplete content read must fail the build, so the last good deploy stays
+// live. Elsewhere the committed snapshot is an acceptable fallback.
+const STRICT = Boolean(process.env.NETLIFY || process.env.WB_REQUIRE_CMS)
+
+function invalid(d) {
+  if (!d?.settings?.email) return 'site settings or contact email missing'
+  const empty = ['pages', 'projects', 'people', 'publications', 'areas'].filter((k) => !d[k]?.length)
+  if (!Array.isArray(d.posts)) empty.push('posts')
+  if (empty.length) return `empty collections: ${empty.join(', ')}`
+  if (d.projects.some((p) => !p.slug || !p.title)) return 'a project has no slug or title'
+  if (d.people.some((p) => !p.name)) return 'a person has no name'
+  const blank = d.projects.filter((p) => p.caseFile === 'live' && !p.sections?.length)
+  if (blank.length) return `live case files without sections: ${blank.map((p) => p.slug).join(', ')}`
 }
 
-async function content() {
-  const snapshot = JSON.parse(read(join(SRC, 'content', 'snapshot.json')))
-  if (!process.env.WB_OFFLINE) {
+async function fromSanity() {
+  const url = `https://${config.projectId}.apicdn.sanity.io/v${config.apiVersion}/data/query/${config.dataset}` +
+    `?perspective=published&query=${encodeURIComponent(query)}`
+  for (let attempt = 1; ; attempt++) {
     try {
-      const url = `https://${config.projectId}.apicdn.sanity.io/v${config.apiVersion}/data/query/${config.dataset}?query=${encodeURIComponent(query)}`
       const res = await fetch(url, {signal: AbortSignal.timeout(15000)})
       if (!res.ok) throw new Error('HTTP ' + res.status)
       const data = (await res.json()).result
-      if (!valid(data)) throw new Error('response failed validation')
-      // Same rule as cms.js: a live case file with no sections borrows the snapshot's.
-      for (const p of data.projects) {
-        if (p.caseFile === 'live' && !p.sections?.length) p.sections = snapshot.projects.find((s) => s.slug === p.slug)?.sections
-      }
-      return {data, from: 'sanity'}
+      const why = invalid(data)
+      if (why) throw new Error(why)
+      return data
     } catch (e) {
+      if (attempt === 3) throw e
+      await new Promise((r) => setTimeout(r, attempt * 2000))
+    }
+  }
+}
+
+async function content() {
+  if (!process.env.WB_OFFLINE) {
+    try {
+      return {data: await fromSanity(), from: 'sanity'}
+    } catch (e) {
+      if (STRICT) throw new Error(`Sanity content unavailable or incomplete (${e.message}); keeping the last deploy`)
       console.warn(`! Sanity unavailable (${e.message}); building from the snapshot`)
     }
   }
-  if (!valid(snapshot)) throw new Error('snapshot.json is invalid; refusing to build an empty site')
+  const snapshot = JSON.parse(read(join(SRC, 'content', 'snapshot.json')))
+  const why = invalid(snapshot)
+  if (why) throw new Error(`snapshot.json is invalid (${why}); refusing to build`)
   return {data: snapshot, from: 'snapshot'}
 }
 
@@ -182,6 +204,9 @@ writeFileSync(join(OUT, 'vendor', 'react.js'), scripts.react)
 writeFileSync(join(OUT, 'vendor', 'react-dom.js'), scripts.reactDom)
 cpSync(join(HERE, 'enhance.js'), join(OUT, 'enhance.js'))
 
+// The browser's fallback copy is exactly what this build rendered, never an older one.
+writeFileSync(join(OUT, 'content', 'snapshot.json'), JSON.stringify(data))
+
 const files = readdirSync(SRC).filter((f) => f.endsWith('.html'))
 for (const f of files) if (!PAGES[f]) throw new Error(`add ${f} to PAGES in tools/seo.mjs`)
 const rendered = {}
@@ -213,5 +238,17 @@ ${page.head}
 }
 for (const [path, text] of Object.entries(discoveryFiles({rendered, data, siteUrl: SITE_URL}))) writeFileSync(join(OUT, path), text)
 writeFileSync(join(OUT, '404.html'), notFoundPage())
+
+// Public deployment identity: tells a stale cached copy apart from the current one.
+const stamps = Object.values(data).flat().map((d) => d?._updatedAt).filter(Boolean).sort()
+writeFileSync(join(OUT, 'version.json'), JSON.stringify({
+  site: 'Whistleblower Lab',
+  version: require('./package.json').version,
+  builtAt: new Date().toISOString(),
+  contentRevision: createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 12),
+  contentUpdatedAt: stamps.at(-1) || null,
+  contentSource: from,
+  rendering: 'static pre-render with progressive enhancement',
+}, null, 1) + '\n')
 console.log(`Built ${files.length} pages from ${from} into _site/`)
 process.exit(0)
