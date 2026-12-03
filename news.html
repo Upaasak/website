@@ -177,7 +177,13 @@ class Component extends DCLogic {
       const z = (n) => String(n).padStart(2, '0');
       return t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()) + ' ' + z(t.getHours()) + ':' + z(t.getMinutes());
     };
-    const posts = (d.posts || []).map((p) => {
+    const local = [{
+      date: '2026-11-18', tag: 'WIP', type: 'news',
+      title: 'SENTINEL: diffusion transformer, multi-FPGA twin and the RL arena are in progress',
+      body: 'The UKF and IMM prediction cores are done and verified. Work has started on the next three pieces: a diffusion transformer for trajectory prediction, a full digital twin split across several FPGAs and GPUs, and an arena game where multiple defence units face multiple attack units, each driven by its own reinforcement-learning policy.\n\nThe goal is a place where two people can each build an AI and test whether it can get past the other.',
+      link: { href: 'project-sentinel.html', label: 'CASE FILE ▸' },
+    }];
+    const posts = local.concat(d.posts || []).map((p) => {
       const href = p.link && WB.href(p.link.href);
       const typeLabel = p.type === 'event' ? 'EVENT' : p.type === 'announcement' ? 'ANNOUNCEMENT' : '';
       const tag = p.tag || typeLabel;
