@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./cms.js"></script>
+<script src="./support.js"></script>
+<title>Whistleblower Lab — Projects</title>
+<meta name="description" content="Every block Whistleblower is building or verifying, from spec to signoff, plus the queue of unclaimed blocks.">
+<link rel="preconnect" href="https://7h6avsoz.apicdn.sanity.io" crossorigin="">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<link rel="preconnect" href="https://cdn.sanity.io" crossorigin="">
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="wb-ascii.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=VT323&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #05070A; }
+  * { box-sizing: border-box; }
+  a { color: #00D9FF; text-decoration: none; }
+  a:hover { color: #05070A; background: #00D9FF; }
+  ::selection { background: #39FF88; color: #05070A; }
+  @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+  .cms-cursor { animation: blink 1s steps(1) infinite; }
+  /* Nav: wrap instead of overflowing on narrow screens */
+  .wb-nav, .wb-nav-links { flex-wrap: wrap; }
+  .wb-nav span, .wb-nav a { white-space: nowrap; }
+  @media (max-width: 760px) {
+    .wb-nav { padding: 10px 16px !important; row-gap: 10px !important; }
+    .wb-nav-links { gap: 6px 14px !important; }
+  }
+  /* Round 2: shared layout, legibility and interaction fixes */
+  html, body { overflow-x: clip; }
+  body { overflow-wrap: break-word; }
+  img { max-width: 100%; }
+  img[width][height] { height: auto; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  :where(a, button, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    a, [class^="scp"], [class*=" scp"] { transition: color .15s ease, background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+  }
+  @media (max-width: 760px) {
+    p { font-size: 16px !important; }
+  }
+  @media (pointer: coarse) {
+    .wb-nav a, .wb-foot-links a { display: inline-block; padding-block: 10px; }
+  }
+  .wb-skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
+  .wb-skip:focus { position: fixed; left: 8px; top: 8px; padding: 10px 14px; background: #05070A; color: #39FF88; border: 2px solid #39FF88; font: 600 13px 'IBM Plex Mono', ui-monospace, monospace; }
+  .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #main { scroll-margin-top: 60px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .wb-card:focus .wb-card-ov, .wb-card:focus-within .wb-card-ov { opacity: 1 !important; }
+  @keyframes wbj1 { 0%{transform:translate(0,0)} 20%{transform:translate(1px,0)} 40%{transform:translate(0,-1px)} 60%{transform:translate(-1px,0)} 80%{transform:translate(0,1px)} 100%{transform:translate(0,0)} }
+  @keyframes wbj2 { 0%{transform:translate(0,0)} 25%{transform:translate(-1px,1px)} 50%{transform:translate(1px,0)} 75%{transform:translate(0,-1px)} 100%{transform:translate(0,0)} }
+  @keyframes wbj3 { 0%{transform:translate(0,0)} 30%{transform:translate(0,1px)} 55%{transform:translate(-1px,-1px)} 80%{transform:translate(1px,0)} 100%{transform:translate(0,0)} }
+  .wb-nav-links a:hover { background: transparent !important; color: #39FF88 !important; text-shadow: 0 0 8px #39FF88; animation: wbj2 .25s steps(1) infinite; }
+</style>
+</helmet>
+<a class="wb-skip" href="#main">Skip to content</a>
+<div style="background: #05070A; color: #39FF88; font-family: 'IBM Plex Mono', ui-monospace, monospace; min-height: 100vh; overflow-x: hidden;">
+
+  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; padding: 14px 28px 12px; background: #05070A; border-bottom: 1px solid #39FF88; box-shadow: 0 1px 0 #163D2A, 0 6px 22px rgba(57,255,136,0.08); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em;">
+    <a href="Home.dc.html" aria-label="Whistleblower home" style="display: grid; gap: 8px; text-decoration: none; background: transparent;">
+      <pre data-wb-ascii="WHISTLEBLOWER" aria-label="Whistleblower" style="margin: 0; max-width: 100%; overflow: hidden; font: 700 5px/5px 'IBM Plex Mono', ui-monospace, monospace; color: #39FF88; text-shadow: 0 0 5px rgba(57,255,136,0.5); white-space: pre; letter-spacing: 0;"></pre>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: #7AAE91;"><span aria-hidden="true" style="color: #39FF88;">▶</span>ASIC · FPGA · DV<span aria-hidden="true" style="color: #39FF88; animation: blink 1s steps(1) infinite;">▌</span></span>
+    </a>
+    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 6px 30px; width: 100%; justify-content: flex-start; flex-wrap: wrap;">
+      <a href="Home.dc.html" aria-label="HOME" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="HOME" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="Research.dc.html" aria-label="RESEARCH" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="RESEARCH" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <span aria-current="page" aria-label="PROJECTS" style="color: #39FF88; padding: 6px 2px; display: block; border-bottom: 2px solid #39FF88; text-shadow: 0 0 5px rgba(57,255,136,0.5);"><pre data-wb-ascii="PROJECTS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></span>
+      <a href="People.dc.html" aria-label="PEOPLE" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="PEOPLE" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="Publications.dc.html" aria-label="PUBS" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="PUBS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="News.dc.html" aria-label="NEWS" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="NEWS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  
+
+  
+
+  
+  <section data-screen-label="Projects header" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
+    <div style="font-size: 12px; letter-spacing: 0.3em; color: #00D9FF; margin-bottom: 18px;">▚▚ 03 / PROJECTS ▞▞</div>
+    <h1 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; font-weight: 600; margin: 0 0 20px; font-size: clamp(32px, 4.6vw, 56px); font-weight: 800; letter-spacing: 0.02em; color: #D7E0E6; line-height: 1.05; white-space: pre-line;">BLOCKS IN FLIGHT</h1>
+    
+      <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; max-width: 68ch; font-size: 14px; line-height: 1.9; color: #A8B3BD; margin: 0;">One entry per block, from proposal to signoff. Nothing is listed here until there is RTL and a testbench in the repository — proposals sit in the queue below until somebody owns them.</p>
+    
+  </section>
+
+  <section data-screen-label="Active" style="max-width: 1520px; margin: 0 auto; padding: 46px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <span style="font-family: 'VT323', monospace; color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; ">A</span>
+      <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 18px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">PROJECTS</h2>
+      <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
+      <span style="font-size: 12px; color: #77838E;">HOVER FOR DETAIL · 10 ENTRIES</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;">
+
+      
+      <div class="wb-card" tabindex="0" style="border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_01</span><span style="color: #39FF88;">RTL</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/16b069a187f9fcdcd6f47336c955d1cbcaa8b028-695x1024.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/16b069a187f9fcdcd6f47336c955d1cbcaa8b028-695x1024.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/16b069a187f9fcdcd6f47336c955d1cbcaa8b028-695x1024.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/16b069a187f9fcdcd6f47336c955d1cbcaa8b028-695x1024.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="NEUROMORPHIC SPIKING NETWORK" loading="eager" fetchpriority="high" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">NEUROMORPHIC SPIKING NETWORK</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">RTL · SNN · EVENT-DRIVEN</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">A digital array of leaky integrate-and-fire neurons with event-driven routing between them. Spikes instead of tensors, so there are no multipliers in the datapath and the whole power argument rests on how sparse the traffic really is.</p>
+            
+            
+          </div>
+        </div>
+      </div>
+      
+      <a class="wb-card" href="Project-Sentinel.dc.html" style="color: inherit; border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_02</span><span style="color: #ffb000;">SPEC</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/7063bb0c43b80d86d7a7de6ad3ebb3800de1a719-320x477.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/7063bb0c43b80d86d7a7de6ad3ebb3800de1a719-320x477.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/7063bb0c43b80d86d7a7de6ad3ebb3800de1a719-320x477.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/7063bb0c43b80d86d7a7de6ad3ebb3800de1a719-320x477.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="SENTINEL" loading="eager" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">SENTINEL</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">SPEC IN PROGRESS</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">Software-defined autonomous mission vehicle. FPGA-native deterministic edge compute, formal safety, 3-tier HIL digital twin.</p>
+            
+              
+            
+            
+          </div>
+        </div>
+      </a>
+      
+      <a class="wb-card" href="Project-TCPIP.dc.html" style="color: inherit; border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_03</span><span style="color: #39FF88;">RTL</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/a7dc9f28b54f2d9b621c4c90fa394710465de96b-1748x900.png?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/a7dc9f28b54f2d9b621c4c90fa394710465de96b-1748x900.png?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/a7dc9f28b54f2d9b621c4c90fa394710465de96b-1748x900.png?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/a7dc9f28b54f2d9b621c4c90fa394710465de96b-1748x900.png?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="TCP/IP IN FPGA" loading="eager" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">TCP/IP IN FPGA</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">RTL · GbE · NO SOFT CORE</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">The stack in fabric: MAC interface, ARP, IPv4 and a TCP state machine with retransmission, all in hardware with no soft core in the data path. Tested at 930 Mbps sustained on a gigabit link.</p>
+            
+              
+            
+            
+          </div>
+        </div>
+      </a>
+      
+      <div class="wb-card" tabindex="0" style="border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_04</span><span style="color: #ffb000;">SPEC</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/4c53399a8e1ca898f4ec04250945cfc620d33cb4-1308x736.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/4c53399a8e1ca898f4ec04250945cfc620d33cb4-1308x736.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/4c53399a8e1ca898f4ec04250945cfc620d33cb4-1308x736.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/4c53399a8e1ca898f4ec04250945cfc620d33cb4-1308x736.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="SYSTOLIC ARRAY NEURAL NETWORK" loading="lazy" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">SYSTOLIC ARRAY NEURAL NETWORK</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">RTL · INT8 · GEMM</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">A weight-stationary grid of int8 MAC cells with tiled GEMM scheduling and a double-buffered activation store. The interesting engineering is the memory schedule; the multipliers are the easy part.</p>
+            
+            
+          </div>
+        </div>
+      </div>
+      
+      <a class="wb-card" href="Project-PQC.dc.html" style="color: inherit; border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_05</span><span style="color: #ffb000;">SPEC</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/1d71548c3057176a3b1c4d69df9e4878820fd476-640x640.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/1d71548c3057176a3b1c4d69df9e4878820fd476-640x640.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/1d71548c3057176a3b1c4d69df9e4878820fd476-640x640.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/1d71548c3057176a3b1c4d69df9e4878820fd476-640x640.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="POST-QUANTUM CRYPTO IN FPGA" loading="lazy" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">POST-QUANTUM CRYPTO IN FPGA</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">RTL · PQC · LATTICE</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">Hardware for the algorithms that outlive RSA: lattice arithmetic, NTT butterflies, constant-time control and a sampler that does not leak through timing. The threat model is a machine that does not exist yet, which makes the constant-time argument the whole project.</p>
+            
+              
+            
+            
+          </div>
+        </div>
+      </a>
+      
+      <a class="wb-card" href="Project-Power.dc.html" style="color: inherit; border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_06</span><span style="color: #39FF88;">IN VERIFICATION</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/99c91dfe6154e91d016e272888b716bad0a30cdd-736x727.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/99c91dfe6154e91d016e272888b716bad0a30cdd-736x727.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/99c91dfe6154e91d016e272888b716bad0a30cdd-736x727.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/99c91dfe6154e91d016e272888b716bad0a30cdd-736x727.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="POWER SYSTEM PROTOCOLS" loading="lazy" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">POWER SYSTEM PROTOCOLS</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">VERILOG · ZCU106 · CORDIC · 6 CH</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">Instrumentation for the grid: a six-channel interpolated-DFT front end with CORDIC magnitude and phase and ROCOF differentiation, wrapped in the reporting protocols a substation actually expects. No vendor IP anywhere in the chain.</p>
+            
+              
+            
+            
+          </div>
+        </div>
+      </a>
+      
+      <a class="wb-card" href="Project-SecondBrain.dc.html" style="color: inherit; border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_07</span><span style="color: #ffb000;">SPEC</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/dee4adf169284067dccbef0f29dac0ccc9775138-726x785.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/dee4adf169284067dccbef0f29dac0ccc9775138-726x785.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/dee4adf169284067dccbef0f29dac0ccc9775138-726x785.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/dee4adf169284067dccbef0f29dac0ccc9775138-726x785.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="SECOND BRAIN ALGORITHM" loading="lazy" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">SECOND BRAIN ALGORITHM</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">SPEC IN PROGRESS</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">The lab's engineering memory: one hub that records every project's status, every reusable module, every bug fix and every architecture decision, each pinned to the exact commit of the code it describes.</p>
+            
+              
+            
+            
+          </div>
+        </div>
+      </a>
+      
+      <div class="wb-card" tabindex="0" style="border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_08</span><span style="color: #ffb000;">SPEC</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/c6dcfad0b25a494b701d60769d5329ade248dae2-735x986.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/c6dcfad0b25a494b701d60769d5329ade248dae2-735x986.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/c6dcfad0b25a494b701d60769d5329ade248dae2-735x986.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/c6dcfad0b25a494b701d60769d5329ade248dae2-735x986.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="BITSTREAM LLM" loading="lazy" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">BITSTREAM LLM</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">SPEC IN PROGRESS</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">[ Send me a paragraph on the bitstream LLM and it goes here verbatim. ]</p>
+            
+            
+          </div>
+        </div>
+      </div>
+      
+      <a class="wb-card" href="Project-Swarm.dc.html" style="color: inherit; border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_09</span><span style="color: #ffb000;">SPEC</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/e3d5ef5be1367bd67c4731d55109be46bfa2994a-536x389.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/e3d5ef5be1367bd67c4731d55109be46bfa2994a-536x389.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/e3d5ef5be1367bd67c4731d55109be46bfa2994a-536x389.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/e3d5ef5be1367bd67c4731d55109be46bfa2994a-536x389.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="DRONE CONTROL" loading="lazy" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">DRONE CONTROL</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">RTL · CONTROL · SENSOR FUSION</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">Attitude control in fabric instead of firmware: IMU fusion, a fixed-point rate loop and PWM generation with deterministic latency from sample to actuator. The argument for hardware here is jitter, not throughput.</p>
+            
+              
+            
+            
+          </div>
+        </div>
+      </a>
+      
+      <a class="wb-card" href="Project-HFT.dc.html" style="color: inherit; border: 1px solid #163D2A; display: flex; flex-direction: column;" style-hover="border-color: #39FF88;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: #182027; color: #39FF88; font-size: 11.5px; letter-spacing: 0.14em;"><span>PRJ_10</span><span style="color: #ffb000;">SPEC</span></div>
+        <div style="position: relative; height: 300px; background: #05070A; overflow: hidden;">
+          
+            <img sc-camel-src="https://cdn.sanity.io/images/7h6avsoz/production/7b87f92ee8f735e4b1733ae15a5b45e6337a5e05-736x736.jpg?w=700&amp;auto=format&amp;fit=max" sc-camel-src-set="https://cdn.sanity.io/images/7h6avsoz/production/7b87f92ee8f735e4b1733ae15a5b45e6337a5e05-736x736.jpg?w=400&amp;auto=format&amp;fit=max 400w, https://cdn.sanity.io/images/7h6avsoz/production/7b87f92ee8f735e4b1733ae15a5b45e6337a5e05-736x736.jpg?w=700&amp;auto=format&amp;fit=max 700w, https://cdn.sanity.io/images/7h6avsoz/production/7b87f92ee8f735e4b1733ae15a5b45e6337a5e05-736x736.jpg?w=1000&amp;auto=format&amp;fit=max 1000w" sizes="(max-width: 700px) 100vw, 33vw" alt="HFT FPGA ALGORITHMS" loading="lazy" fetchpriority="auto" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">HFT FPGA ALGORITHMS</h3>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">RTL · LOW LATENCY · FEED PARSING</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">Tick-to-trade in hardware: market-data feed parsing on the wire, an order book maintained in fabric and a decision path measured in nanoseconds. Every stage has to justify the cycle it costs.</p>
+            
+              
+            
+            
+          </div>
+        </div>
+      </a>
+      
+
+    </div>
+  </section>
+
+  <section data-screen-label="Queue" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
+      <span style="font-family: 'VT323', monospace; color: #05070A; background: #7AAE91; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; ">B</span>
+      <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 18px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">QUEUE</h2>
+      <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
+      <span style="font-size: 12px; color: #77838E;">UNCLAIMED</span>
+    </div>
+    
+      <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; max-width: 68ch; font-size: 13.5px; line-height: 1.9; color: #7AAE91; margin: 0 0 22px;">Proposed blocks with a written spec and no owner yet.</p>
+    
+    <div style="display: grid; gap: 0; border-top: 1px solid #182027;">
+      
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 130px; gap: 20px; align-items: baseline; padding: 16px 4px; border-bottom: 1px solid #182027; font-size: 13.5px;">
+        <span style="color: #D7E0E6; letter-spacing: 0.06em;">AXI4-LITE CSR</span>
+        <span style="color: #A8B3BD;">Register block generator plus a UVM agent that proves the generated map matches the spec.</span>
+        <span style="color: #7AAE91; font-size: 12px;">DV · 1 OWNER</span>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 130px; gap: 20px; align-items: baseline; padding: 16px 4px; border-bottom: 1px solid #182027; font-size: 13.5px;">
+        <span style="color: #D7E0E6; letter-spacing: 0.06em;">CIC DECIMATOR</span>
+        <span style="color: #A8B3BD;">Configurable-rate CIC with compensation FIR. Fixed-point error budget written before the RTL.</span>
+        <span style="color: #7AAE91; font-size: 12px;">RTL · 1 OWNER</span>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 130px; gap: 20px; align-items: baseline; padding: 16px 4px; border-bottom: 1px solid #182027; font-size: 13.5px;">
+        <span style="color: #D7E0E6; letter-spacing: 0.06em;">CDC AUDIT KIT</span>
+        <span style="color: #A8B3BD;">Assertions and a lint pass that check every clock-domain crossing automatically.</span>
+        <span style="color: #7AAE91; font-size: 12px;">DV · 2 OWNERS</span>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 130px; gap: 20px; align-items: baseline; padding: 16px 4px; border-bottom: 1px solid #182027; font-size: 13.5px;">
+        <span style="color: #D7E0E6; letter-spacing: 0.06em;">SKY130 SRAM TILE</span>
+        <span style="color: #A8B3BD;">Small macro pushed through OpenLane to GDS, with the timing and DRC reports published as-is.</span>
+        <span style="color: #7AAE91; font-size: 12px;">PD · 1 OWNER</span>
+      </div>
+      
+    </div>
+  </section>
+
+  
+  
+
+</main>
+
+  <footer style="max-width: 1520px; margin: 74px auto 0; padding: 0 28px;">
+    <div style="border-top: 1px solid #163D2A; padding: 26px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; font-size: 12.5px;">
+      <div style="display: grid; gap: 8px; align-content: start;">
+        <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">WHISTLEBLOWER</div>
+        <div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #A8B3BD; line-height: 1.8; max-width: 30ch;">Student-run ASIC / FPGA hardware verification lab.</div>
+      </div>
+      <div style="display: grid; gap: 8px; align-content: start;">
+        <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">CONTACT</div>
+        <div><span style="color: #77838E;">MAIL ▸ </span><a href="mailto:whistleblowerlabs@gmail.com">whistleblowerlabs@gmail.com</a></div>
+      </div>
+      <div style="display: grid; gap: 8px; align-content: start;">
+        <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">INDEX</div>
+        <nav aria-label="Footer" class="wb-foot-links" style="display: flex; flex-wrap: wrap; gap: 6px 14px;">
+          <a href="Home.dc.html" style="color: #7AAE91;">HOME</a>
+          <a href="Research.dc.html" style="color: #7AAE91;">RESEARCH</a>
+          <a href="People.dc.html" style="color: #7AAE91;">PEOPLE</a>
+          <a href="Publications.dc.html" style="color: #7AAE91;">PUBS</a>
+          <a href="News.dc.html" style="color: #7AAE91;">NEWS</a>
+        </nav>
+      </div>
+    </div>
+    <div style="border-top: 1px solid #182027; padding: 14px 0 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 11px; letter-spacing: 0.14em; color: #77838E;">
+      <span><span aria-hidden="true">▓▒░</span> END OF FILE <span aria-hidden="true">░▒▓</span></span>
+      <span>WHISTLEBLOWER LAB · MMXXVI</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { data: null, failed: false };
+
+  componentDidMount() {
+    WB.load().then(
+      (data) => { this.setState({ data }); WB.setDescription(WB.page(data, 'projects').seo); },
+      () => this.setState({ failed: true })
+    );
+  }
+
+  _fullRenderVals() {
+    const d = this.state.data;
+    const s = (d && d.settings) || {};
+    const site = { footerBlurb: s.footerBlurb || 'Student-run ASIC / FPGA hardware verification lab.', email: s.email || 'whistleblowerlabs@gmail.com' };
+    if (!d) return { loading: !this.state.failed, failed: this.state.failed, ready: false, site };
+
+    const page = WB.page(d, 'projects');
+    const cta = page.slot.cta || { links: [] };
+    // Hand-built case-file pages are named project-<design>.html
+    const DESIGNS = ['hft', 'ipdft', 'power', 'pqc', 'secondbrain', 'sentinel', 'swarm', 'tcpip'];
+    const projects = (d.projects || []).filter((p) => p.listed !== false).map((p, i) => ({
+      code: p.code, stage: p.stage,
+      stageColor: p.stage === 'SPEC' || p.stage === 'PAUSED' ? '#ffb000' : '#39FF88',
+      image: p.cardImage && WB.img(p.cardImage.url, 700),
+      srcset: p.cardImage && WB.imgSet(p.cardImage.url, [400, 700, 1000]),
+      // The first row is on screen at load: fetch it eagerly, the first card at high priority.
+      loading: i < 3 ? 'eager' : 'lazy',
+      priority: i === 0 ? 'high' : 'auto',
+      imageAlt: (p.cardImage && p.cardImage.alt) || p.title,
+      title: p.title, tags: p.tags, summary: p.summary,
+      caseFileHref: p.caseFile === 'live' && DESIGNS.indexOf(p.design) !== -1 ? 'project-' + p.design + '.html' : undefined,
+      // Cards without a link still take focus so their text can be revealed from the keyboard.
+      tabIndex: p.caseFile === 'live' && DESIGNS.indexOf(p.design) !== -1 ? undefined : '0',
+    }));
+    const q = page.slot.queue || {};
+    const queueSlot = { heading: q.heading || 'QUEUE', kicker: q.kicker, paras: q.paras || [] };
+    const queue = (d.queue || []).map((x) => ({ title: x.title, description: x.description, tag: x.tag }));
+
+    return {
+      loading: false, failed: false, ready: true, site, page, cta, projects, queue, queueSlot,
+      countLabel: 'HOVER FOR DETAIL · ' + projects.length + (projects.length === 1 ? ' ENTRY' : ' ENTRIES'),
+    };
+  }
+
+  // Page copy is baked into the template; only live values (canvases, toggles) come from here.
+  renderVals() {
+    const v = this._fullRenderVals() || {};
+    return {  };
+  }
+}
+</script>
+</body>
+</html>

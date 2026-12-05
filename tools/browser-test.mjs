@@ -53,7 +53,7 @@ for (const [name, options] of [['desktop', devices['Desktop Chrome']], ['mobile'
     await p.waitForTimeout(500)
     row.lcpMs = Math.round(await p.evaluate(() => window.__v.lcp))
     await start(p)
-    await live(p).catch(() => bad('interactive version never took over'))
+    if (await p.locator('script[src="/enhance.js"]').count()) await live(p).catch(() => bad('interactive version never took over'))
     await p.waitForTimeout(500)
     row.cls = Number((await p.evaluate(() => window.__v.cls)).toFixed(3))
     const after = await headings(p)
@@ -79,8 +79,8 @@ for (const js of [false, true]) {
   await p.goto(BASE + '/')
   const trail = []
   for (const label of ['RESEARCH', 'PROJECTS', 'PEOPLE', 'PUBS', 'NEWS', 'HOME', 'PROJECTS', null]) {
-    if (js) { await start(p); await live(p).catch(() => {}) }
-    const link = label ? p.locator('nav a', {hasText: new RegExp(`^${label}$`)}).first() : p.locator('main a[href*="project-"]').first()
+    if (js) { await start(p); if (await p.locator('script[src="/enhance.js"]').count()) await live(p).catch(() => {}) }
+    const link = label ? p.locator(`nav a[aria-label="${label}"]`).first() : p.locator('main a[href*="project-"]').first()
     await Promise.all([p.waitForNavigation(), link.click()])
     trail.push(new URL(p.url()).pathname)
     if (!(await p.locator('h1').count()) || p.url().includes('/_dc/')) problems.push(`walk js=${js}: broken at ${p.url()}`)

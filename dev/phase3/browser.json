@@ -1,199 +1,199 @@
 {
  "base": "http://localhost:5511",
- "at": "2026-12-03T20:37:58.966Z",
+ "at": "2026-12-05T15:14:23.421Z",
  "pages": {
   "/ desktop": {
-   "words": 552,
-   "lcpMs": 180,
-   "cls": 0,
+   "words": 932,
+   "lcpMs": 144,
+   "cls": 0.002,
    "axe": [],
    "firstTab": "Skip to content"
   },
   "/research desktop": {
-   "words": 355,
-   "lcpMs": 88,
-   "cls": 0.001,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/projects desktop": {
-   "words": 637,
-   "lcpMs": 156,
-   "cls": 0.001,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/people desktop": {
-   "words": 82,
-   "lcpMs": 120,
-   "cls": 0.001,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/publications desktop": {
-   "words": 163,
-   "lcpMs": 108,
-   "cls": 0.001,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/news desktop": {
-   "words": 292,
-   "lcpMs": 120,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-hft desktop": {
-   "words": 754,
-   "lcpMs": 156,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-ipdft desktop": {
-   "words": 358,
-   "lcpMs": 140,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-power desktop": {
-   "words": 1468,
-   "lcpMs": 180,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-pqc desktop": {
-   "words": 507,
-   "lcpMs": 192,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-secondbrain desktop": {
-   "words": 428,
-   "lcpMs": 192,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-sentinel desktop": {
-   "words": 812,
-   "lcpMs": 152,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-swarm desktop": {
-   "words": 602,
-   "lcpMs": 200,
-   "cls": 0.007,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-tcpip desktop": {
-   "words": 1347,
-   "lcpMs": 240,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/ mobile": {
-   "words": 546,
-   "lcpMs": 152,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/research mobile": {
-   "words": 349,
-   "lcpMs": 104,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/projects mobile": {
-   "words": 631,
-   "lcpMs": 148,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/people mobile": {
-   "words": 76,
-   "lcpMs": 144,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/publications mobile": {
-   "words": 157,
+   "words": 735,
    "lcpMs": 100,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
-  "/news mobile": {
-   "words": 286,
+  "/projects desktop": {
+   "words": 1017,
+   "lcpMs": 140,
+   "cls": 0.022,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/people desktop": {
+   "words": 462,
+   "lcpMs": 140,
+   "cls": 0.028,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/publications desktop": {
+   "words": 543,
+   "lcpMs": 128,
+   "cls": 0.002,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/news desktop": {
+   "words": 672,
    "lcpMs": 96,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
-  "/project-hft mobile": {
-   "words": 748,
+  "/project-hft desktop": {
+   "words": 961,
    "lcpMs": 148,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
-  "/project-ipdft mobile": {
-   "words": 352,
+  "/project-ipdft desktop": {
+   "words": 565,
+   "lcpMs": 84,
+   "cls": 0.003,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-power desktop": {
+   "words": 3929,
+   "lcpMs": 192,
+   "cls": 0.002,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-pqc desktop": {
+   "words": 714,
+   "lcpMs": 120,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-secondbrain desktop": {
+   "words": 635,
+   "lcpMs": 132,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-sentinel desktop": {
+   "words": 1019,
    "lcpMs": 128,
+   "cls": 0.004,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-swarm desktop": {
+   "words": 809,
+   "lcpMs": 188,
+   "cls": 0.018,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-tcpip desktop": {
+   "words": 2790,
+   "lcpMs": 148,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/ mobile": {
+   "words": 705,
+   "lcpMs": 124,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/research mobile": {
+   "words": 508,
+   "lcpMs": 100,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/projects mobile": {
+   "words": 790,
+   "lcpMs": 132,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/people mobile": {
+   "words": 235,
+   "lcpMs": 156,
+   "cls": 0.014,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/publications mobile": {
+   "words": 316,
+   "lcpMs": 5892,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/news mobile": {
+   "words": 445,
+   "lcpMs": 120,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-hft mobile": {
+   "words": 741,
+   "lcpMs": 0,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
+  "/project-ipdft mobile": {
+   "words": 345,
+   "lcpMs": 404,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
   "/project-power mobile": {
-   "words": 1462,
-   "lcpMs": 168,
-   "cls": 0,
-   "axe": [],
-   "firstTab": "Skip to content"
-  },
-  "/project-pqc mobile": {
-   "words": 501,
+   "words": 3709,
    "lcpMs": 192,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
+  "/project-pqc mobile": {
+   "words": 494,
+   "lcpMs": 280,
+   "cls": 0,
+   "axe": [],
+   "firstTab": "Skip to content"
+  },
   "/project-secondbrain mobile": {
-   "words": 422,
-   "lcpMs": 152,
+   "words": 415,
+   "lcpMs": 124,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
   "/project-sentinel mobile": {
-   "words": 806,
-   "lcpMs": 144,
+   "words": 799,
+   "lcpMs": 244,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
   "/project-swarm mobile": {
-   "words": 596,
-   "lcpMs": 216,
+   "words": 589,
+   "lcpMs": 184,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"
   },
   "/project-tcpip mobile": {
-   "words": 1341,
-   "lcpMs": 216,
+   "words": 2570,
+   "lcpMs": 204,
    "cls": 0,
    "axe": [],
    "firstTab": "Skip to content"

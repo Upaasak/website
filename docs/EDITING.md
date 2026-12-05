@@ -9,6 +9,8 @@ touch code, and changes appear on the site about a minute after you publish.
 > pinned SENTINEL post on News, are written directly in the page (2026-11-18 design update). Editing them
 > in the dashboard changes nothing; they are changed in the code.
 
+The header's block letters are drawn by `website/wb-ascii.js`; they are not editable in the dashboard.
+
 ## Getting in
 
 1. Ask a project admin to invite you (sanity.io/manage → the Whistleblower Lab project → Members).

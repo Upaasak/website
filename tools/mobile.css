@@ -1,10 +1,18 @@
-/* Phone layout, added to every page by tools/build.mjs. Desktop is unaffected. */
+/* Added to every page by tools/build.mjs. */
+/* Repainting the block letters must not re-lay out the whole page. */
+pre[data-wb-ascii] { contain: layout paint style; }
+
+/* Phone layout. Desktop is unaffected. */
 @media (max-width: 760px) {
-  /* Menu: logo row plus one row of links, instead of three or four rows stuck to the screen. */
-  nav[aria-label="Primary"] { padding: 6px 12px !important; gap: 2px !important; row-gap: 2px !important; flex-wrap: wrap !important; }
-  nav[aria-label="Primary"] > div:first-child > span:not(:first-child) { display: none !important; }
-  nav[aria-label="Primary"] > div:last-child { width: 100%; flex-wrap: nowrap !important; justify-content: space-between; gap: 4px !important; letter-spacing: 0.04em; }
-  nav[aria-label="Primary"] > div:last-child > * { display: inline-flex !important; align-items: center; justify-content: center; min-height: 32px !important; min-width: 24px !important; margin: 0 !important; padding: 0 2px !important; }
+  /* Header: the wordmark scaled to the screen, then one row of plain-text links. */
+  nav.wb-nav { padding: 8px 12px 4px !important; gap: 4px !important; row-gap: 4px !important; }
+  nav.wb-nav > a > span { display: none !important; }
+  nav.wb-nav pre[data-wb-ascii="WHISTLEBLOWER"] { font-size: calc((100vw - 24px) / 165) !important; line-height: calc((100vw - 24px) / 165) !important; }
+  nav.wb-nav .wb-nav-links { flex-wrap: nowrap !important; justify-content: space-between !important; gap: 4px !important; letter-spacing: 0.04em; }
+  nav.wb-nav .wb-nav-links > * { display: inline-flex !important; align-items: center; justify-content: center; min-height: 32px; min-width: 24px; padding: 0 2px !important; text-shadow: none !important; }
+  nav.wb-nav a { text-decoration: none !important; }
+  nav.wb-nav .wb-nav-links pre { display: none !important; }
+  nav.wb-nav .wb-nav-links > *::after { content: attr(aria-label); font-size: 12px; }
   /* Labels set below 11px are unreadable on a phone. */
   main [style*="font-size: 8px"], main [style*="font-size: 9px"], main [style*="font-size: 10px"], main [style*="font-size: 10.5px"] { font-size: 11px !important; }
 }

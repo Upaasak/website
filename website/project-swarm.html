@@ -13,6 +13,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="wb-ascii.js"></script>
 <title>Whistleblower Lab — Codex of the Swarm</title>
 <link rel="icon" href="assets/brand/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
@@ -56,6 +57,10 @@
   .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   #main { scroll-margin-top: 60px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  @keyframes wbj1 { 0%{transform:translate(0,0)} 20%{transform:translate(1px,0)} 40%{transform:translate(0,-1px)} 60%{transform:translate(-1px,0)} 80%{transform:translate(0,1px)} 100%{transform:translate(0,0)} }
+  @keyframes wbj2 { 0%{transform:translate(0,0)} 25%{transform:translate(-1px,1px)} 50%{transform:translate(1px,0)} 75%{transform:translate(0,-1px)} 100%{transform:translate(0,0)} }
+  @keyframes wbj3 { 0%{transform:translate(0,0)} 30%{transform:translate(0,1px)} 55%{transform:translate(-1px,-1px)} 80%{transform:translate(1px,0)} 100%{transform:translate(0,0)} }
+  .wb-nav-links a:hover { background: transparent !important; color: #39FF88 !important; text-shadow: 0 0 8px #39FF88; animation: wbj2 .25s steps(1) infinite; }
 </style>
 </helmet>
 <a class="wb-skip" href="#main">Skip to content</a>
@@ -64,19 +69,15 @@
     <div style="position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.35; mix-blend-mode: multiply; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.18 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
   </sc-if>
 
-  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em;">
-    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
-      <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-size: 9px; font-family: 'Silkscreen', monospace; text-decoration: none;">WHISTLEBLOWER</a>
-      <span aria-hidden="true" style="color: #77838E;">│</span>
-      <span>ASIC · FPGA · DV</span>
-    </div>
-    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-      <a href="index.html" style="color: #7AAE91; text-decoration: none;">HOME</a>
-      <a href="research.html" style="color: #7AAE91; text-decoration: none;">RESEARCH</a>
-      <a aria-current="true" href="projects.html" style="color: #D7E0E6; text-decoration: none;">PROJECTS</a>
-      <a href="people.html" style="color: #7AAE91; text-decoration: none;">PEOPLE</a>
-      <a href="publications.html" style="color: #7AAE91; text-decoration: none;">PUBS</a>
-      <a href="news.html" style="color: #7AAE91; text-decoration: none;">NEWS</a>
+  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: flex-start; gap: 16px 28px; flex-wrap: wrap; padding: 14px 28px 12px; background: #05070A; border-bottom: 1px solid #39FF88; box-shadow: 0 1px 0 #163D2A, 0 6px 22px rgba(57,255,136,0.08); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em;">
+    
+    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 6px 30px; width: 100%; justify-content: flex-start; flex-wrap: wrap;">
+      <a href="index.html" aria-label="HOME" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="HOME" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="research.html" aria-label="RESEARCH" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="RESEARCH" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="projects.html" aria-current="true" aria-label="PROJECTS" style="color: #39FF88; padding: 6px 2px; display: block; border-bottom: 2px solid #39FF88; text-shadow: 0 0 5px rgba(57,255,136,0.5);"><pre data-wb-ascii="PROJECTS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="people.html" aria-label="PEOPLE" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="PEOPLE" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="publications.html" aria-label="PUBS" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="PUBS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="news.html" aria-label="NEWS" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="NEWS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
     </div>
   </nav>
 

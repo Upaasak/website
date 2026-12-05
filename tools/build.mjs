@@ -77,6 +77,7 @@ const scripts = {
   reactDom: read(join(dirname(require.resolve('react-dom/package.json')), 'umd', 'react-dom.production.min.js')),
   support: read(join(SRC, 'support.js')),
   cms: read(join(SRC, 'cms.js')),
+  ascii: read(join(SRC, 'wb-ascii.js')),
 }
 
 // jsdom has no canvas; page logic only needs calls on it to be harmless.
@@ -147,6 +148,9 @@ async function render(file, data) {
   }
   for (let i = 0; i < 200 && !ready(); i++) await new Promise((r) => setTimeout(r, 25))
   await new Promise((r) => setTimeout(r, 100))
+  // Draw the block-letter header now, so it shows without JavaScript.
+  w.matchMedia = () => ({matches: true})
+  w.eval(scripts.ascii)
   const root = doc.getElementById('dc-root')
   if (!ready() || root.querySelector('[data-screen-label="Error"], .sc-logic-error')) {
     throw new Error(`${file} did not render: ${errors.slice(0, 3).join(' | ')}`)
@@ -217,6 +221,8 @@ for (const file of files) {
   const meta = headTags({file, title: page.title, description: page.description, data, siteUrl: SITE_URL})
   // .txt, not .html: Netlify rewrites links inside .html files, which broke the menu (v5.1.0-5.1.2).
   writeFileSync(join(OUT, '_dc', file.replace('.html', '.txt')), template(page.html))
+  // A page with no CMS content and nothing interactive is already final: no live runtime.
+  const isStatic = !needsCms && !/<iframe|<canvas|onClick=/i.test(page.html)
   writeFileSync(join(OUT, file), `<!DOCTYPE html>
 <html lang="en" data-wb-page="${file.slice(0, -5)}">
 <head>
@@ -225,13 +231,14 @@ for (const file of files) {
 <title>${esc(page.title)}</title>
 ${meta}
 ${page.head}
-<style data-wb-static>html,body{height:100%;margin:0}#wb-static,#wb-static>.sc-host{height:100%}</style>
-<style>.wb-pending #dc-root{position:absolute;left:0;top:0;width:100%;visibility:hidden}</style>
+${isStatic ? '<style>body{margin:0}</style>' : `<style data-wb-static>html,body{height:100%;margin:0}#wb-static,#wb-static>.sc-host{height:100%}</style>
+<style>.wb-pending #dc-root{position:absolute;left:0;top:0;width:100%;visibility:hidden}</style>`}
 <style>${mobileCss}</style>
 </head>
 <body>
 <div id="wb-static">${page.body}</div>
-<script src="/enhance.js"${needsCms ? ' data-cms' : ''}${/<canvas/.test(page.html) ? ' data-eager' : ''} defer></script>
+<script src="/wb-ascii.js" defer></script>
+${isStatic ? '' : `<script src="/enhance.js"${needsCms ? ' data-cms' : ''}${/<canvas/.test(page.html) ? ' data-eager' : ''} defer></script>`}
 </body>
 </html>
 `)

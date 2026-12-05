@@ -15,9 +15,10 @@
 <body>
 <x-dc>
 <helmet>
+<script src="wb-ascii.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=VT323&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 <style>
   html, body { margin: 0; padding: 0; background: #05070A; }
   * { box-sizing: border-box; }
@@ -56,24 +57,27 @@
   #main { scroll-margin-top: 60px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   .wb-card:focus .wb-card-ov, .wb-card:focus-within .wb-card-ov { opacity: 1 !important; }
+  @keyframes wbj1 { 0%{transform:translate(0,0)} 20%{transform:translate(1px,0)} 40%{transform:translate(0,-1px)} 60%{transform:translate(-1px,0)} 80%{transform:translate(0,1px)} 100%{transform:translate(0,0)} }
+  @keyframes wbj2 { 0%{transform:translate(0,0)} 25%{transform:translate(-1px,1px)} 50%{transform:translate(1px,0)} 75%{transform:translate(0,-1px)} 100%{transform:translate(0,0)} }
+  @keyframes wbj3 { 0%{transform:translate(0,0)} 30%{transform:translate(0,1px)} 55%{transform:translate(-1px,-1px)} 80%{transform:translate(1px,0)} 100%{transform:translate(0,0)} }
+  .wb-nav-links a:hover { background: transparent !important; color: #39FF88 !important; text-shadow: 0 0 8px #39FF88; animation: wbj2 .25s steps(1) infinite; }
 </style>
 </helmet>
 <a class="wb-skip" href="#main">Skip to content</a>
 <div style="background: #05070A; color: #39FF88; font-family: 'IBM Plex Mono', ui-monospace, monospace; min-height: 100vh; overflow-x: hidden;">
 
-  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 28px; background: #05070A; border-bottom: 1px solid #163D2A; font-size: 12px; letter-spacing: 0.12em;">
-    <div style="display: flex; align-items: center; gap: 14px; color: #7AAE91;">
-      <a href="index.html" style="color: #05070A; background: #39FF88; padding: 5px 8px; font-weight: 400; font-size: 9px; font-family: 'Silkscreen', monospace;">WHISTLEBLOWER</a>
-      <span aria-hidden="true" style="color: #77838E;">│</span>
-      <span>ASIC · FPGA · DV</span>
-    </div>
-    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 16px;">
-      <a href="index.html" style="color: #7AAE91;">HOME</a>
-      <a href="research.html" style="color: #7AAE91;">RESEARCH</a>
-      <span aria-current="page" style="color: #D7E0E6;">PROJECTS</span>
-      <a href="people.html" style="color: #7AAE91;">PEOPLE</a>
-      <a href="publications.html" style="color: #7AAE91;">PUBS</a>
-      <a href="news.html" style="color: #7AAE91;">NEWS</a>
+  <nav aria-label="Primary" class="wb-nav" style="position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; padding: 14px 28px 12px; background: #05070A; border-bottom: 1px solid #39FF88; box-shadow: 0 1px 0 #163D2A, 0 6px 22px rgba(57,255,136,0.08); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em;">
+    <a href="index.html" aria-label="ASIC · FPGA · DV, Whistleblower home" style="display: grid; gap: 8px; text-decoration: none; background: transparent;">
+      <pre data-wb-ascii="WHISTLEBLOWER" aria-hidden="true" style="margin: 0; max-width: 100%; overflow: hidden; font: 700 5px/5px 'IBM Plex Mono', ui-monospace, monospace; color: #39FF88; text-shadow: 0 0 5px rgba(57,255,136,0.5); white-space: pre; letter-spacing: 0;"></pre>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: #7AAE91;"><span aria-hidden="true" style="color: #39FF88;">▶</span>ASIC · FPGA · DV<span aria-hidden="true" style="color: #39FF88; animation: blink 1s steps(1) infinite;">▌</span></span>
+    </a>
+    <div class="wb-nav-links" style="display: flex; align-items: center; gap: 6px 30px; width: 100%; justify-content: flex-start; flex-wrap: wrap;">
+      <a href="index.html" aria-label="HOME" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="HOME" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="research.html" aria-label="RESEARCH" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="RESEARCH" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="projects.html" aria-current="page" aria-label="PROJECTS" style="color: #39FF88; padding: 6px 2px; display: block; border-bottom: 2px solid #39FF88; text-shadow: 0 0 5px rgba(57,255,136,0.5);"><pre data-wb-ascii="PROJECTS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="people.html" aria-label="PEOPLE" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="PEOPLE" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="publications.html" aria-label="PUBS" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="PUBS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
+      <a href="news.html" aria-label="NEWS" style="color: #7AAE91; padding: 6px 2px; display: block; border-bottom: 2px solid transparent;"><pre data-wb-ascii="NEWS" data-small="1" aria-hidden="true" style="margin: 0; font: 700 4px/4px 'IBM Plex Mono', ui-monospace, monospace; color: inherit; white-space: pre; display: block;"></pre></a>
     </div>
   </nav>
 
@@ -95,16 +99,16 @@
   <sc-if value="{{ ready }}">
   <section data-screen-label="Projects header" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
     <div style="font-size: 12px; letter-spacing: 0.3em; color: #00D9FF; margin-bottom: 18px;">{{ page.kicker }}</div>
-    <h1 style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; margin: 0 0 20px; font-size: clamp(32px, 4.6vw, 56px); font-weight: 800; letter-spacing: 0.02em; color: #D7E0E6; line-height: 1.05; white-space: pre-line;">{{ page.title }}</h1>
+    <h1 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; font-weight: 600; margin: 0 0 20px; font-size: clamp(32px, 4.6vw, 56px); font-weight: 800; letter-spacing: 0.02em; color: #D7E0E6; line-height: 1.05; white-space: pre-line;">{{ page.title }}</h1>
     <sc-for list="{{ page.paras }}" as="p">
-      <p style="max-width: 68ch; font-size: 14px; line-height: 1.9; color: #A8B3BD; margin: 0;">{{ p }}</p>
+      <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; max-width: 68ch; font-size: 14px; line-height: 1.9; color: #A8B3BD; margin: 0;">{{ p }}</p>
     </sc-for>
   </section>
 
   <section data-screen-label="Active" style="max-width: 1520px; margin: 0 auto; padding: 46px 28px 0;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
-      <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 9px; font-weight: 400; letter-spacing: 0.04em; font-family: 'Silkscreen', monospace;">A</span>
-      <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; color: #D7E0E6;">PROJECTS</h2>
+      <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; font-family: 'VT323', monospace;">A</span>
+      <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 18px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">PROJECTS</h2>
       <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
       <span style="font-size: 12px; color: #77838E;">{{ countLabel }}</span>
     </div>
@@ -118,9 +122,9 @@
             <img sc-camel-src="{{ p.image }}" sc-camel-src-set="{{ p.srcset }}" sizes="(max-width: 700px) 100vw, 33vw" alt="{{ p.imageAlt }}" loading="{{ p.loading }}" fetchpriority="{{ p.priority }}" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
           </sc-if>
           <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 12px; align-content: end; padding: 22px 20px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.92) 55%, rgba(5,7,10,0.72) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
-            <h3 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">{{ p.title }}</h3>
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 17px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.3;">{{ p.title }}</h3>
             <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">{{ p.tags }}</div>
-            <p style="margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">{{ p.summary }}</p>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">{{ p.summary }}</p>
             <sc-if value="{{ p.caseFileHref }}">
               <a href="{{ p.caseFileHref }}" style="font-size: 11.5px; letter-spacing: 0.12em; align-self: start;">[ ▸ OPEN CASE FILE ]</a>
             </sc-if>
@@ -137,13 +141,13 @@
 
   <section data-screen-label="Queue" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px;">
-      <span style="color: #05070A; background: #7AAE91; padding: 6px 9px; font-size: 9px; font-weight: 400; letter-spacing: 0.04em; font-family: 'Silkscreen', monospace;">B</span>
-      <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; letter-spacing: 0.18em; color: #D7E0E6;">{{ queueSlot.heading }}</h2>
+      <span style="color: #05070A; background: #7AAE91; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; font-family: 'VT323', monospace;">B</span>
+      <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 18px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">{{ queueSlot.heading }}</h2>
       <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
       <span style="font-size: 12px; color: #77838E;">{{ queueSlot.kicker }}</span>
     </div>
     <sc-for list="{{ queueSlot.paras }}" as="x">
-      <p style="max-width: 68ch; font-size: 13.5px; line-height: 1.9; color: #7AAE91; margin: 0 0 22px;">{{ x }}</p>
+      <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; max-width: 68ch; font-size: 13.5px; line-height: 1.9; color: #7AAE91; margin: 0 0 22px;">{{ x }}</p>
     </sc-for>
     <div style="display: grid; gap: 0; border-top: 1px solid #182027;">
       <sc-for list="{{ queue }}" as="q">
@@ -159,7 +163,7 @@
   <sc-if value="{{ cta.heading }}">
   <section data-screen-label="CTA" style="max-width: 1520px; margin: 0 auto; padding: 56px 28px 0;">
     <div style="border: 1px solid #39FF88; padding: 26px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center;">
-      <h2 style="margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 15px; color: #D7E0E6; letter-spacing: 0.06em;">{{ cta.heading }}</h2>
+      <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 15px; color: #D7E0E6; letter-spacing: 0.06em;">{{ cta.heading }}</h2>
       <sc-for list="{{ cta.links }}" as="l">
         <a href="{{ l.href }}" style="border: 1px solid #39FF88; padding: 11px 20px; font-size: 13px; letter-spacing: 0.16em; font-weight: 700;">{{ l.label }}</a>
       </sc-for>
@@ -174,7 +178,7 @@
     <div style="border-top: 1px solid #163D2A; padding: 26px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; font-size: 12.5px;">
       <div style="display: grid; gap: 8px; align-content: start;">
         <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">WHISTLEBLOWER</div>
-        <div style="color: #A8B3BD; line-height: 1.8; max-width: 30ch;">{{ site.footerBlurb }}</div>
+        <div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #A8B3BD; line-height: 1.8; max-width: 30ch;">{{ site.footerBlurb }}</div>
       </div>
       <div style="display: grid; gap: 8px; align-content: start;">
         <div style="color: #77838E; letter-spacing: 0.16em; font-size: 11px;">CONTACT</div>
