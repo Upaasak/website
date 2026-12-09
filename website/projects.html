@@ -56,6 +56,8 @@
   .wb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   #main { scroll-margin-top: 60px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .wb-open::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+  .wb-open:focus-visible { outline: 2px solid #39FF88; outline-offset: 2px; }
   .wb-card:focus .wb-card-ov, .wb-card:focus-within .wb-card-ov { opacity: 1 !important; }
   @keyframes wbj1 { 0%{transform:translate(0,0)} 20%{transform:translate(1px,0)} 40%{transform:translate(0,-1px)} 60%{transform:translate(-1px,0)} 80%{transform:translate(0,1px)} 100%{transform:translate(0,0)} }
   @keyframes wbj2 { 0%{transform:translate(0,0)} 25%{transform:translate(-1px,1px)} 50%{transform:translate(1px,0)} 75%{transform:translate(0,-1px)} 100%{transform:translate(0,0)} }
@@ -126,7 +128,7 @@
             <div style="font-size: 11px; letter-spacing: 0.14em; color: #7AAE91;">{{ p.tags }}</div>
             <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 13px; line-height: 1.85; color: #A8B3BD;">{{ p.summary }}</p>
             <sc-if value="{{ p.caseFileHref }}">
-              <a href="{{ p.caseFileHref }}" style="font-size: 11.5px; letter-spacing: 0.12em; align-self: start;">[ ▸ OPEN CASE FILE ]</a>
+              <a class="wb-open" href="{{ p.caseFileHref }}" style="font-size: 11.5px; letter-spacing: 0.12em; align-self: start;">[ ▸ OPEN CASE FILE ]</a>
             </sc-if>
             <sc-if value="{{ !p.caseFileHref }}">
               <div style="font-size: 11.5px; letter-spacing: 0.12em; color: #77838E;">CASE FILE PENDING</div>
