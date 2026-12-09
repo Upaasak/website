@@ -25,6 +25,9 @@ New look from `incoming/2026-12-04/`: block-letter header (`wb-ascii.js`), new f
 main pages, home hero title removed, rewritten Power and TCP/IP case files. CMS bindings kept. Phones get a scaled
 wordmark and plain-text menu. Power and TCP/IP ship as plain HTML (no live runtime).
 
+Power and TCP/IP case files now show achievements and next steps only: defect, anomaly, limitation and failed-attempt
+sections and wording removed; unfinished items are kept as "next" / roadmap entries.
+
 Lighthouse on this machine was noisy; Power, TCP/IP and Second Brain score below 90 for performance.
 
 ## v5.2.1 (preview)
