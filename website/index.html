@@ -126,9 +126,39 @@
     </div>
   </section>
 
-  <section data-screen-label="What we do" style="max-width: 1520px; margin: 0 auto; padding: 74px 28px 0;">
+  <section data-screen-label="Projects" style="max-width: 1520px; margin: 0 auto; padding: 74px 28px 0;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 26px;">
       <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; font-family: 'VT323', monospace;">01</span>
+      <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 19px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">PROJECTS</h2>
+      <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
+      <a href="projects.html" style="font-size: 12px; letter-spacing: 0.14em;">ALL ▸</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+
+      <sc-for list="{{ featured }}" as="f">
+      <a class="wb-card" href="{{ f.href }}" style="border: 1px solid #163D2A; display: flex; flex-direction: column; color: #39FF88;" style-hover="border-color: #39FF88;">
+        <div style="position: relative; height: 240px; background: #0B1014; overflow: hidden;">
+          <img sc-camel-src="{{ f.img }}" sc-camel-src-set="{{ f.srcset }}" sizes="(max-width: 700px) 100vw, 25vw" alt="{{ f.alt }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
+          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 10px; align-content: end; padding: 18px 16px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.9) 60%, rgba(5,7,10,0.7) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
+            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 14.5px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.35;">{{ f.title }}</h3>
+            <div style="font-size: 10.5px; letter-spacing: 0.14em; color: #7AAE91;">{{ f.tags }}</div>
+            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 12.5px; line-height: 1.8; color: #A8B3BD;">{{ f.summary }}</p>
+            <div style="font-size: 11px; letter-spacing: 0.14em; color: #39FF88;">OPEN ▸</div>
+          </div>
+        </div>
+      </a>
+      </sc-for>
+
+      <a href="projects.html" style="border: 1px dashed #163D2A; display: grid; align-content: center; justify-items: center; gap: 10px; min-height: 240px; padding: 18px 16px; text-align: center; color: #39FF88;" style-hover="border-color: #39FF88; border-style: solid;">
+        <div style="font-size: 13px; letter-spacing: 0.14em; color: #7AAE91;">{{ moreBlocks }}</div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #D7E0E6;">[ ▸ ALL PROJECTS ]</div>
+      </a>
+    </div>
+  </section>
+
+  <section data-screen-label="What we do" style="max-width: 1520px; margin: 0 auto; padding: 74px 28px 0;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 26px;">
+      <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; font-family: 'VT323', monospace;">02</span>
       <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 19px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">WHAT WE DO</h2>
       <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
     </div>
@@ -173,7 +203,7 @@
 
   <section data-screen-label="Research teaser" style="max-width: 1520px; margin: 0 auto; padding: 74px 28px 0;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 26px;">
-      <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; font-family: 'VT323', monospace;">02</span>
+      <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; font-family: 'VT323', monospace;">03</span>
       <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 19px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">RESEARCH AREAS</h2>
       <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
       <a href="research.html" style="font-size: 12px; letter-spacing: 0.14em;">ALL ▸</a>
@@ -182,36 +212,6 @@
       <sc-for list="{{ areas }}" as="a">
       <a href="research.html" style="display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #182027; color: #D7E0E6;"><span style="color: #77838E;">{{ a.code }}</span><span>{{ a.title }}</span><span aria-hidden="true" style="color: #7AAE91;">▸</span></a>
       </sc-for>
-    </div>
-  </section>
-
-  <section data-screen-label="Projects" style="max-width: 1520px; margin: 0 auto; padding: 74px 28px 0;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 26px;">
-      <span style="color: #05070A; background: #39FF88; padding: 6px 9px; font-size: 18px; line-height: 1; font-weight: 400; letter-spacing: 0.04em; font-family: 'VT323', monospace;">03</span>
-      <h2 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 19px; font-weight: 600; letter-spacing: 0.06em; color: #D7E0E6;">PROJECTS</h2>
-      <span aria-hidden="true" style="flex: 1; color: #11626F; overflow: hidden; white-space: nowrap;">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span>
-      <a href="projects.html" style="font-size: 12px; letter-spacing: 0.14em;">ALL ▸</a>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-
-      <sc-for list="{{ featured }}" as="f">
-      <a class="wb-card" href="{{ f.href }}" style="border: 1px solid #163D2A; display: flex; flex-direction: column; color: #39FF88;" style-hover="border-color: #39FF88;">
-        <div style="position: relative; height: 240px; background: #0B1014; overflow: hidden;">
-          <img sc-camel-src="{{ f.img }}" sc-camel-src-set="{{ f.srcset }}" sizes="(max-width: 700px) 100vw, 25vw" alt="{{ f.alt }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain;" />
-          <div class="wb-card-ov" style="position: absolute; inset: 0; display: grid; gap: 10px; align-content: end; padding: 18px 16px; background: linear-gradient(to top, rgba(5,7,10,0.97) 0%, rgba(5,7,10,0.9) 60%, rgba(5,7,10,0.7) 100%); opacity: 0; transition: opacity 200ms;" style-hover="opacity: 1;">
-            <h3 style="font-family: 'Space Grotesk', 'IBM Plex Mono', sans-serif; margin: 0; font-size: inherit; font-weight: inherit; text-wrap: wrap; font-size: 14.5px; font-weight: 700; letter-spacing: 0.05em; color: #D7E0E6; line-height: 1.35;">{{ f.title }}</h3>
-            <div style="font-size: 10.5px; letter-spacing: 0.14em; color: #7AAE91;">{{ f.tags }}</div>
-            <p style="font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; font-size: 12.5px; line-height: 1.8; color: #A8B3BD;">{{ f.summary }}</p>
-            <div style="font-size: 11px; letter-spacing: 0.14em; color: #39FF88;">OPEN ▸</div>
-          </div>
-        </div>
-      </a>
-      </sc-for>
-
-      <a href="projects.html" style="border: 1px dashed #163D2A; display: grid; align-content: center; justify-items: center; gap: 10px; min-height: 240px; padding: 18px 16px; text-align: center; color: #39FF88;" style-hover="border-color: #39FF88; border-style: solid;">
-        <div style="font-size: 13px; letter-spacing: 0.14em; color: #7AAE91;">{{ moreBlocks }}</div>
-        <div style="font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #D7E0E6;">[ ▸ ALL PROJECTS ]</div>
-      </a>
     </div>
   </section>
 
